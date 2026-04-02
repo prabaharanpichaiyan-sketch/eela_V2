@@ -143,7 +143,7 @@ export default function Dashboard() {
           <PopoverContent className="w-auto p-0" align="end" sideOffset={8}>
             <div className="flex">
               <Calendar
-                className="p-4 [--cell-size:3rem] border-r border-border"
+                className="p-4 [--cell-size:4rem] border-r border-border"
                 mode="range"
                 selected={calendarSelected}
                 onSelect={(range) => {
