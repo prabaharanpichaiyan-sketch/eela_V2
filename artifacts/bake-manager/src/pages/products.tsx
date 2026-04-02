@@ -340,10 +340,20 @@ export default function Products() {
                       const si = stockItems?.find(s => s.id === sid);
                       return sum + (si ? si.pricePerUnit * (qty || 0) : 0);
                     }, 0);
+                    const sellingPrice = Number(form.watch("sellingPrice")) || 0;
+                    const profit = sellingPrice - totalCost;
                     return (
-                      <div className="flex justify-between items-center px-2.5 pt-1.5 border-t border-border/50 text-sm font-semibold">
-                        <span>Total Cost</span>
-                        <span>{formatCurrency(totalCost)}</span>
+                      <div className="px-2.5 pt-1.5 border-t border-border/50 space-y-1">
+                        <div className="flex justify-between items-center text-sm font-bold text-red-600">
+                          <span>Expense</span>
+                          <span>{formatCurrency(totalCost)}</span>
+                        </div>
+                        {sellingPrice > 0 && (
+                          <div className="flex justify-between items-center text-sm font-bold text-green-600">
+                            <span>Profit</span>
+                            <span>{formatCurrency(profit)}</span>
+                          </div>
+                        )}
                       </div>
                     );
                   })()}
