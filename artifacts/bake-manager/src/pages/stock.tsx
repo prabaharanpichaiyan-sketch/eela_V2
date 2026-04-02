@@ -295,7 +295,7 @@ export default function Stock() {
                   name="minThreshold"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Low Stock Alert Threshold</FormLabel>
+                      <FormLabel>Low Stock Alert Threshold ({watchUnit})</FormLabel>
                       <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
                       <FormMessage />
                     </FormItem>
