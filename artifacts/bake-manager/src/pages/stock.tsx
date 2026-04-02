@@ -92,12 +92,12 @@ export default function Stock() {
     if (packSize <= 0 || packCount <= 0 || price <= 0) return null;
     const conv = unitConversions[watchUnit] || { base: watchUnit, factor: 1 };
     const totalInBase = packSize * conv.factor * packCount;
-    const pricePerUnit = price / totalInBase;
+    const totalPrice = price * totalInBase;
     return {
       totalQty: totalInBase,
       baseUnit: conv.base,
-      totalPrice: price,
-      pricePerUnit,
+      totalPrice,
+      pricePerUnit: price,
     };
   }, [watchUnit, watchPackSize, watchPackCount, watchPurchasePrice]);
 
@@ -232,7 +232,7 @@ export default function Stock() {
                     name="purchasePrice"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Purchase Price (₹)</FormLabel>
+                        <FormLabel>Purchase Price (₹/{watchUnit})</FormLabel>
                         <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
