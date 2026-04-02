@@ -9,7 +9,7 @@ import { formatCurrency } from "@/lib/format";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { AlertCircle, TrendingUp, Receipt, Banknote, CalendarDays } from "lucide-react";
-import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
+import { ResponsiveContainer, AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
 import type { DateRange } from "react-day-picker";
 import { cn } from "@/lib/utils";
 
@@ -230,6 +230,34 @@ export default function Dashboard() {
                   <Area type="monotone" dataKey="sales" name="Sales" stroke="hsl(338, 61%, 43%)" strokeWidth={2} fillOpacity={1} fill="url(#colorSales)" />
                   <Area type="monotone" dataKey="expenses" name="Expenses" stroke="hsl(0, 72%, 58%)" strokeWidth={2} fillOpacity={1} fill="url(#colorExpenses)" />
                 </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-0 shadow-sm rounded-lg">
+          <CardHeader className="pb-2 md:pb-4">
+            <CardTitle className="text-[15px] md:text-base font-semibold">Daily Sales</CardTitle>
+          </CardHeader>
+          <CardContent className="px-2 md:px-6">
+            <div className="h-52 md:h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={chartData || []} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="barSalesGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="hsl(338, 61%, 43%)" stopOpacity={0.85}/>
+                      <stop offset="100%" stopColor="hsl(338, 61%, 53%)" stopOpacity={0.6}/>
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} className="stroke-border" />
+                  <XAxis dataKey="label" className="fill-muted-foreground" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis className="fill-muted-foreground" fontSize={11} tickLine={false} axisLine={false} tickFormatter={(val) => `$${val}`} width={45} />
+                  <Tooltip
+                    contentStyle={{ backgroundColor: 'hsl(var(--card))', borderRadius: '16px', border: '1px solid hsl(var(--border))', fontSize: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.06)', color: 'hsl(var(--foreground))' }}
+                    formatter={(value: number) => formatCurrency(value)}
+                  />
+                  <Bar dataKey="sales" name="Sales" fill="url(#barSalesGradient)" radius={[4, 4, 0, 0]} />
+                </BarChart>
               </ResponsiveContainer>
             </div>
           </CardContent>
