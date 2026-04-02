@@ -100,7 +100,7 @@ export default function Customers() {
     setIsAddOpen(true);
   };
 
-  const CustomerForm = () => (
+  const customerFormJsx = (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField control={form.control} name="name" render={({ field }) => (
@@ -138,7 +138,7 @@ export default function Customers() {
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
             </DialogHeader>
-            <CustomerForm />
+            {customerFormJsx}
           </DialogContent>
         </Dialog>
       </div>
@@ -163,7 +163,7 @@ export default function Customers() {
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
             </DialogHeader>
-            <CustomerForm />
+            {customerFormJsx}
           </DialogContent>
         </Dialog>
       </div>
