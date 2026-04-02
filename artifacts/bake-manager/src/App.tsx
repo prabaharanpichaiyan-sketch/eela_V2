@@ -6,8 +6,8 @@ import { useAuth } from "@workspace/replit-auth-web";
 import NotFound from "@/pages/not-found";
 import { Layout } from "@/components/layout";
 import Login from "@/pages/login";
+import { ThemeProvider } from "@/hooks/use-theme";
 
-// Pages
 import Dashboard from "@/pages/dashboard";
 import Stock from "@/pages/stock";
 import Expenses from "@/pages/expenses";
@@ -15,6 +15,7 @@ import Products from "@/pages/products";
 import Customers from "@/pages/customers";
 import Orders from "@/pages/orders";
 import Payments from "@/pages/payments";
+import Settings from "@/pages/settings";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +44,7 @@ function Router() {
         <Route path="/customers" component={Customers} />
         <Route path="/orders" component={Orders} />
         <Route path="/payments" component={Payments} />
+        <Route path="/settings" component={Settings} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
@@ -51,14 +53,16 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+          </WouterRouter>
+          <Toaster />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }
 

@@ -223,7 +223,7 @@ export default function Expenses() {
       <div className="flex items-center gap-2">
         <Filter className="h-4 w-4 text-muted-foreground flex-shrink-0" />
         <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-          <SelectTrigger className="w-full sm:w-[180px] h-9 rounded-xl bg-white border-0 shadow-xs">
+          <SelectTrigger className="w-full sm:w-[180px] h-9 rounded-xl bg-card border-0 shadow-xs">
             <SelectValue placeholder="All Categories" />
           </SelectTrigger>
           <SelectContent>
@@ -239,16 +239,16 @@ export default function Expenses() {
 
       {isLoading ? (
         <div className="space-y-3">
-          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-white rounded-2xl h-20 shadow-xs" />)}
+          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-2xl h-20 shadow-xs" />)}
         </div>
       ) : expenses?.length === 0 ? (
-        <div className="bg-white rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
+        <div className="bg-card rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
           <p>No expenses recorded yet.</p>
         </div>
       ) : (
         <div className="space-y-2.5">
           {expenses?.map((expense) => (
-            <div key={expense.id} className="bg-white rounded-2xl shadow-xs p-3.5 md:p-4">
+            <div key={expense.id} className="bg-card rounded-2xl shadow-xs p-3.5 md:p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <h3 className="font-semibold text-sm md:text-[15px] truncate">{expense.name}</h3>

@@ -28,6 +28,9 @@ Full-stack web application for managing a home baking business. Built with React
 - **Customer Management**: Contact directory with order history
 - **Payment Ledger**: Track payments per order, due/paid status, multiple payment methods
 - **Schedule Calendar**: Side panel calendar showing orders by delivery date, accessible from sidebar and bottom tab bar
+- **Settings Page**: Theme selection (light/dark/system), account management
+- **Dark Mode**: Full dark mode support via CSS variables, persisted in localStorage
+- **Notification Bell**: Shows count of pending orders + low stock items, in top bar (desktop) and mobile header
 
 ## Structure
 

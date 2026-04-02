@@ -22,7 +22,7 @@ export default function Dashboard() {
         <h1 className="text-2xl md:text-3xl font-bold">Dashboard</h1>
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="animate-pulse bg-white rounded-2xl h-24 md:h-28 shadow-xs" />
+            <div key={i} className="animate-pulse bg-card rounded-2xl h-24 md:h-28 shadow-xs" />
           ))}
         </div>
       </div>
@@ -94,23 +94,23 @@ export default function Dashboard() {
                 <AreaChart data={chartData || []} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorSales" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="hsl(217, 72%, 56%)" stopOpacity={0.2}/>
-                      <stop offset="95%" stopColor="hsl(217, 72%, 56%)" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="hsl(338, 61%, 43%)" stopOpacity={0.2}/>
+                      <stop offset="95%" stopColor="hsl(338, 61%, 43%)" stopOpacity={0}/>
                     </linearGradient>
                     <linearGradient id="colorExpenses" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="hsl(0, 72%, 58%)" stopOpacity={0.15}/>
                       <stop offset="95%" stopColor="hsl(0, 72%, 58%)" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(220, 14%, 92%)" />
-                  <XAxis dataKey="label" stroke="hsl(220, 10%, 46%)" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis stroke="hsl(220, 10%, 46%)" fontSize={11} tickLine={false} axisLine={false} tickFormatter={(val) => `$${val}`} width={45} />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} className="stroke-border" />
+                  <XAxis dataKey="label" className="fill-muted-foreground" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis className="fill-muted-foreground" fontSize={11} tickLine={false} axisLine={false} tickFormatter={(val) => `$${val}`} width={45} />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#fff', borderRadius: '16px', border: '1px solid hsl(220, 14%, 92%)', fontSize: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.06)' }}
+                    contentStyle={{ backgroundColor: 'hsl(var(--card))', borderRadius: '16px', border: '1px solid hsl(var(--border))', fontSize: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.06)', color: 'hsl(var(--foreground))' }}
                     formatter={(value: number) => formatCurrency(value)}
                   />
                   <Legend wrapperStyle={{ fontSize: '12px' }} />
-                  <Area type="monotone" dataKey="sales" name="Sales" stroke="hsl(217, 72%, 56%)" strokeWidth={2} fillOpacity={1} fill="url(#colorSales)" />
+                  <Area type="monotone" dataKey="sales" name="Sales" stroke="hsl(338, 61%, 43%)" strokeWidth={2} fillOpacity={1} fill="url(#colorSales)" />
                   <Area type="monotone" dataKey="expenses" name="Expenses" stroke="hsl(0, 72%, 58%)" strokeWidth={2} fillOpacity={1} fill="url(#colorExpenses)" />
                 </AreaChart>
               </ResponsiveContainer>
@@ -189,7 +189,7 @@ const colorMap: Record<string, { bg: string; text: string; iconBg: string }> = {
 function SummaryCard({ title, value, icon: Icon, color = "blue", alert }: { title: string, value: string | number, icon: any, color?: string, alert?: boolean }) {
   const c = colorMap[color] || colorMap.blue;
   return (
-    <div className="bg-white rounded-2xl p-3.5 md:p-5 shadow-xs">
+    <div className="bg-card rounded-2xl p-3.5 md:p-5 shadow-xs">
       <div className="flex items-center justify-between mb-2.5">
         <p className="text-xs md:text-[13px] font-medium text-muted-foreground">{title}</p>
         <div className={`w-8 h-8 md:w-9 md:h-9 rounded-xl flex items-center justify-center ${c.iconBg}`}>

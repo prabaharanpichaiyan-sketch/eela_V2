@@ -152,7 +152,7 @@ export default function Payments() {
       </Dialog>
 
       <Tabs defaultValue="due">
-        <TabsList className="grid w-full grid-cols-2 h-11 rounded-2xl bg-white shadow-xs p-1">
+        <TabsList className="grid w-full grid-cols-2 h-11 rounded-2xl bg-card shadow-xs p-1">
           <TabsTrigger value="due" className="font-medium gap-1.5 text-sm rounded-xl data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">
             <AlertCircle className="h-3.5 w-3.5" /> Pending
             {duePayments && duePayments.length > 0 && (
@@ -167,16 +167,16 @@ export default function Payments() {
         <TabsContent value="due" className="mt-4">
           {loadingDue ? (
             <div className="space-y-3">
-              {[...Array(2)].map((_, i) => <div key={i} className="animate-pulse bg-white rounded-2xl h-24 shadow-xs" />)}
+              {[...Array(2)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-2xl h-24 shadow-xs" />)}
             </div>
           ) : duePayments?.length === 0 ? (
-            <div className="bg-white rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
+            <div className="bg-card rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
               <p>All orders are fully paid! Great job.</p>
             </div>
           ) : (
             <div className="space-y-2.5">
               {duePayments?.map((due) => (
-                <div key={due.orderId} className="bg-white rounded-2xl shadow-xs p-3.5 md:p-4">
+                <div key={due.orderId} className="bg-card rounded-2xl shadow-xs p-3.5 md:p-4">
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="min-w-0">
                       <h3 className="font-semibold text-sm md:text-[15px]">{due.customerName}</h3>
@@ -198,16 +198,16 @@ export default function Payments() {
         <TabsContent value="history" className="mt-4">
           {loadingPayments ? (
             <div className="space-y-3">
-              {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-white rounded-2xl h-20 shadow-xs" />)}
+              {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-2xl h-20 shadow-xs" />)}
             </div>
           ) : payments?.length === 0 ? (
-            <div className="bg-white rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
+            <div className="bg-card rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
               <p>No payments recorded yet.</p>
             </div>
           ) : (
             <div className="space-y-2.5">
               {payments?.map((payment) => (
-                <div key={payment.id} className="bg-white rounded-2xl shadow-xs p-3.5 md:p-4">
+                <div key={payment.id} className="bg-card rounded-2xl shadow-xs p-3.5 md:p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="font-semibold text-sm">{payment.customerName || 'Unknown'}</h3>

@@ -146,6 +146,11 @@
 }
 
 .dark {
+  --button-outline: rgba(255,255,255, .06);
+  --badge-outline: rgba(255,255,255, .04);
+  --elevate-1: rgba(255,255,255, .02);
+  --elevate-2: rgba(255,255,255, .05);
+
   --background: 222 20% 8%;
   --foreground: 220 14% 96%;
   --border: 222 14% 16%;
