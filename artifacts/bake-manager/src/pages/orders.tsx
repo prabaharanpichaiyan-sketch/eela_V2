@@ -15,6 +15,7 @@ import { Plus, Search, ShoppingCart, Check, XCircle, Truck, RefreshCw, Trash2, C
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SearchableSelect } from "@/components/ui/searchable-select";
 import { useToast } from "@/hooks/use-toast";
 import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -107,12 +108,13 @@ export default function Orders() {
             <div className="space-y-4 py-2">
               <div className="space-y-2">
                 <label className="text-sm font-medium">Customer</label>
-                <Select value={newOrderCustomerId} onValueChange={setNewOrderCustomerId}>
-                  <SelectTrigger className="rounded-lg"><SelectValue placeholder="Select customer" /></SelectTrigger>
-                  <SelectContent>
-                    {customers?.map(c => <SelectItem key={c.id} value={c.id.toString()}>{c.name}</SelectItem>)}
-                  </SelectContent>
-                </Select>
+                <SearchableSelect
+                  options={customers?.map(c => ({ value: c.id.toString(), label: c.name })) || []}
+                  value={newOrderCustomerId}
+                  onValueChange={setNewOrderCustomerId}
+                  placeholder="Select customer"
+                  searchPlaceholder="Search customers..."
+                />
               </div>
               
               <div className="space-y-2">
@@ -125,16 +127,19 @@ export default function Orders() {
                 {newOrderItems.length === 0 && <p className="text-sm text-muted-foreground p-3 bg-muted/50 rounded-lg text-center">No items added</p>}
                 {newOrderItems.map((item, idx) => (
                   <div key={idx} className="flex gap-2 items-center bg-muted/30 p-2.5 rounded-lg">
-                    <Select value={item.productId ? item.productId.toString() : ""} onValueChange={(val) => {
-                      const newItems = [...newOrderItems];
-                      newItems[idx].productId = parseInt(val);
-                      setNewOrderItems(newItems);
-                    }}>
-                      <SelectTrigger className="flex-1 rounded-lg"><SelectValue placeholder="Select product" /></SelectTrigger>
-                      <SelectContent>
-                        {products?.map(p => <SelectItem key={p.id} value={p.id.toString()}>{p.name} - {formatCurrency(p.sellingPrice)}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
+                    <div className="flex-1">
+                      <SearchableSelect
+                        options={products?.map(p => ({ value: p.id.toString(), label: `${p.name} - ${formatCurrency(p.sellingPrice)}` })) || []}
+                        value={item.productId ? item.productId.toString() : ""}
+                        onValueChange={(val) => {
+                          const newItems = [...newOrderItems];
+                          newItems[idx].productId = parseInt(val);
+                          setNewOrderItems(newItems);
+                        }}
+                        placeholder="Select product"
+                        searchPlaceholder="Search products..."
+                      />
+                    </div>
                     <Input type="number" min="1" className="w-16 rounded-lg" value={item.quantity} onChange={(e) => {
                       const newItems = [...newOrderItems];
                       newItems[idx].quantity = parseInt(e.target.value) || 1;
