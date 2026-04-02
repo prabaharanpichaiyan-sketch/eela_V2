@@ -3,15 +3,17 @@ import {
   useListOrders,
   useUpdateOrderStatus,
   useCreateOrder,
+  useCreatePayment,
   useListCustomers,
   useListProducts,
   getListOrdersQueryKey,
+  getListPaymentsQueryKey,
   getGetDashboardSummaryQueryKey
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { Button } from "@/components/ui/button";
-import { Plus, Search, ShoppingCart, Check, XCircle, Truck, RefreshCw, Trash2, CalendarDays } from "lucide-react";
+import { Plus, Search, ShoppingCart, Check, XCircle, Truck, RefreshCw, Trash2, CalendarDays, IndianRupee } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -44,6 +46,11 @@ export default function Orders() {
 
   const updateStatusMutation = useUpdateOrderStatus();
   const createOrderMutation = useCreateOrder();
+  const createPaymentMutation = useCreatePayment();
+
+  const [payingOrderId, setPayingOrderId] = useState<number | null>(null);
+  const [payAmount, setPayAmount] = useState("");
+  const [payMethod, setPayMethod] = useState("cash");
 
   const filteredOrders = orders?.filter(o => 
     o.customerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -60,6 +67,28 @@ export default function Orders() {
       onSuccess: () => {
         toast({ title: `Order marked as ${status}` });
         invalidateQueries();
+      }
+    });
+  };
+
+  const handleRecordPayment = (orderId: number) => {
+    const amount = parseFloat(payAmount);
+    if (!amount || amount <= 0) return toast({ title: "Enter a valid amount", variant: "destructive" });
+    createPaymentMutation.mutate({
+      data: {
+        orderId,
+        amount,
+        paymentDate: new Date().toISOString().split('T')[0],
+        paymentMethod: payMethod as any,
+      }
+    }, {
+      onSuccess: () => {
+        toast({ title: "Payment recorded" });
+        setPayingOrderId(null);
+        setPayAmount("");
+        setPayMethod("cash");
+        invalidateQueries();
+        queryClient.invalidateQueries({ queryKey: getListPaymentsQueryKey() });
       }
     });
   };
@@ -226,11 +255,64 @@ export default function Orders() {
                 </div>
               </div>
 
-              <div className="text-xs text-muted-foreground mb-2.5">
+              <div className="text-xs text-muted-foreground mb-2">
                 {order.items.map((item, i) => (
                   <span key={i}>{i > 0 && ", "}{item.quantity}x {item.productName}</span>
                 ))}
               </div>
+
+              {order.status !== "cancelled" && (
+                <div className="flex items-center gap-2 mb-2.5 text-xs">
+                  {(order.pendingAmount ?? 0) > 0 ? (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-medium">
+                      <IndianRupee className="h-3 w-3" />
+                      {formatCurrency(order.pendingAmount ?? 0)} due
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium">
+                      <Check className="h-3 w-3" /> Fully Paid
+                    </span>
+                  )}
+                  {(order.paidAmount ?? 0) > 0 && (order.pendingAmount ?? 0) > 0 && (
+                    <span className="text-muted-foreground">Paid: {formatCurrency(order.paidAmount ?? 0)}</span>
+                  )}
+                </div>
+              )}
+
+              {payingOrderId === order.id && (
+                <div className="flex flex-col gap-2 p-3 mb-2.5 rounded-lg bg-muted/50 border border-border">
+                  <div className="flex gap-2">
+                    <Input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="Amount (₹)"
+                      value={payAmount}
+                      onChange={(e) => setPayAmount(e.target.value)}
+                      className="h-9 flex-1 text-sm"
+                    />
+                    <Select value={payMethod} onValueChange={setPayMethod}>
+                      <SelectTrigger className="h-9 w-[110px] text-xs">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="cash">Cash</SelectItem>
+                        <SelectItem value="upi">UPI</SelectItem>
+                        <SelectItem value="bank_transfer">Bank</SelectItem>
+                        <SelectItem value="other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button size="sm" className="h-8 text-xs rounded-lg flex-1" onClick={() => handleRecordPayment(order.id)} disabled={createPaymentMutation.isPending}>
+                      {createPaymentMutation.isPending ? "Saving..." : "Save Payment"}
+                    </Button>
+                    <Button size="sm" variant="ghost" className="h-8 text-xs rounded-lg" onClick={() => { setPayingOrderId(null); setPayAmount(""); setPayMethod("cash"); }}>
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              )}
 
               <div className="flex gap-2 flex-wrap">
                 {order.status === "pending" && (
@@ -241,6 +323,11 @@ export default function Orders() {
                 {order.status === "confirmed" && (
                   <Button size="sm" variant="outline" className="h-8 text-xs rounded-lg border-0 bg-emerald-50 text-emerald-700 hover:bg-emerald-100" onClick={() => handleUpdateStatus(order.id, "completed")}>
                     <Truck className="h-3.5 w-3.5 mr-1" /> Complete
+                  </Button>
+                )}
+                {order.status !== "cancelled" && (order.pendingAmount ?? 0) > 0 && payingOrderId !== order.id && (
+                  <Button size="sm" variant="outline" className="h-8 text-xs rounded-lg border-0 bg-violet-50 text-violet-700 hover:bg-violet-100" onClick={() => { setPayingOrderId(order.id); setPayAmount(String(order.pendingAmount ?? 0)); }}>
+                    <IndianRupee className="h-3.5 w-3.5 mr-1" /> Record Payment
                   </Button>
                 )}
                 {(order.status === "pending" || order.status === "confirmed") && (
