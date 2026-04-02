@@ -5,12 +5,11 @@
  * Bake Manager API
  * OpenAPI spec version: 0.1.0
  */
-import type { CreateExpenseBodyCategory } from "./createExpenseBodyCategory";
 
 export interface CreateExpenseBody {
   name: string;
   amount: number;
   date: Date;
-  category: CreateExpenseBodyCategory;
+  category: string;
   notes?: string;
 }

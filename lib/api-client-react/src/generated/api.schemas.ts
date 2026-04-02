@@ -115,63 +115,44 @@ export interface UpdateStockItemBody {
   minThreshold?: number;
 }
 
-export type ExpenseCategory =
-  (typeof ExpenseCategory)[keyof typeof ExpenseCategory];
+export interface Category {
+  id: number;
+  name: string;
+  createdAt: string;
+}
 
-export const ExpenseCategory = {
-  ingredients: "ingredients",
-  packaging: "packaging",
-  transport: "transport",
-  utilities: "utilities",
-  other: "other",
-} as const;
+export interface CreateCategoryBody {
+  name: string;
+}
+
+export interface UpdateCategoryBody {
+  name?: string;
+}
 
 export interface Expense {
   id: number;
   name: string;
   amount: number;
   date: string;
-  category: ExpenseCategory;
+  category: string;
   /** @nullable */
   notes?: string | null;
   createdAt: string;
 }
 
-export type CreateExpenseBodyCategory =
-  (typeof CreateExpenseBodyCategory)[keyof typeof CreateExpenseBodyCategory];
-
-export const CreateExpenseBodyCategory = {
-  ingredients: "ingredients",
-  packaging: "packaging",
-  transport: "transport",
-  utilities: "utilities",
-  other: "other",
-} as const;
-
 export interface CreateExpenseBody {
   name: string;
   amount: number;
   date: string;
-  category: CreateExpenseBodyCategory;
+  category: string;
   notes?: string;
 }
-
-export type UpdateExpenseBodyCategory =
-  (typeof UpdateExpenseBodyCategory)[keyof typeof UpdateExpenseBodyCategory];
-
-export const UpdateExpenseBodyCategory = {
-  ingredients: "ingredients",
-  packaging: "packaging",
-  transport: "transport",
-  utilities: "utilities",
-  other: "other",
-} as const;
 
 export interface UpdateExpenseBody {
   name?: string;
   amount?: number;
   date?: string;
-  category?: UpdateExpenseBodyCategory;
+  category?: string;
   notes?: string;
 }
 

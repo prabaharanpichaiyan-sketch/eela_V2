@@ -209,13 +209,7 @@ export const ListExpensesResponseItem = zod.object({
   name: zod.string(),
   amount: zod.number(),
   date: zod.coerce.date(),
-  category: zod.enum([
-    "ingredients",
-    "packaging",
-    "transport",
-    "utilities",
-    "other",
-  ]),
+  category: zod.string(),
   notes: zod.string().nullish(),
   createdAt: zod.coerce.date(),
 });
@@ -228,13 +222,7 @@ export const CreateExpenseBody = zod.object({
   name: zod.string(),
   amount: zod.number(),
   date: zod.coerce.date(),
-  category: zod.enum([
-    "ingredients",
-    "packaging",
-    "transport",
-    "utilities",
-    "other",
-  ]),
+  category: zod.string(),
   notes: zod.string().optional(),
 });
 
@@ -249,9 +237,7 @@ export const UpdateExpenseBody = zod.object({
   name: zod.string().optional(),
   amount: zod.number().optional(),
   date: zod.coerce.date().optional(),
-  category: zod
-    .enum(["ingredients", "packaging", "transport", "utilities", "other"])
-    .optional(),
+  category: zod.string().optional(),
   notes: zod.string().optional(),
 });
 
@@ -260,13 +246,7 @@ export const UpdateExpenseResponse = zod.object({
   name: zod.string(),
   amount: zod.number(),
   date: zod.coerce.date(),
-  category: zod.enum([
-    "ingredients",
-    "packaging",
-    "transport",
-    "utilities",
-    "other",
-  ]),
+  category: zod.string(),
   notes: zod.string().nullish(),
   createdAt: zod.coerce.date(),
 });
@@ -635,6 +615,47 @@ export const GetDuePaymentsResponseItem = zod.object({
   orderDate: zod.coerce.date(),
 });
 export const GetDuePaymentsResponse = zod.array(GetDuePaymentsResponseItem);
+
+/**
+ * @summary List expense categories
+ */
+export const ListCategoriesResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListCategoriesResponse = zod.array(ListCategoriesResponseItem);
+
+/**
+ * @summary Create a category
+ */
+export const CreateCategoryBody = zod.object({
+  name: zod.string(),
+});
+
+/**
+ * @summary Update a category
+ */
+export const UpdateCategoryParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateCategoryBody = zod.object({
+  name: zod.string().optional(),
+});
+
+export const UpdateCategoryResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete a category
+ */
+export const DeleteCategoryParams = zod.object({
+  id: zod.coerce.number(),
+});
 
 /**
  * @summary Get dashboard summary cards

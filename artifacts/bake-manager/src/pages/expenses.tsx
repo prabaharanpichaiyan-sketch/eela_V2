@@ -5,7 +5,8 @@ import {
   useUpdateExpense,
   useDeleteExpense,
   getListExpensesQueryKey,
-  getGetDashboardSummaryQueryKey
+  getGetDashboardSummaryQueryKey,
+  useListCategories
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { formatCurrency, formatDate } from "@/lib/format";
@@ -21,19 +22,32 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
 
-const categoryColors: Record<string, string> = {
-  ingredients: "bg-amber-50 text-amber-700",
-  packaging: "bg-rose-50 text-rose-700",
-  transport: "bg-violet-50 text-violet-700",
-  utilities: "bg-emerald-50 text-emerald-700",
-  other: "bg-gray-100 text-gray-600",
-};
+const CATEGORY_COLORS = [
+  "bg-amber-50 text-amber-700",
+  "bg-rose-50 text-rose-700",
+  "bg-violet-50 text-violet-700",
+  "bg-emerald-50 text-emerald-700",
+  "bg-sky-50 text-sky-700",
+  "bg-orange-50 text-orange-700",
+  "bg-teal-50 text-teal-700",
+  "bg-pink-50 text-pink-700",
+  "bg-indigo-50 text-indigo-700",
+  "bg-gray-100 text-gray-600",
+];
+
+function getCategoryColor(name: string): string {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return CATEGORY_COLORS[Math.abs(hash) % CATEGORY_COLORS.length];
+}
 
 const expenseSchema = z.object({
   name: z.string().min(1, "Name is required"),
   amount: z.coerce.number().min(0.01, "Amount must be positive"),
   date: z.string().min(1, "Date is required"),
-  category: z.enum(["ingredients", "packaging", "transport", "utilities", "other"]),
+  category: z.string().min(1, "Category is required"),
   notes: z.string().optional(),
 });
 
@@ -48,6 +62,7 @@ export default function Expenses() {
       queryKey: getListExpensesQueryKey({ category: categoryFilter !== "all" ? categoryFilter : undefined }) 
     } 
   });
+  const { data: categories } = useListCategories();
   
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<any>(null);
@@ -67,7 +82,7 @@ export default function Expenses() {
       name: "",
       amount: 0,
       date: new Date().toISOString().split('T')[0],
-      category: "ingredients",
+      category: "",
       notes: "",
     }
   });
@@ -184,16 +199,14 @@ export default function Expenses() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Category</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
                           <SelectTrigger className="rounded-lg"><SelectValue placeholder="Select category" /></SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="ingredients">Ingredients</SelectItem>
-                          <SelectItem value="packaging">Packaging</SelectItem>
-                          <SelectItem value="transport">Transport / Delivery</SelectItem>
-                          <SelectItem value="utilities">Utilities</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
+                          {categories?.map((cat) => (
+                            <SelectItem key={cat.id} value={cat.name}>{cat.name}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -228,11 +241,9 @@ export default function Expenses() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Categories</SelectItem>
-            <SelectItem value="ingredients">Ingredients</SelectItem>
-            <SelectItem value="packaging">Packaging</SelectItem>
-            <SelectItem value="transport">Transport</SelectItem>
-            <SelectItem value="utilities">Utilities</SelectItem>
-            <SelectItem value="other">Other</SelectItem>
+            {categories?.map((cat) => (
+              <SelectItem key={cat.id} value={cat.name}>{cat.name}</SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </div>
@@ -254,7 +265,7 @@ export default function Expenses() {
                   <h3 className="font-semibold text-sm md:text-[15px] truncate">{expense.name}</h3>
                   <div className="flex flex-wrap items-center gap-2 mt-1.5 text-xs md:text-sm">
                     <span className="text-muted-foreground">{formatDate(expense.date)}</span>
-                    <Badge className={`capitalize text-[11px] rounded-full border-0 font-semibold ${categoryColors[expense.category] || categoryColors.other}`}>{expense.category}</Badge>
+                    <Badge className={`capitalize text-[11px] rounded-full border-0 font-semibold ${getCategoryColor(expense.category)}`}>{expense.category}</Badge>
                   </div>
                 </div>
                 <div className="flex items-center gap-0.5 flex-shrink-0">

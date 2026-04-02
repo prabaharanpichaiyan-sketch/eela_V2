@@ -5,14 +5,13 @@
  * Bake Manager API
  * OpenAPI spec version: 0.1.0
  */
-import type { ExpenseCategory } from "./expenseCategory";
 
 export interface Expense {
   id: number;
   name: string;
   amount: number;
   date: Date;
-  category: ExpenseCategory;
+  category: string;
   /** @nullable */
   notes?: string | null;
   createdAt: Date;

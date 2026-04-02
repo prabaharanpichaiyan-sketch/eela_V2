@@ -1,11 +1,61 @@
+import { useState } from "react";
 import { useTheme } from "@/hooks/use-theme";
 import { useAuth } from "@workspace/replit-auth-web";
-import { Sun, Moon, Monitor, LogOut, Palette, User, Shield } from "lucide-react";
+import { useListCategories, useCreateCategory, useUpdateCategory, useDeleteCategory, getListCategoriesQueryKey } from "@workspace/api-client-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Sun, Moon, Monitor, LogOut, Palette, User, Shield, Tag, Plus, Pencil, Trash2, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Settings() {
   const { theme, setTheme } = useTheme();
   const { user, logout } = useAuth();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const { data: categories, isLoading: isLoadingCategories } = useListCategories();
+  const createMutation = useCreateCategory();
+  const updateMutation = useUpdateCategory();
+  const deleteMutation = useDeleteCategory();
+
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editingName, setEditingName] = useState("");
+
+  const invalidate = () => queryClient.invalidateQueries({ queryKey: getListCategoriesQueryKey() });
+
+  const handleAdd = () => {
+    if (!newCategoryName.trim()) return;
+    createMutation.mutate({ data: { name: newCategoryName.trim() } }, {
+      onSuccess: () => {
+        toast({ title: "Category added" });
+        setNewCategoryName("");
+        invalidate();
+      }
+    });
+  };
+
+  const handleUpdate = (id: number) => {
+    if (!editingName.trim()) return;
+    updateMutation.mutate({ id, data: { name: editingName.trim() } }, {
+      onSuccess: () => {
+        toast({ title: "Category updated" });
+        setEditingId(null);
+        setEditingName("");
+        invalidate();
+      }
+    });
+  };
+
+  const handleDelete = (id: number) => {
+    if (!confirm("Delete this category? Existing expenses using it will keep their category label.")) return;
+    deleteMutation.mutate({ id }, {
+      onSuccess: () => {
+        toast({ title: "Category deleted" });
+        invalidate();
+      }
+    });
+  };
 
   const themeOptions = [
     { value: "light" as const, label: "Light", icon: Sun, description: "Classic bright appearance" },
@@ -33,6 +83,98 @@ export default function Settings() {
           </div>
         </div>
       )}
+
+      <div className="bg-card rounded-lg shadow-sm overflow-hidden">
+        <div className="px-4 pt-4 pb-2 flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+            <Tag className="h-4 w-4 text-primary" />
+          </div>
+          <div>
+            <h2 className="text-sm font-semibold text-foreground">Expense Categories</h2>
+            <p className="text-[11px] text-muted-foreground">Manage your expense categories</p>
+          </div>
+        </div>
+        <div className="p-3 space-y-2">
+          {isLoadingCategories ? (
+            <div className="space-y-2">
+              {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-muted/50 rounded-lg h-10" />)}
+            </div>
+          ) : (
+            <>
+              {categories?.map((cat) => (
+                <div key={cat.id} className="flex items-center gap-2">
+                  {editingId === cat.id ? (
+                    <>
+                      <Input
+                        value={editingName}
+                        onChange={(e) => setEditingName(e.target.value)}
+                        className="flex-1 h-10 rounded-lg"
+                        autoFocus
+                      />
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-9 w-9 rounded-lg text-green-600 hover:bg-green-50"
+                        onClick={() => handleUpdate(cat.id)}
+                        disabled={updateMutation.isPending}
+                      >
+                        <Check className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-9 w-9 rounded-lg"
+                        onClick={() => { setEditingId(null); setEditingName(""); }}
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex-1 h-10 px-3 rounded-lg bg-muted/50 flex items-center">
+                        <span className="text-sm font-medium">{cat.name}</span>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-9 w-9 rounded-lg"
+                        onClick={() => { setEditingId(cat.id); setEditingName(cat.name); }}
+                      >
+                        <Pencil className="h-3.5 w-3.5 text-muted-foreground" />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-9 w-9 rounded-lg text-red-500 hover:bg-red-50"
+                        onClick={() => handleDelete(cat.id)}
+                        disabled={deleteMutation.isPending}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    </>
+                  )}
+                </div>
+              ))}
+              <div className="flex items-center gap-2 pt-1">
+                <Input
+                  value={newCategoryName}
+                  onChange={(e) => setNewCategoryName(e.target.value)}
+                  placeholder="New category name..."
+                  className="flex-1 h-10 rounded-lg"
+                />
+                <Button
+                  size="sm"
+                  className="h-10 px-4 rounded-lg gap-1.5"
+                  onClick={handleAdd}
+                  disabled={createMutation.isPending || !newCategoryName.trim()}
+                >
+                  <Plus className="h-4 w-4" /> Add
+                </Button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
 
       <div className="bg-card rounded-lg shadow-sm overflow-hidden">
         <div className="px-4 pt-4 pb-2 flex items-center gap-2">

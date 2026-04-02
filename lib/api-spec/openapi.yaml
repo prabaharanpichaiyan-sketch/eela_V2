@@ -25,6 +25,8 @@ tags:
     description: Payment ledger
   - name: dashboard
     description: Dashboard analytics
+  - name: categories
+    description: Expense category management
 
 paths:
   /healthz:
@@ -608,6 +610,77 @@ paths:
                 items:
                   $ref: "#/components/schemas/DuePayment"
 
+  # ─── Categories ───
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List expense categories
+      responses:
+        "200":
+          description: Categories list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+    post:
+      operationId: createCategory
+      tags: [categories]
+      summary: Create a category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCategoryBody"
+      responses:
+        "201":
+          description: Category created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+
+  /categories/{id}:
+    patch:
+      operationId: updateCategory
+      tags: [categories]
+      summary: Update a category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCategoryBody"
+      responses:
+        "200":
+          description: Category updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+    delete:
+      operationId: deleteCategory
+      tags: [categories]
+      summary: Delete a category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Category deleted
+
   # ─── Dashboard ───
   /dashboard/summary:
     get:
@@ -849,6 +922,32 @@ components:
         minThreshold:
           type: number
 
+    # ─── Categories ───
+    Category:
+      type: object
+      required: [id, name, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateCategoryBody:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+
+    UpdateCategoryBody:
+      type: object
+      properties:
+        name:
+          type: string
+
     # ─── Expenses ───
     Expense:
       type: object
@@ -865,7 +964,6 @@ components:
           format: date
         category:
           type: string
-          enum: [ingredients, packaging, transport, utilities, other]
         notes:
           type: ["string", "null"]
         createdAt:
@@ -885,7 +983,6 @@ components:
           format: date
         category:
           type: string
-          enum: [ingredients, packaging, transport, utilities, other]
         notes:
           type: string
 
@@ -901,7 +998,6 @@ components:
           format: date
         category:
           type: string
-          enum: [ingredients, packaging, transport, utilities, other]
         notes:
           type: string
 
