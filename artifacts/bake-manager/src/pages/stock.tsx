@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { 
   useListStockItems, 
   useCreateStockItem, 
@@ -27,13 +27,21 @@ import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
 const stockItemSchema = z.object({
   name: z.string().min(1, "Name is required"),
   quantity: z.coerce.number().min(0, "Quantity must be positive"),
-  unit: z.enum(["g", "ml", "pcs"]),
+  unit: z.enum(["kg", "g", "l", "ml", "pcs"]),
   purchasePrice: z.coerce.number().min(0, "Price must be positive"),
   purchaseDate: z.string().min(1, "Date is required"),
   packSize: z.coerce.number().optional(),
   packCount: z.coerce.number().optional(),
   minThreshold: z.coerce.number().min(0).default(0),
 });
+
+const unitConversions: Record<string, { base: string; factor: number }> = {
+  kg: { base: "g", factor: 1000 },
+  g: { base: "g", factor: 1 },
+  l: { base: "ml", factor: 1000 },
+  ml: { base: "ml", factor: 1 },
+  pcs: { base: "pcs", factor: 1 },
+};
 
 type StockItemFormValues = z.infer<typeof stockItemSchema>;
 
@@ -72,7 +80,31 @@ export default function Stock() {
     }
   });
 
+  const watchUnit = form.watch("unit");
+  const watchPackSize = form.watch("packSize");
+  const watchPackCount = form.watch("packCount");
+  const watchPurchasePrice = form.watch("purchasePrice");
+
+  const calcSummary = useMemo(() => {
+    const packSize = Number(watchPackSize) || 0;
+    const packCount = Number(watchPackCount) || 0;
+    const price = Number(watchPurchasePrice) || 0;
+    if (packSize <= 0 || packCount <= 0 || price <= 0) return null;
+    const conv = unitConversions[watchUnit] || { base: watchUnit, factor: 1 };
+    const totalInBase = packSize * conv.factor * packCount;
+    const pricePerUnit = price / totalInBase;
+    return {
+      totalQty: totalInBase,
+      baseUnit: conv.base,
+      pricePerUnit,
+    };
+  }, [watchUnit, watchPackSize, watchPackCount, watchPurchasePrice]);
+
   const onSubmit = (data: StockItemFormValues) => {
+    if (calcSummary) {
+      data.quantity = calcSummary.totalQty;
+      data.unit = calcSummary.baseUnit as any;
+    }
     if (editingItem) {
       updateMutation.mutate({ id: editingItem.id, data }, {
         onSuccess: () => {
@@ -112,7 +144,7 @@ export default function Stock() {
     form.reset({
       name: item.name,
       quantity: item.quantity,
-      unit: item.unit as "g" | "ml" | "pcs",
+      unit: item.unit as "kg" | "g" | "l" | "ml" | "pcs",
       purchasePrice: item.purchasePrice,
       purchaseDate: item.purchaseDate.split('T')[0],
       packSize: item.packSize || undefined,
@@ -223,8 +255,8 @@ export default function Stock() {
                     name="packSize"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Pack Size (Opt.)</FormLabel>
-                        <FormControl><Input type="number" step="0.01" min="0" {...field} value={field.value || ''} placeholder="e.g. 500" className="rounded-lg" /></FormControl>
+                        <FormLabel>Pack Size ({watchUnit})</FormLabel>
+                        <FormControl><Input type="number" step="0.01" min="0" {...field} value={field.value || ''} placeholder={watchUnit === "pcs" ? "e.g. 12" : "e.g. 1000"} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -234,13 +266,25 @@ export default function Stock() {
                     name="packCount"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Pack Count (Opt.)</FormLabel>
-                        <FormControl><Input type="number" min="0" {...field} value={field.value || ''} placeholder="e.g. 2" className="rounded-lg" /></FormControl>
+                        <FormLabel>No. of Packs</FormLabel>
+                        <FormControl><Input type="number" min="0" {...field} value={field.value || ''} placeholder="e.g. 5" className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
                 </div>
+                {calcSummary && (
+                  <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 space-y-1">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">Total Stock</span>
+                      <span className="font-medium">{calcSummary.totalQty.toLocaleString()} {calcSummary.baseUnit}</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">Price per {calcSummary.baseUnit}</span>
+                      <span className="font-semibold text-primary">{formatCurrency(calcSummary.pricePerUnit)}</span>
+                    </div>
+                  </div>
+                )}
                 <FormField
                   control={form.control}
                   name="minThreshold"
