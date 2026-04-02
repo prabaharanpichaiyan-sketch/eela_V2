@@ -189,17 +189,45 @@ export default function Products() {
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={form.control}
-                  name="sellingPrice"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Selling Price (₹)</FormLabel>
-                      <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className="grid grid-cols-2 gap-3">
+                  <FormField
+                    control={form.control}
+                    name="sellingPrice"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Selling Price (₹)</FormLabel>
+                        <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <div className="flex flex-col justify-end space-y-0.5">
+                    {(() => {
+                      const ingredientFields = form.watch("ingredients") || [];
+                      const totalCost = ingredientFields.reduce((sum: number, ing: any) => {
+                        const si = stockItems?.find(s => s.id === ing.stockItemId);
+                        return sum + (si ? si.pricePerUnit * (ing.quantityNeeded || 0) : 0);
+                      }, 0);
+                      const sellingPrice = Number(form.watch("sellingPrice")) || 0;
+                      const profit = sellingPrice - totalCost;
+                      if (totalCost <= 0) return null;
+                      return (
+                        <>
+                          <div className="flex justify-between text-sm font-bold text-red-600">
+                            <span>Expense</span>
+                            <span>{formatCurrency(totalCost)}</span>
+                          </div>
+                          {sellingPrice > 0 && (
+                            <div className="flex justify-between text-sm font-bold text-green-600">
+                              <span>Profit</span>
+                              <span>{formatCurrency(profit)}</span>
+                            </div>
+                          )}
+                        </>
+                      );
+                    })()}
+                  </div>
+                </div>
                 <div>
                   <label className="text-sm font-medium mb-2 block">Product Image (Optional)</label>
                   <input
@@ -340,20 +368,10 @@ export default function Products() {
                       const si = stockItems?.find(s => s.id === sid);
                       return sum + (si ? si.pricePerUnit * (qty || 0) : 0);
                     }, 0);
-                    const sellingPrice = Number(form.watch("sellingPrice")) || 0;
-                    const profit = sellingPrice - totalCost;
                     return (
-                      <div className="px-2.5 pt-1.5 border-t border-border/50 space-y-1">
-                        <div className="flex justify-between items-center text-sm font-bold text-red-600">
-                          <span>Expense</span>
-                          <span>{formatCurrency(totalCost)}</span>
-                        </div>
-                        {sellingPrice > 0 && (
-                          <div className="flex justify-between items-center text-sm font-bold text-green-600">
-                            <span>Profit</span>
-                            <span>{formatCurrency(profit)}</span>
-                          </div>
-                        )}
+                      <div className="flex justify-between items-center px-2.5 pt-1.5 border-t border-border/50 text-sm font-semibold">
+                        <span>Total Cost</span>
+                        <span>{formatCurrency(totalCost)}</span>
                       </div>
                     );
                   })()}
