@@ -16,6 +16,7 @@ import Customers from "@/pages/customers";
 import Orders from "@/pages/orders";
 import Payments from "@/pages/payments";
 import Settings from "@/pages/settings";
+import Notifications from "@/pages/notifications";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +46,7 @@ function Router() {
         <Route path="/orders" component={Orders} />
         <Route path="/payments" component={Payments} />
         <Route path="/settings" component={Settings} />
+        <Route path="/notifications" component={Notifications} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

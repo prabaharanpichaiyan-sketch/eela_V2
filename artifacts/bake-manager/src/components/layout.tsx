@@ -105,9 +105,13 @@ function SidebarNav({ onCalendarOpen }: { onCalendarOpen: () => void }) {
               <Settings className="h-[18px] w-[18px]" />
               Settings
             </Link>
-            <button
-              className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-md transition-all text-[13px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground w-full"
-              onClick={() => {}}
+            <Link
+              href="/notifications"
+              className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-md transition-all text-[13px] font-medium w-full ${
+                location === "/notifications"
+                  ? "bg-primary/10 text-primary font-semibold"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              }`}
             >
               <span className="flex items-center gap-3">
                 <Bell className="h-[18px] w-[18px]" />
@@ -118,7 +122,7 @@ function SidebarNav({ onCalendarOpen }: { onCalendarOpen: () => void }) {
                   {notifCount > 99 ? "99+" : notifCount}
                 </span>
               )}
-            </button>
+            </Link>
           </div>
         </div>
       </nav>
@@ -151,14 +155,14 @@ function TopBar() {
 
   return (
     <div className="hidden md:flex items-center justify-end gap-3 px-6 py-3 border-b border-border bg-card">
-      <button className="relative p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
+      <Link href="/notifications" className="relative p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
         <Bell className="h-5 w-5" />
         {notifCount > 0 && (
           <span className="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-primary text-primary-foreground text-[9px] font-bold flex items-center justify-center">
             {notifCount > 99 ? "99+" : notifCount}
           </span>
         )}
-      </button>
+      </Link>
       <div className="flex items-center gap-2.5 pl-2 border-l border-border">
         <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">
           {user?.username?.[0]?.toUpperCase() || "C"}
@@ -187,14 +191,14 @@ function MobileHeader() {
         <Link href="/settings" className="p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground">
           <Settings className="h-5 w-5" />
         </Link>
-        <button className="relative p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground">
+        <Link href="/notifications" className="relative p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground">
           <Bell className="h-5 w-5" />
           {notifCount > 0 && (
             <span className="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-primary text-primary-foreground text-[9px] font-bold flex items-center justify-center">
               {notifCount > 99 ? "99+" : notifCount}
             </span>
           )}
-        </button>
+        </Link>
       </div>
     </div>
   );
