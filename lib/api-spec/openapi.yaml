@@ -614,6 +614,17 @@ paths:
       operationId: getDashboardSummary
       tags: [dashboard]
       summary: Get dashboard summary cards
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
       responses:
         "200":
           description: Dashboard summary
@@ -634,6 +645,16 @@ paths:
           schema:
             type: string
             enum: [daily, weekly, monthly]
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
       responses:
         "200":
           description: Chart data

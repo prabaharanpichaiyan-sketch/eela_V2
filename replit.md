@@ -20,7 +20,7 @@ Full-stack web application for managing a home baking business. Built with React
 
 ## Features
 
-- **Dashboard**: Summary cards (sales, expenses, profit, pending payments), sales vs expenses chart, recent orders, low stock alerts
+- **Dashboard**: Summary cards (sales, expenses, profit, pending payments), sales vs expenses chart, recent orders, low stock alerts, time range filter dropdown (All Time, Last 7 Days, Last 30 Days, Custom Range) with date-filtered API queries
 - **Stock Manager**: Add/edit/delete inventory items, automatic price-per-unit calculation, low stock alerts with configurable thresholds, bulk pack support
 - **Expense Tracker**: Track all expenses by category, date range filtering, auto-record on stock purchase
 - **Products**: Create products with ingredient linking to stock items, automatic cost price calculation

@@ -27,6 +27,7 @@ export * from "./duePayment";
 export * from "./errorEnvelope";
 export * from "./expense";
 export * from "./expenseCategory";
+export * from "./getDashboardSummaryParams";
 export * from "./getSalesExpensesChartParams";
 export * from "./getSalesExpensesChartPeriod";
 export * from "./handleBrowserLoginCallbackParams";

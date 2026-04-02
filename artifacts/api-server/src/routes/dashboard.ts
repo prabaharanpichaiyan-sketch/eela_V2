@@ -4,11 +4,30 @@ import { sql } from "drizzle-orm";
 import { db, ordersTable, expensesTable, stockItemsTable, customersTable, paymentsTable } from "@workspace/db";
 import {
   GetDashboardSummaryResponse,
+  GetDashboardSummaryQueryParams,
   GetSalesExpensesChartQueryParams,
   GetSalesExpensesChartResponse,
 } from "@workspace/api-zod";
 
 const router: IRouter = Router();
+
+const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+function parseDate(s: string | undefined): Date | undefined {
+  if (!s || !DATE_REGEX.test(s)) return undefined;
+  const d = new Date(s);
+  if (isNaN(d.getTime())) return undefined;
+  return d;
+}
+
+function buildDateFilters(from: string | undefined, to: string | undefined, dateCol: any) {
+  const filters: any[] = [];
+  const fromDate = parseDate(from);
+  const toDate = parseDate(to);
+  if (fromDate) filters.push(gte(dateCol, fromDate));
+  if (toDate) filters.push(lte(dateCol, new Date(toDate.getTime() + 86400000 - 1)));
+  return filters;
+}
 
 router.get("/dashboard/summary", async (req, res): Promise<void> => {
   if (!req.isAuthenticated()) {
@@ -16,13 +35,20 @@ router.get("/dashboard/summary", async (req, res): Promise<void> => {
     return;
   }
 
-  const salesResult = await db.select({ total: sql<number>`COALESCE(SUM(${ordersTable.totalAmount}), 0)` }).from(ordersTable).where(eq(ordersTable.userId, req.user.id));
+  const qp = GetDashboardSummaryQueryParams.safeParse(req.query);
+  const from = qp.success ? qp.data.from : undefined;
+  const to = qp.success ? qp.data.to : undefined;
+
+  const orderDateFilters = buildDateFilters(from, to, ordersTable.createdAt);
+  const expenseDateFilters = buildDateFilters(from, to, expensesTable.date);
+
+  const salesResult = await db.select({ total: sql<number>`COALESCE(SUM(${ordersTable.totalAmount}), 0)` }).from(ordersTable).where(and(eq(ordersTable.userId, req.user.id), ...orderDateFilters));
   const totalSales = Number(salesResult[0]?.total ?? 0);
 
-  const expensesResult = await db.select({ total: sql<number>`COALESCE(SUM(${expensesTable.amount}), 0)` }).from(expensesTable).where(eq(expensesTable.userId, req.user.id));
+  const expensesResult = await db.select({ total: sql<number>`COALESCE(SUM(${expensesTable.amount}), 0)` }).from(expensesTable).where(and(eq(expensesTable.userId, req.user.id), ...expenseDateFilters));
   const totalExpenses = Number(expensesResult[0]?.total ?? 0);
 
-  const orderCount = await db.select({ count: sql<number>`COUNT(*)` }).from(ordersTable).where(eq(ordersTable.userId, req.user.id));
+  const orderCount = await db.select({ count: sql<number>`COUNT(*)` }).from(ordersTable).where(and(eq(ordersTable.userId, req.user.id), ...orderDateFilters));
   const totalOrders = Number(orderCount[0]?.count ?? 0);
 
   const customerCount = await db.select({ count: sql<number>`COUNT(*)` }).from(customersTable).where(eq(customersTable.userId, req.user.id));
@@ -36,7 +62,7 @@ router.get("/dashboard/summary", async (req, res): Promise<void> => {
   );
   const lowStockCount = Number(lowStockResult[0]?.count ?? 0);
 
-  const allOrders = await db.select({ id: ordersTable.id, totalAmount: ordersTable.totalAmount }).from(ordersTable).where(eq(ordersTable.userId, req.user.id));
+  const allOrders = await db.select({ id: ordersTable.id, totalAmount: ordersTable.totalAmount }).from(ordersTable).where(and(eq(ordersTable.userId, req.user.id), ...orderDateFilters));
   let pendingPayments = 0;
   for (const order of allOrders) {
     const paymentRows = await db.select({ total: sql<number>`COALESCE(SUM(${paymentsTable.amount}), 0)` }).from(paymentsTable).where(eq(paymentsTable.orderId, order.id));
@@ -65,6 +91,8 @@ router.get("/dashboard/sales-expenses", async (req, res): Promise<void> => {
 
   const queryParsed = GetSalesExpensesChartQueryParams.safeParse(req.query);
   const period = queryParsed.success ? (queryParsed.data.period || "monthly") : "monthly";
+  const from = queryParsed.success ? queryParsed.data.from : undefined;
+  const to = queryParsed.success ? queryParsed.data.to : undefined;
 
   let dateFormat: string;
   switch (period) {
@@ -84,7 +112,7 @@ router.get("/dashboard/sales-expenses", async (req, res): Promise<void> => {
     SELECT TO_CHAR(created_at, ${sql.raw(`'${dateFormat}'`)}) as label,
            COALESCE(SUM(total_amount), 0) as sales
     FROM orders
-    WHERE user_id = ${req.user.id}
+    WHERE user_id = ${req.user.id} ${parseDate(from) ? sql`AND created_at >= ${parseDate(from)!}` : sql``} ${parseDate(to) ? sql`AND created_at <= ${new Date(parseDate(to)!.getTime() + 86400000 - 1)}` : sql``}
     GROUP BY label
     ORDER BY label
   `);
@@ -93,7 +121,7 @@ router.get("/dashboard/sales-expenses", async (req, res): Promise<void> => {
     SELECT TO_CHAR(date::timestamp, ${sql.raw(`'${dateFormat}'`)}) as label,
            COALESCE(SUM(amount), 0) as expenses
     FROM expenses
-    WHERE user_id = ${req.user.id}
+    WHERE user_id = ${req.user.id} ${parseDate(from) ? sql`AND date::timestamp >= ${parseDate(from)!}` : sql``} ${parseDate(to) ? sql`AND date::timestamp <= ${new Date(parseDate(to)!.getTime() + 86400000 - 1)}` : sql``}
     GROUP BY label
     ORDER BY label
   `);

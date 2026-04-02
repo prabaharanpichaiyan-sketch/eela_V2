@@ -639,6 +639,11 @@ export const GetDuePaymentsResponse = zod.array(GetDuePaymentsResponseItem);
 /**
  * @summary Get dashboard summary cards
  */
+export const GetDashboardSummaryQueryParams = zod.object({
+  from: zod.coerce.string().optional(),
+  to: zod.coerce.string().optional(),
+});
+
 export const GetDashboardSummaryResponse = zod.object({
   totalSales: zod.number(),
   totalExpenses: zod.number(),
@@ -654,6 +659,8 @@ export const GetDashboardSummaryResponse = zod.object({
  */
 export const GetSalesExpensesChartQueryParams = zod.object({
   period: zod.enum(["daily", "weekly", "monthly"]).optional(),
+  from: zod.coerce.string().optional(),
+  to: zod.coerce.string().optional(),
 });
 
 export const GetSalesExpensesChartResponseItem = zod.object({

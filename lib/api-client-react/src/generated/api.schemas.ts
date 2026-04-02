@@ -392,8 +392,15 @@ export const ListPaymentsStatus = {
   pending: "pending",
 } as const;
 
+export type GetDashboardSummaryParams = {
+  from?: string;
+  to?: string;
+};
+
 export type GetSalesExpensesChartParams = {
   period?: GetSalesExpensesChartPeriod;
+  from?: string;
+  to?: string;
 };
 
 export type GetSalesExpensesChartPeriod =

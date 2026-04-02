@@ -9,4 +9,6 @@ import type { GetSalesExpensesChartPeriod } from "./getSalesExpensesChartPeriod"
 
 export type GetSalesExpensesChartParams = {
   period?: GetSalesExpensesChartPeriod;
+  from?: string;
+  to?: string;
 };
