@@ -9,7 +9,6 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { AlertCircle, TrendingUp, Receipt, PackageSearch, Users, ShoppingBag, Banknote, CalendarDays } from "lucide-react";
@@ -17,41 +16,71 @@ import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tool
 import type { DateRange } from "react-day-picker";
 import { cn } from "@/lib/utils";
 
-type RangePreset = "all" | "week" | "month" | "custom";
+type RangePreset = "all" | "7d" | "14d" | "30d" | "month" | "custom";
 
-const PRESET_LABELS: Record<RangePreset, string> = {
-  all: "All Time",
-  week: "7 Days",
-  month: "30 Days",
-  custom: "Custom",
-};
+const PRESETS: { value: RangePreset; label: string }[] = [
+  { value: "all", label: "All Time" },
+  { value: "7d", label: "Last 7 days" },
+  { value: "14d", label: "Last 14 days" },
+  { value: "30d", label: "Last 30 days" },
+  { value: "month", label: "This month" },
+  { value: "custom", label: "Custom" },
+];
 
 function toDateString(d: Date): string {
   return d.toISOString().slice(0, 10);
 }
 
-function getDateRange(preset: RangePreset, customRange?: DateRange): { from?: string; to?: string } {
+function getPresetRange(preset: RangePreset): { from?: Date; to?: Date } {
   const now = new Date();
   switch (preset) {
-    case "week": {
+    case "7d": {
       const d = new Date(now);
       d.setDate(d.getDate() - 7);
-      return { from: toDateString(d), to: toDateString(now) };
+      return { from: d, to: now };
     }
-    case "month": {
+    case "14d": {
+      const d = new Date(now);
+      d.setDate(d.getDate() - 14);
+      return { from: d, to: now };
+    }
+    case "30d": {
       const d = new Date(now);
       d.setDate(d.getDate() - 30);
-      return { from: toDateString(d), to: toDateString(now) };
+      return { from: d, to: now };
     }
-    case "custom":
-      return {
-        from: customRange?.from ? toDateString(customRange.from) : undefined,
-        to: customRange?.to ? toDateString(customRange.to) : undefined,
-      };
-    case "all":
+    case "month": {
+      const d = new Date(now.getFullYear(), now.getMonth(), 1);
+      return { from: d, to: now };
+    }
     default:
       return {};
   }
+}
+
+function getDateRange(preset: RangePreset, customRange?: DateRange): { from?: string; to?: string } {
+  if (preset === "custom") {
+    return {
+      from: customRange?.from ? toDateString(customRange.from) : undefined,
+      to: customRange?.to ? toDateString(customRange.to) : undefined,
+    };
+  }
+  if (preset === "all") return {};
+  const r = getPresetRange(preset);
+  return {
+    from: r.from ? toDateString(r.from) : undefined,
+    to: r.to ? toDateString(r.to) : undefined,
+  };
+}
+
+function getDisplayLabel(preset: RangePreset, customRange?: DateRange): string {
+  if (preset === "custom" && customRange?.from) {
+    return customRange.to
+      ? `${format(customRange.from, "MMM d")} – ${format(customRange.to, "MMM d")}`
+      : format(customRange.from, "MMM d") + " –";
+  }
+  const found = PRESETS.find((p) => p.value === preset);
+  return found?.label || "All Time";
 }
 
 export default function Dashboard() {
@@ -61,29 +90,27 @@ export default function Dashboard() {
 
   const dateRange = useMemo(() => getDateRange(rangePreset, customRange), [rangePreset, customRange]);
 
-  const chartPeriod = rangePreset === "week" ? "daily" : rangePreset === "month" ? "daily" : "monthly";
+  const chartPeriod = (rangePreset === "7d" || rangePreset === "14d") ? "daily" : rangePreset === "30d" || rangePreset === "month" ? "daily" : "monthly";
 
   const { data: summary, isLoading: isLoadingSummary } = useGetDashboardSummary(dateRange);
   const { data: chartData, isLoading: isLoadingChart } = useGetSalesExpensesChart({ period: chartPeriod, ...dateRange });
   const { data: recentOrders, isLoading: isLoadingOrders } = useGetRecentOrders();
   const { data: lowStockItems, isLoading: isLoadingStock } = useGetLowStockItems();
 
-  function handlePreset(p: RangePreset) {
-    if (p === "custom") {
-      setRangePreset("custom");
-      setCalendarOpen(true);
-    } else {
-      setRangePreset(p);
+  function handlePresetClick(p: RangePreset) {
+    setRangePreset(p);
+    if (p !== "custom") {
       setCustomRange(undefined);
       setCalendarOpen(false);
     }
   }
 
-  const customLabel = customRange?.from
-    ? customRange.to
-      ? `${format(customRange.from, "MMM d")} – ${format(customRange.to, "MMM d")}`
-      : format(customRange.from, "MMM d") + " –"
-    : "Pick dates";
+  const calendarSelected: DateRange | undefined =
+    rangePreset === "custom"
+      ? customRange
+      : rangePreset !== "all"
+        ? getPresetRange(rangePreset) as DateRange
+        : undefined;
 
   if (isLoadingSummary || isLoadingChart || isLoadingOrders || isLoadingStock) {
     return (
@@ -106,42 +133,21 @@ export default function Dashboard() {
           <p className="text-muted-foreground text-sm mt-1">Here is how your business is doing today.</p>
         </div>
 
-        <div className="relative flex items-center bg-muted/60 rounded-xl p-1 flex-shrink-0 self-start">
-          {(["all", "week", "month"] as RangePreset[]).map((p) => (
-            <button
-              key={p}
-              onClick={() => handlePreset(p)}
-              className={cn(
-                "relative z-10 px-4 py-2 text-[13px] font-semibold rounded-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                rangePreset === p
-                  ? "bg-card text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.08),0_2px_8px_rgba(0,0,0,0.06)]"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {PRESET_LABELS[p]}
+        <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+          <PopoverTrigger asChild>
+            <button className="flex items-center gap-2 px-4 py-2 bg-card border border-border rounded-lg shadow-sm text-[13px] font-medium text-foreground hover:bg-accent/50 transition-colors flex-shrink-0 self-start">
+              <CalendarDays className="h-4 w-4 text-muted-foreground" />
+              {getDisplayLabel(rangePreset, customRange)}
             </button>
-          ))}
-          <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
-            <PopoverTrigger asChild>
-              <button
-                onClick={() => handlePreset("custom")}
-                className={cn(
-                  "relative z-10 flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold rounded-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                  rangePreset === "custom"
-                    ? "bg-card text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.08),0_2px_8px_rgba(0,0,0,0.06)]"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <CalendarDays className="h-3.5 w-3.5" />
-                {rangePreset === "custom" ? customLabel : "Custom"}
-              </button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0" align="end" sideOffset={8}>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0" align="end" sideOffset={8}>
+            <div className="flex">
               <Calendar
-                className="p-4 [--cell-size:2.75rem]"
+                className="p-4 [--cell-size:2.75rem] border-r border-border"
                 mode="range"
-                selected={customRange}
+                selected={calendarSelected}
                 onSelect={(range) => {
+                  setRangePreset("custom");
                   setCustomRange(range);
                   if (range?.from && range?.to) {
                     setCalendarOpen(false);
@@ -150,9 +156,25 @@ export default function Dashboard() {
                 numberOfMonths={1}
                 disabled={{ after: new Date() }}
               />
-            </PopoverContent>
-          </Popover>
-        </div>
+              <div className="flex flex-col py-3 px-1 min-w-[140px]">
+                {PRESETS.map((p) => (
+                  <button
+                    key={p.value}
+                    onClick={() => handlePresetClick(p.value)}
+                    className={cn(
+                      "px-4 py-2 text-[13px] text-left rounded-md transition-colors",
+                      rangePreset === p.value
+                        ? "text-primary font-semibold bg-primary/5"
+                        : "text-foreground hover:bg-accent font-medium"
+                    )}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </PopoverContent>
+        </Popover>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
