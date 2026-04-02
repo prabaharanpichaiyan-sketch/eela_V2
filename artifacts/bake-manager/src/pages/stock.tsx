@@ -96,6 +96,7 @@ export default function Stock() {
     return {
       totalQty: totalInBase,
       baseUnit: conv.base,
+      totalPrice: price,
       pricePerUnit,
     };
   }, [watchUnit, watchPackSize, watchPackCount, watchPurchasePrice]);
@@ -231,7 +232,7 @@ export default function Stock() {
                     name="purchasePrice"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Purchase Price (₹/{watchUnit})</FormLabel>
+                        <FormLabel>Purchase Price (₹)</FormLabel>
                         <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
@@ -280,6 +281,10 @@ export default function Stock() {
                       <span className="font-medium">{calcSummary.totalQty.toLocaleString()} {calcSummary.baseUnit}</span>
                     </div>
                     <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">Total Price</span>
+                      <span className="font-medium">{formatCurrency(calcSummary.totalPrice)}</span>
+                    </div>
+                    <div className="flex justify-between text-sm border-t border-primary/10 pt-1">
                       <span className="text-muted-foreground">Price per {calcSummary.baseUnit}</span>
                       <span className="font-semibold text-primary">{formatCurrency(calcSummary.pricePerUnit)}</span>
                     </div>
