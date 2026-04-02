@@ -64,6 +64,22 @@ artifacts-monorepo/
 - `payments` - Payment records per order
 - `customers` - Customer directory
 
+## Deployment (Netlify + Supabase)
+
+The app is configured for serverless deployment on Netlify with Supabase PostgreSQL:
+
+- **Frontend** → static files served by Netlify CDN
+- **Backend** → Express wrapped with `serverless-http` as a Netlify Function
+- **Database** → Supabase PostgreSQL (same Drizzle ORM, just different connection string)
+
+Key files:
+- `netlify.toml` — Netlify build config + redirects
+- `scripts/build-netlify.sh` — Full build script for Netlify
+- `artifacts/api-server/src/netlify.ts` — Serverless function entry point
+- `artifacts/api-server/build-netlify.mjs` — esbuild config for the function
+- `DEPLOY.md` — Step-by-step deployment guide
+- `.env.example` — Required environment variables
+
 ## Key Commands
 
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API types after spec changes
@@ -71,6 +87,7 @@ artifacts-monorepo/
 - `pnpm --filter @workspace/api-server run dev` — run API server
 - `pnpm --filter @workspace/bake-manager run dev` — run frontend dev server
 - `pnpm run typecheck` — full typecheck across workspace
+- `bash scripts/build-netlify.sh` — build for Netlify deployment
 
 ## API Routes
 

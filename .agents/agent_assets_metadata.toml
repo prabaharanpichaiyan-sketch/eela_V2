@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "T8U_zuJBDcInLCxv4bozu"
+uri = "file://DEPLOY.md"
+type = "text"
+title = "Netlify + Supabase Deployment Guide"
