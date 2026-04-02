@@ -201,7 +201,7 @@ export default function Products() {
                   )}
                 />
                 <div>
-                  <FormLabel className="text-sm font-medium mb-2 block">Product Image (Optional)</FormLabel>
+                  <label className="text-sm font-medium mb-2 block">Product Image (Optional)</label>
                   <input
                     ref={fileInputRef}
                     type="file"
