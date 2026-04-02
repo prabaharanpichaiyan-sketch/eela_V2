@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/format";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { AlertCircle, TrendingUp, Receipt, PackageSearch, ShoppingBag, Banknote, CalendarDays } from "lucide-react";
+import { AlertCircle, TrendingUp, Receipt, Banknote, CalendarDays } from "lucide-react";
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
 import type { DateRange } from "react-day-picker";
 import { cn } from "@/lib/utils";
@@ -197,19 +197,6 @@ export default function Dashboard() {
           icon={AlertCircle} 
           color="red"
           alert={summary?.pendingPayments && summary.pendingPayments > 0 ? true : false}
-        />
-        <SummaryCard 
-          title="Low Stock" 
-          value={summary?.lowStockCount || 0} 
-          icon={PackageSearch} 
-          color="orange"
-          alert={summary?.lowStockCount && summary.lowStockCount > 0 ? true : false}
-        />
-        <SummaryCard 
-          title="Orders" 
-          value={summary?.totalOrders || 0} 
-          icon={ShoppingBag} 
-          color="purple"
         />
       </div>
 
