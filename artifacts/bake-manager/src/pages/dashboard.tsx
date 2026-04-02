@@ -107,7 +107,7 @@ export default function Dashboard() {
         ? getPresetRange(rangePreset) as DateRange
         : undefined;
 
-  if (isLoadingSummary || isLoadingChart || isLoadingOrders || isLoadingStock) {
+  if (isLoadingSummary || isLoadingChart) {
     return (
       <div className="space-y-4">
         <h1 className="text-2xl md:text-3xl font-bold">Dashboard</h1>
