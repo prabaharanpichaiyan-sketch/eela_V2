@@ -6,13 +6,14 @@ import {
   useDeleteStockItem,
   getListStockItemsQueryKey,
   getGetLowStockItemsQueryKey,
-  getGetDashboardSummaryQueryKey
+  getGetDashboardSummaryQueryKey,
+  getListExpensesQueryKey
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Pencil, Trash2, Search, AlertCircle } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, AlertCircle, Receipt } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -122,6 +123,7 @@ export default function Stock() {
           toast({ title: "Stock item added" });
           setIsAddOpen(false);
           invalidateQueries();
+          queryClient.invalidateQueries({ queryKey: getListExpensesQueryKey() });
           form.reset();
         }
       });
@@ -288,6 +290,12 @@ export default function Stock() {
                     </FormItem>
                   )}
                 />
+                {!editingItem && watchPurchasePrice > 0 && (
+                  <p className="text-xs text-muted-foreground flex items-center gap-1.5 bg-muted/50 rounded-lg px-3 py-2">
+                    <Receipt className="h-3.5 w-3.5 flex-shrink-0 text-primary" />
+                    An expense of {formatCurrency(watchPurchasePrice)} will be auto-added under "Ingredients".
+                  </p>
+                )}
                 <Button type="submit" className="w-full h-11 rounded-lg" disabled={createMutation.isPending || updateMutation.isPending}>
                   {editingItem ? "Save Changes" : "Add to Pantry"}
                 </Button>

@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
 import { eq, and, lte } from "drizzle-orm";
-import { db, stockItemsTable } from "@workspace/db";
+import { db, stockItemsTable, expensesTable } from "@workspace/db";
 import {
   CreateStockItemBody,
   GetStockItemParams,
@@ -42,16 +42,31 @@ router.post("/stock", async (req, res): Promise<void> => {
   const { packSize, packCount, ...rest } = parsed.data;
   const pricePerUnit = calculatePricePerUnit(rest.purchasePrice, rest.quantity, packSize, packCount);
 
-  const [item] = await db.insert(stockItemsTable).values({
-    ...rest,
-    packSize: packSize ?? null,
-    packCount: packCount ?? null,
-    pricePerUnit,
-    minThreshold: parsed.data.minThreshold ?? 0,
-    userId: req.user.id,
-  }).returning();
+  const result = await db.transaction(async (tx) => {
+    const [item] = await tx.insert(stockItemsTable).values({
+      ...rest,
+      packSize: packSize ?? null,
+      packCount: packCount ?? null,
+      pricePerUnit,
+      minThreshold: parsed.data.minThreshold ?? 0,
+      userId: req.user.id,
+    }).returning();
 
-  res.status(201).json(GetStockItemResponse.parse(item));
+    if (rest.purchasePrice > 0) {
+      await tx.insert(expensesTable).values({
+        name: `Stock: ${rest.name}`,
+        amount: rest.purchasePrice,
+        date: new Date().toISOString().split("T")[0],
+        category: "Ingredients",
+        notes: `Auto-created from stock purchase`,
+        userId: req.user.id,
+      });
+    }
+
+    return item;
+  });
+
+  res.status(201).json(GetStockItemResponse.parse(result));
 });
 
 router.get("/stock/low", async (req, res): Promise<void> => {
