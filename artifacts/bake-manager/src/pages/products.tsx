@@ -276,44 +276,77 @@ export default function Products() {
                     </div>
                   )}
 
-                  {fields.map((field, index) => (
-                    <div key={field.id} className="flex gap-2 items-center bg-muted/30 p-2.5 rounded-lg">
-                      <FormField
-                        control={form.control}
-                        name={`ingredients.${index}.stockItemId`}
-                        render={({ field }) => (
-                          <FormItem className="flex-1 space-y-0">
-                            <FormLabel className="sr-only">Ingredient</FormLabel>
-                            <Select onValueChange={(val) => field.onChange(Number(val))} value={field.value ? field.value.toString() : ""}>
-                              <FormControl>
-                                <SelectTrigger className="h-9 rounded-lg"><SelectValue placeholder="Select ingredient" /></SelectTrigger>
-                              </FormControl>
-                              <SelectContent>
-                                {stockItems?.map(item => (
-                                  <SelectItem key={item.id} value={item.id.toString()}>{item.name} ({item.unit})</SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name={`ingredients.${index}.quantityNeeded`}
-                        render={({ field }) => (
-                          <FormItem className="w-20 space-y-0">
-                            <FormLabel className="sr-only">Quantity</FormLabel>
-                            <FormControl><Input type="number" step="0.01" className="h-9 rounded-lg" {...field} /></FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <Button type="button" variant="ghost" size="icon" className="h-9 w-9 flex-shrink-0 rounded-lg" onClick={() => remove(index)}>
-                        <Trash2 className="h-3.5 w-3.5 text-red-500" />
-                      </Button>
+                  {fields.length > 0 && (
+                    <div className="flex gap-2 px-2.5 text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+                      <span className="flex-1">Ingredient</span>
+                      <span className="w-20 text-center">Qty</span>
+                      <span className="w-16 text-right">Price</span>
+                      <span className="w-9" />
                     </div>
-                  ))}
+                  )}
+
+                  {fields.map((field, index) => {
+                    const watchedStockId = form.watch(`ingredients.${index}.stockItemId`);
+                    const watchedQty = form.watch(`ingredients.${index}.quantityNeeded`);
+                    const stockItem = stockItems?.find(s => s.id === watchedStockId);
+                    const linePrice = stockItem ? stockItem.pricePerUnit * (watchedQty || 0) : 0;
+                    return (
+                      <div key={field.id} className="flex gap-2 items-center bg-muted/30 p-2.5 rounded-lg">
+                        <FormField
+                          control={form.control}
+                          name={`ingredients.${index}.stockItemId`}
+                          render={({ field }) => (
+                            <FormItem className="flex-1 space-y-0">
+                              <FormLabel className="sr-only">Ingredient</FormLabel>
+                              <Select onValueChange={(val) => field.onChange(Number(val))} value={field.value ? field.value.toString() : ""}>
+                                <FormControl>
+                                  <SelectTrigger className="h-9 rounded-lg"><SelectValue placeholder="Select ingredient" /></SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {stockItems?.map(item => (
+                                    <SelectItem key={item.id} value={item.id.toString()}>{item.name} ({item.unit})</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name={`ingredients.${index}.quantityNeeded`}
+                          render={({ field }) => (
+                            <FormItem className="w-20 space-y-0">
+                              <FormLabel className="sr-only">Quantity</FormLabel>
+                              <FormControl><Input type="number" step="0.01" className="h-9 rounded-lg" {...field} /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <span className="w-16 text-right text-xs font-medium text-muted-foreground tabular-nums">
+                          {formatCurrency(linePrice)}
+                        </span>
+                        <Button type="button" variant="ghost" size="icon" className="h-9 w-9 flex-shrink-0 rounded-lg" onClick={() => remove(index)}>
+                          <Trash2 className="h-3.5 w-3.5 text-red-500" />
+                        </Button>
+                      </div>
+                    );
+                  })}
+
+                  {fields.length > 0 && (() => {
+                    const totalCost = fields.reduce((sum, _, index) => {
+                      const sid = form.watch(`ingredients.${index}.stockItemId`);
+                      const qty = form.watch(`ingredients.${index}.quantityNeeded`);
+                      const si = stockItems?.find(s => s.id === sid);
+                      return sum + (si ? si.pricePerUnit * (qty || 0) : 0);
+                    }, 0);
+                    return (
+                      <div className="flex justify-between items-center px-2.5 pt-1.5 border-t border-border/50 text-sm font-semibold">
+                        <span>Total Cost</span>
+                        <span>{formatCurrency(totalCost)}</span>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 <Button type="submit" className="w-full h-11 rounded-lg" disabled={createMutation.isPending || updateMutation.isPending}>
