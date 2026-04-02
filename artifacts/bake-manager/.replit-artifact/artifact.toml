@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Bake Manager"
+version = "1.0.0"
+id = "artifacts/bake-manager"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24463
+
+[services.development]
+run = "pnpm --filter @workspace/bake-manager run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bake-manager", "run", "build" ]
+publicDir = "artifacts/bake-manager/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24463"
+BASE_PATH = "/"

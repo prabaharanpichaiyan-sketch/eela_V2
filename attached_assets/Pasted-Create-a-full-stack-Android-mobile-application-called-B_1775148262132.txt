@@ -1,0 +1,145 @@
+Create a full-stack Android mobile application called "Bake Manager" for managing a home baking business.
+
+Technology preference:
+- Frontend: Android (Kotlin + Jetpack Compose OR Flutter if cross-platform)
+- Backend: Firebase (Authentication + Firestore + Storage) OR REST API (Node.js / .NET)
+- Database: Cloud Firestore or SQLite (offline support required)
+
+The app must be mobile responsive, simple UI, and easy to use for non-technical users.
+
+----------------------------------------
+FEATURES REQUIRED
+----------------------------------------
+
+1. LOGIN PAGE
+- Email/password login
+- Optional Google login
+- Forgot password
+- Keep user logged in (session persistence)
+
+----------------------------------------
+
+2. STOCK MANAGER (INVENTORY)
+- Add/Edit/Delete stock items (e.g., flour, sugar, butter)
+- Fields:
+  - Item name
+  - Quantity purchased
+  - Unit (g/ml/pcs)
+  - Purchase price
+  - Purchase date
+  - Bulk pack support (e.g., 500g x 2 packets)
+- Automatically calculate:
+  - Price per unit (per g/ml/pc)
+- Stock consumption:
+  - When an order is created, deduct ingredients automatically
+- Low stock alert:
+  - Allow setting minimum threshold
+  - Show alerts when stock is low
+
+----------------------------------------
+
+3. EXPENSE MANAGER
+- Track all expenses (mainly from stock purchases)
+- Fields:
+  - Expense name
+  - Amount
+  - Date
+  - Category (ingredients, packaging, transport, etc.)
+- Automatically record expense when stock is added
+- Filter expenses by date range
+
+----------------------------------------
+
+4. PRODUCTS PAGE
+- Create products (e.g., cakes, cookies)
+- Add:
+  - Product name
+  - Image upload
+  - Selling price
+  - Ingredients required (linked to stock items)
+  - Quantity of each ingredient needed per product
+- Automatically calculate cost per product (based on stock unit price)
+
+----------------------------------------
+
+5. ORDERS PAGE
+- Create new order:
+  - Select customer
+  - Select products (multiple items)
+  - Quantity
+- Auto calculate:
+  - Total price
+  - Profit (optional)
+- On order creation:
+  - Deduct stock automatically
+- Generate invoice:
+  - PDF or shareable format
+
+----------------------------------------
+
+6. CUSTOMER MANAGEMENT
+- Add/Edit/Delete customers
+- Fields:
+  - Name
+  - Phone number
+  - Address
+- View customer order history
+
+----------------------------------------
+
+7. PAYMENT LEDGER / HISTORY
+- Track payments per order
+- Fields:
+  - Order ID
+  - Amount paid
+  - Pending amount
+  - Payment date
+  - Payment method (cash, UPI, etc.)
+- Show:
+  - Due payments
+  - Fully paid orders
+
+----------------------------------------
+
+8. DASHBOARD
+- Summary cards:
+  - Total sales
+  - Total expenses
+  - Profit
+  - Pending payments
+- Charts:
+  - Sales vs expenses (daily/weekly/monthly)
+- Alerts:
+  - Low stock items
+  - Pending payments
+
+----------------------------------------
+
+EXTRA REQUIREMENTS
+----------------------------------------
+- Clean modern UI (Material Design)
+- Dark/light mode support
+- Offline capability (sync when online)
+- Notifications:
+  - Low stock alert
+  - Payment due reminder
+- Data validation and error handling
+
+----------------------------------------
+
+DELIVERABLES
+----------------------------------------
+- Complete source code
+- Database schema
+- API endpoints (if backend used)
+- Sample test data
+- Step-by-step setup instructions
+
+----------------------------------------
+
+OPTIONAL ADVANCED FEATURES
+----------------------------------------
+- Barcode scanning for stock
+- WhatsApp invoice sharing
+- Multi-user (admin + staff)
+- Backup & restore data
