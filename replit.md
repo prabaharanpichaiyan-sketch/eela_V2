@@ -27,6 +27,7 @@ Full-stack web application for managing a home baking business. Built with React
 - **Orders**: Create orders selecting customer + products, automatic stock deduction, profit calculation, status tracking
 - **Customer Management**: Contact directory with order history
 - **Payment Ledger**: Track payments per order, due/paid status, multiple payment methods
+- **Schedule Calendar**: Side panel calendar showing orders by delivery date, accessible from sidebar and bottom tab bar
 
 ## Structure
 
@@ -55,7 +56,7 @@ artifacts-monorepo/
 - `expenses` - Expense records with categories
 - `products` - Product catalog
 - `product_ingredients` - Links products to stock items with quantities needed
-- `orders` - Customer orders with totals and status
+- `orders` - Customer orders with totals, status, and optional delivery date
 - `order_items` - Individual items in an order
 - `payments` - Payment records per order
 - `customers` - Customer directory

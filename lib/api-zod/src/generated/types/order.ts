@@ -21,5 +21,7 @@ export interface Order {
   pendingAmount?: number;
   /** @nullable */
   notes?: string | null;
+  /** @nullable */
+  deliveryDate?: string | null;
   createdAt: Date;
 }

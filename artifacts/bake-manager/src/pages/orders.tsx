@@ -11,7 +11,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { Button } from "@/components/ui/button";
-import { Plus, Search, ShoppingCart, Check, XCircle, Truck, RefreshCw, Trash2 } from "lucide-react";
+import { Plus, Search, ShoppingCart, Check, XCircle, Truck, RefreshCw, Trash2, CalendarDays } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -36,6 +36,7 @@ export default function Orders() {
   const [newOrderCustomerId, setNewOrderCustomerId] = useState<string>("");
   const [newOrderItems, setNewOrderItems] = useState<Array<{productId: number, quantity: number}>>([]);
   const [newOrderNotes, setNewOrderNotes] = useState("");
+  const [newOrderDeliveryDate, setNewOrderDeliveryDate] = useState("");
 
   const updateStatusMutation = useUpdateOrderStatus();
   const createOrderMutation = useCreateOrder();
@@ -67,7 +68,8 @@ export default function Orders() {
       data: {
         customerId: parseInt(newOrderCustomerId),
         items: newOrderItems,
-        notes: newOrderNotes
+        notes: newOrderNotes,
+        deliveryDate: newOrderDeliveryDate || undefined,
       }
     }, {
       onSuccess: () => {
@@ -76,6 +78,7 @@ export default function Orders() {
         setNewOrderCustomerId("");
         setNewOrderItems([]);
         setNewOrderNotes("");
+        setNewOrderDeliveryDate("");
         invalidateQueries();
       }
     });
@@ -140,8 +143,13 @@ export default function Orders() {
               </div>
 
               <div className="space-y-2">
+                <label className="text-sm font-medium">Delivery Date (Optional)</label>
+                <Input type="date" value={newOrderDeliveryDate} onChange={e => setNewOrderDeliveryDate(e.target.value)} className="rounded-xl" />
+              </div>
+
+              <div className="space-y-2">
                 <label className="text-sm font-medium">Notes (Optional)</label>
-                <Input value={newOrderNotes} onChange={e => setNewOrderNotes(e.target.value)} placeholder="e.g. Delivery on Saturday morning" className="rounded-xl" />
+                <Input value={newOrderNotes} onChange={e => setNewOrderNotes(e.target.value)} placeholder="e.g. Special instructions" className="rounded-xl" />
               </div>
 
               <Button className="w-full h-11 rounded-xl mt-2" onClick={handleCreateOrder} disabled={createOrderMutation.isPending}>
@@ -183,7 +191,14 @@ export default function Orders() {
                       {order.status}
                     </span>
                   </div>
-                  <p className="text-xs text-muted-foreground">#{order.id} · {formatDate(order.createdAt)}</p>
+                  <p className="text-xs text-muted-foreground">
+                    #{order.id} · {formatDate(order.createdAt)}
+                    {order.deliveryDate && (
+                      <span className="inline-flex items-center gap-0.5 ml-1.5 text-primary font-medium">
+                        <CalendarDays className="h-3 w-3" /> {(() => { const [y,m,d] = order.deliveryDate.split("-").map(Number); return new Date(y, m-1, d).toLocaleDateString("en-US", { month: "short", day: "numeric" }); })()}
+                      </span>
+                    )}
+                  </p>
                 </div>
                 <div className="text-right flex-shrink-0">
                   <p className="font-bold text-sm">{formatCurrency(order.totalAmount)}</p>

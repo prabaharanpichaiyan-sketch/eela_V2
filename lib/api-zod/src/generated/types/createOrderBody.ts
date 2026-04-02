@@ -11,4 +11,5 @@ export interface CreateOrderBody {
   customerId: number;
   items: CreateOrderItemInput[];
   notes?: string;
+  deliveryDate?: string;
 }

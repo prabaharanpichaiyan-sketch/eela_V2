@@ -11,6 +11,7 @@ export const ordersTable = pgTable("orders", {
   costAmount: real("cost_amount").notNull(),
   status: text("status").notNull().default("pending"),
   notes: text("notes"),
+  deliveryDate: text("delivery_date"),
   userId: text("user_id").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });

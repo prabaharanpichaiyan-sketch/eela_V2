@@ -24,6 +24,7 @@ async function getOrderWithDetails(orderId: number) {
     costAmount: ordersTable.costAmount,
     status: ordersTable.status,
     notes: ordersTable.notes,
+    deliveryDate: ordersTable.deliveryDate,
     userId: ordersTable.userId,
     createdAt: ordersTable.createdAt,
   }).from(ordersTable)
@@ -67,6 +68,7 @@ router.get("/orders", async (req, res): Promise<void> => {
     costAmount: ordersTable.costAmount,
     status: ordersTable.status,
     notes: ordersTable.notes,
+    deliveryDate: ordersTable.deliveryDate,
     userId: ordersTable.userId,
     createdAt: ordersTable.createdAt,
   }).from(ordersTable)
@@ -172,6 +174,7 @@ router.post("/orders", async (req, res): Promise<void> => {
     totalAmount,
     costAmount,
     notes: parsed.data.notes ?? null,
+    deliveryDate: parsed.data.deliveryDate ?? null,
     userId: req.user.id,
   }).returning();
 
@@ -197,7 +200,7 @@ router.get("/orders/:id", async (req, res): Promise<void> => {
     return;
   }
   const result = await getOrderWithDetails(params.data.id);
-  if (!result) {
+  if (!result || result.userId !== req.user.id) {
     res.status(404).json({ error: "Order not found" });
     return;
   }
@@ -243,6 +246,7 @@ router.get("/dashboard/recent-orders", async (req, res): Promise<void> => {
     costAmount: ordersTable.costAmount,
     status: ordersTable.status,
     notes: ordersTable.notes,
+    deliveryDate: ordersTable.deliveryDate,
     userId: ordersTable.userId,
     createdAt: ordersTable.createdAt,
   }).from(ordersTable)

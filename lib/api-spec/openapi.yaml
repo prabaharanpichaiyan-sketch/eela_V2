@@ -1043,6 +1043,8 @@ components:
           type: number
         notes:
           type: ["string", "null"]
+        deliveryDate:
+          type: ["string", "null"]
         createdAt:
           type: string
           format: date-time
@@ -1067,6 +1069,8 @@ components:
           items:
             $ref: "#/components/schemas/CreateOrderItemInput"
         notes:
+          type: string
+        deliveryDate:
           type: string
 
     UpdateOrderStatusBody:

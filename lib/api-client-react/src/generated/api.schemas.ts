@@ -264,6 +264,8 @@ export interface Order {
   pendingAmount?: number;
   /** @nullable */
   notes?: string | null;
+  /** @nullable */
+  deliveryDate?: string | null;
   createdAt: string;
 }
 
@@ -276,6 +278,7 @@ export interface CreateOrderBody {
   customerId: number;
   items: CreateOrderItemInput[];
   notes?: string;
+  deliveryDate?: string;
 }
 
 export type UpdateOrderStatusBodyStatus =

@@ -477,6 +477,7 @@ export const GetCustomerOrdersResponseItem = zod.object({
   paidAmount: zod.number().optional(),
   pendingAmount: zod.number().optional(),
   notes: zod.string().nullish(),
+  deliveryDate: zod.string().nullish(),
   createdAt: zod.coerce.date(),
 });
 export const GetCustomerOrdersResponse = zod.array(
@@ -506,6 +507,7 @@ export const ListOrdersResponseItem = zod.object({
   paidAmount: zod.number().optional(),
   pendingAmount: zod.number().optional(),
   notes: zod.string().nullish(),
+  deliveryDate: zod.string().nullish(),
   createdAt: zod.coerce.date(),
 });
 export const ListOrdersResponse = zod.array(ListOrdersResponseItem);
@@ -522,6 +524,7 @@ export const CreateOrderBody = zod.object({
     }),
   ),
   notes: zod.string().optional(),
+  deliveryDate: zod.string().optional(),
 });
 
 /**
@@ -551,6 +554,7 @@ export const GetOrderResponse = zod.object({
   paidAmount: zod.number().optional(),
   pendingAmount: zod.number().optional(),
   notes: zod.string().nullish(),
+  deliveryDate: zod.string().nullish(),
   createdAt: zod.coerce.date(),
 });
 
@@ -585,6 +589,7 @@ export const UpdateOrderStatusResponse = zod.object({
   paidAmount: zod.number().optional(),
   pendingAmount: zod.number().optional(),
   notes: zod.string().nullish(),
+  deliveryDate: zod.string().nullish(),
   createdAt: zod.coerce.date(),
 });
 
@@ -683,6 +688,7 @@ export const GetRecentOrdersResponseItem = zod.object({
   paidAmount: zod.number().optional(),
   pendingAmount: zod.number().optional(),
   notes: zod.string().nullish(),
+  deliveryDate: zod.string().nullish(),
   createdAt: zod.coerce.date(),
 });
 export const GetRecentOrdersResponse = zod.array(GetRecentOrdersResponseItem);

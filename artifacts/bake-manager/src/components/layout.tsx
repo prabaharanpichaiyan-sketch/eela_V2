@@ -10,10 +10,12 @@ import {
   CreditCard,
   LogOut,
   MoreHorizontal,
+  CalendarDays,
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent } from "./ui/sheet";
 import { useState } from "react";
+import { CalendarPanel } from "./calendar-panel";
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -32,7 +34,7 @@ const bottomTabs = [
   { name: "Stock", href: "/stock", icon: Package },
 ];
 
-function SidebarNav() {
+function SidebarNav({ onCalendarOpen }: { onCalendarOpen: () => void }) {
   const [location] = useLocation();
   const { logout } = useAuth();
 
@@ -53,6 +55,15 @@ function SidebarNav() {
             </Link>
           );
         })}
+        <div className="pt-2">
+          <button
+            onClick={onCalendarOpen}
+            className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-[13px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground w-full"
+          >
+            <CalendarDays className="h-[18px] w-[18px]" />
+            Schedule
+          </button>
+        </div>
       </nav>
 
       <div className="p-3 border-t border-border/50">
@@ -65,7 +76,7 @@ function SidebarNav() {
   );
 }
 
-function BottomTabBar() {
+function BottomTabBar({ onCalendarOpen }: { onCalendarOpen: () => void }) {
   const [location] = useLocation();
   const { logout } = useAuth();
   const [moreOpen, setMoreOpen] = useState(false);
@@ -102,6 +113,15 @@ function BottomTabBar() {
             );
           })}
           <button
+            onClick={onCalendarOpen}
+            className="flex-1 flex flex-col items-center justify-center py-2 pt-2.5 gap-0.5 transition-all text-muted-foreground/70"
+          >
+            <div className="p-1 rounded-xl">
+              <CalendarDays className="h-5 w-5" />
+            </div>
+            <span className="text-[10px] font-medium">Schedule</span>
+          </button>
+          <button
             onClick={() => setMoreOpen(true)}
             className={`flex-1 flex flex-col items-center justify-center py-2 pt-2.5 gap-0.5 transition-all ${
               isMoreActive ? "text-primary" : "text-muted-foreground/70"
@@ -116,7 +136,7 @@ function BottomTabBar() {
       </nav>
 
       <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
-        <SheetContent side="bottom" className="rounded-t-3xl px-0 pb-safe bg-white">
+        <SheetContent side="bottom" className="rounded-t-3xl px-0 pb-safe bg-white" hideClose>
           <div className="px-6 pb-2">
             <div className="w-10 h-1 bg-muted rounded-full mx-auto mb-5" />
           </div>
@@ -160,10 +180,12 @@ function BottomTabBar() {
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const [calendarOpen, setCalendarOpen] = useState(false);
+
   return (
     <div className="flex h-[100dvh] bg-background text-foreground overflow-hidden">
       <div className="hidden md:block w-60 flex-shrink-0 h-full">
-        <SidebarNav />
+        <SidebarNav onCalendarOpen={() => setCalendarOpen(true)} />
       </div>
 
       <div className="flex-1 flex flex-col h-full overflow-hidden">
@@ -173,8 +195,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </main>
 
-        <BottomTabBar />
+        <BottomTabBar onCalendarOpen={() => setCalendarOpen(true)} />
       </div>
+
+      <div className={`hidden md:block transition-all duration-300 ease-in-out overflow-hidden ${calendarOpen ? 'w-72' : 'w-0'}`}>
+        <div className="w-72 h-full bg-white border-l border-border/50">
+          <CalendarPanel onClose={() => setCalendarOpen(false)} />
+        </div>
+      </div>
+
+      <Sheet open={calendarOpen} onOpenChange={setCalendarOpen}>
+        <SheetContent side="right" className="w-[320px] p-0 md:hidden bg-white" hideClose>
+          <CalendarPanel onClose={() => setCalendarOpen(false)} />
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }
