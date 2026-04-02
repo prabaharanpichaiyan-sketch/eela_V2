@@ -195,7 +195,7 @@ export default function Products() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Selling Price ($)</FormLabel>
-                      <FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl>
+                      <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -318,7 +318,7 @@ export default function Products() {
                           render={({ field }) => (
                             <FormItem className="w-20 space-y-0">
                               <FormLabel className="sr-only">Quantity</FormLabel>
-                              <FormControl><Input type="number" step="0.01" className="h-9 rounded-lg" {...field} /></FormControl>
+                              <FormControl><Input type="number" step="0.01" min="0" className="h-9 rounded-lg" {...field} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )}

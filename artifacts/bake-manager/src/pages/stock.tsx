@@ -165,7 +165,7 @@ export default function Stock() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Quantity</FormLabel>
-                        <FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl>
+                        <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -198,7 +198,7 @@ export default function Stock() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Purchase Price ($)</FormLabel>
-                        <FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl>
+                        <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -222,7 +222,7 @@ export default function Stock() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Pack Size (Opt.)</FormLabel>
-                        <FormControl><Input type="number" step="0.01" {...field} value={field.value || ''} placeholder="e.g. 500" className="rounded-lg" /></FormControl>
+                        <FormControl><Input type="number" step="0.01" min="0" {...field} value={field.value || ''} placeholder="e.g. 500" className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -233,7 +233,7 @@ export default function Stock() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Pack Count (Opt.)</FormLabel>
-                        <FormControl><Input type="number" {...field} value={field.value || ''} placeholder="e.g. 2" className="rounded-lg" /></FormControl>
+                        <FormControl><Input type="number" min="0" {...field} value={field.value || ''} placeholder="e.g. 2" className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -245,7 +245,7 @@ export default function Stock() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Low Stock Alert Threshold</FormLabel>
-                      <FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl>
+                      <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
