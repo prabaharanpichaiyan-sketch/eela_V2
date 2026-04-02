@@ -7,10 +7,10 @@ import {
   getListCustomersQueryKey,
   useGetCustomerOrders
 } from "@workspace/api-client-react";
-import { useQueryClient, useQuery } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Plus, Pencil, Trash2, Search, Phone, MapPin, ShoppingBag, Users } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, Phone, MapPin, ShoppingBag, Users, ChevronLeft } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -101,21 +101,22 @@ export default function Customers() {
     setIsAddOpen(true);
   };
 
-  return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-serif font-bold text-foreground">Customers</h1>
-          <p className="text-muted-foreground mt-1">Your community of regulars and newcomers.</p>
-        </div>
+  if (selectedCustomer) {
+    return (
+      <div className="space-y-4 animate-in fade-in slide-in-from-right-4 duration-300 md:hidden">
+        <Button variant="ghost" size="sm" className="gap-1 -ml-2" onClick={() => setSelectedCustomer(null)}>
+          <ChevronLeft className="h-4 w-4" /> Back
+        </Button>
+        <CustomerDetails 
+          customerId={selectedCustomer} 
+          onEdit={() => openEdit(customers?.find(c => c.id === selectedCustomer))}
+          onDelete={() => handleDelete(selectedCustomer)} 
+        />
         <Dialog open={isAddOpen} onOpenChange={(open) => {
           setIsAddOpen(open);
           if (!open) { setEditingItem(null); form.reset(); }
         }}>
-          <DialogTrigger asChild>
-            <Button className="gap-2"><Plus className="h-4 w-4" /> Add Customer</Button>
-          </DialogTrigger>
-          <DialogContent>
+          <DialogContent className="max-h-[90dvh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
             </DialogHeader>
@@ -128,9 +129,49 @@ export default function Customers() {
                   <FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="address" render={({ field }) => (
-                  <FormItem><FormLabel>Delivery Address (Optional)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Address (Optional)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
-                <Button type="submit" className="w-full" disabled={createMutation.isPending || updateMutation.isPending}>
+                <Button type="submit" className="w-full h-11" disabled={createMutation.isPending || updateMutation.isPending}>
+                  {editingItem ? "Save Changes" : "Add Customer"}
+                </Button>
+              </form>
+            </Form>
+          </DialogContent>
+        </Dialog>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-serif font-bold text-foreground">Customers</h1>
+          <p className="text-muted-foreground text-sm mt-0.5 hidden sm:block">Your community of regulars and newcomers.</p>
+        </div>
+        <Dialog open={isAddOpen} onOpenChange={(open) => {
+          setIsAddOpen(open);
+          if (!open) { setEditingItem(null); form.reset(); }
+        }}>
+          <DialogTrigger asChild>
+            <Button size="sm" className="gap-1.5"><Plus className="h-4 w-4" /> <span className="hidden sm:inline">Add Customer</span><span className="sm:hidden">Add</span></Button>
+          </DialogTrigger>
+          <DialogContent className="max-h-[90dvh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
+            </DialogHeader>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <FormField control={form.control} name="name" render={({ field }) => (
+                  <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                <FormField control={form.control} name="phone" render={({ field }) => (
+                  <FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                <FormField control={form.control} name="address" render={({ field }) => (
+                  <FormItem><FormLabel>Address (Optional)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )} />
+                <Button type="submit" className="w-full h-11" disabled={createMutation.isPending || updateMutation.isPending}>
                   {editingItem ? "Save Changes" : "Add Customer"}
                 </Button>
               </form>
@@ -139,37 +180,37 @@ export default function Customers() {
         </Dialog>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-1 flex flex-col gap-4">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search customers..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-9" />
-          </div>
-          <div className="space-y-2 overflow-y-auto max-h-[600px] pr-2">
-            {isLoading ? (
-              <p className="text-muted-foreground text-sm text-center py-4">Loading...</p>
-            ) : filteredCustomers?.length === 0 ? (
-              <p className="text-muted-foreground text-sm text-center py-4">No customers found.</p>
-            ) : (
-              filteredCustomers?.map(customer => (
-                <Card 
-                  key={customer.id} 
-                  className={`cursor-pointer transition-colors hover:border-primary/50 ${selectedCustomer === customer.id ? 'border-primary bg-primary/5' : ''}`}
-                  onClick={() => setSelectedCustomer(customer.id)}
-                >
-                  <CardContent className="p-4 flex justify-between items-center">
-                    <div>
-                      <h3 className="font-medium text-foreground font-serif">{customer.name}</h3>
-                      <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1"><Phone className="h-3 w-3"/> {customer.phone}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))
-            )}
-          </div>
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Input placeholder="Search customers..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-9 h-10" />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+        <div className="lg:col-span-1 space-y-2 overflow-y-auto max-h-[calc(100dvh-220px)] md:max-h-[600px]">
+          {isLoading ? (
+            <p className="text-muted-foreground text-sm text-center py-4">Loading...</p>
+          ) : filteredCustomers?.length === 0 ? (
+            <p className="text-muted-foreground text-sm text-center py-4">No customers found.</p>
+          ) : (
+            filteredCustomers?.map(customer => (
+              <Card 
+                key={customer.id} 
+                className={`cursor-pointer transition-colors active:bg-muted/50 hover:border-primary/50 ${selectedCustomer === customer.id ? 'border-primary bg-primary/5' : ''}`}
+                onClick={() => setSelectedCustomer(customer.id)}
+              >
+                <CardContent className="p-3 md:p-4 flex justify-between items-center">
+                  <div>
+                    <h3 className="font-medium text-sm md:text-base font-serif">{customer.name}</h3>
+                    <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5"><Phone className="h-3 w-3"/> {customer.phone}</p>
+                  </div>
+                  <ChevronLeft className="h-4 w-4 text-muted-foreground rotate-180 md:hidden" />
+                </CardContent>
+              </Card>
+            ))
+          )}
         </div>
 
-        <div className="lg:col-span-2">
+        <div className="hidden lg:block lg:col-span-2">
           {selectedCustomer ? (
             <CustomerDetails 
               customerId={selectedCustomer} 
@@ -198,44 +239,44 @@ function CustomerDetails({ customerId, onEdit, onDelete }: { customerId: number,
   if (!customer) return null;
 
   return (
-    <Card className="h-full flex flex-col">
-      <CardHeader className="flex flex-row justify-between items-start pb-4 border-b">
-        <div>
-          <CardTitle className="text-2xl font-serif">{customer.name}</CardTitle>
-          <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-            <p className="flex items-center gap-2"><Phone className="h-4 w-4" /> {customer.phone}</p>
-            {customer.address && <p className="flex items-center gap-2"><MapPin className="h-4 w-4" /> {customer.address}</p>}
+    <Card className="flex flex-col">
+      <CardHeader className="flex flex-row justify-between items-start pb-3 md:pb-4 border-b gap-2">
+        <div className="min-w-0">
+          <CardTitle className="text-xl md:text-2xl font-serif truncate">{customer.name}</CardTitle>
+          <div className="mt-1.5 space-y-0.5 text-sm text-muted-foreground">
+            <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" /> {customer.phone}</p>
+            {customer.address && <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" /> {customer.address}</p>}
           </div>
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={onEdit}><Pencil className="h-4 w-4 mr-2" /> Edit</Button>
-          <Button variant="outline" size="sm" className="text-destructive hover:bg-destructive/10" onClick={onDelete}><Trash2 className="h-4 w-4" /></Button>
+        <div className="flex gap-1.5 flex-shrink-0">
+          <Button variant="outline" size="sm" className="h-8" onClick={onEdit}><Pencil className="h-3.5 w-3.5 mr-1" /> Edit</Button>
+          <Button variant="outline" size="sm" className="h-8 text-destructive hover:bg-destructive/10" onClick={onDelete}><Trash2 className="h-3.5 w-3.5" /></Button>
         </div>
       </CardHeader>
       <CardContent className="flex-1 p-0 overflow-y-auto">
-        <div className="p-6">
-          <h3 className="text-lg font-serif font-bold mb-4 flex items-center gap-2"><ShoppingBag className="h-5 w-5" /> Order History</h3>
+        <div className="p-4 md:p-6">
+          <h3 className="text-base md:text-lg font-serif font-bold mb-3 flex items-center gap-2"><ShoppingBag className="h-4 w-4 md:h-5 md:w-5" /> Order History</h3>
           {isLoadingOrders ? (
             <p className="text-muted-foreground text-sm">Loading orders...</p>
           ) : orders?.length === 0 ? (
             <p className="text-muted-foreground text-sm">No orders from this customer yet.</p>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-3">
               {orders?.map(order => (
-                <div key={order.id} className="border border-border rounded-lg p-4 bg-background">
-                  <div className="flex justify-between items-center mb-3">
-                    <p className="font-medium text-sm text-muted-foreground">Order #{order.id} • {formatDate(order.createdAt)}</p>
-                    <span className="text-xs uppercase px-2 py-1 bg-muted rounded font-bold tracking-wider">{order.status}</span>
+                <div key={order.id} className="border border-border rounded-lg p-3 md:p-4 bg-background">
+                  <div className="flex justify-between items-center mb-2">
+                    <p className="font-medium text-xs md:text-sm text-muted-foreground">Order #{order.id} · {formatDate(order.createdAt)}</p>
+                    <span className="text-[10px] uppercase px-2 py-0.5 bg-muted rounded font-bold tracking-wider">{order.status}</span>
                   </div>
-                  <div className="space-y-2 mb-3">
+                  <div className="space-y-1 mb-2">
                     {order.items.map((item, i) => (
-                      <div key={i} className="flex justify-between text-sm">
+                      <div key={i} className="flex justify-between text-xs md:text-sm">
                         <span>{item.quantity}x {item.productName}</span>
                         <span>{formatCurrency(item.totalPrice)}</span>
                       </div>
                     ))}
                   </div>
-                  <div className="flex justify-between border-t pt-3 font-medium">
+                  <div className="flex justify-between border-t pt-2 font-medium text-sm">
                     <span>Total</span>
                     <span>{formatCurrency(order.totalAmount)}</span>
                   </div>

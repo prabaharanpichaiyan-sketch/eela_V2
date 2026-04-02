@@ -116,11 +116,11 @@ export default function Products() {
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-serif font-bold text-foreground">Menu & Recipes</h1>
-          <p className="text-muted-foreground mt-1">Manage your offerings and track ingredient costs.</p>
+          <h1 className="text-2xl md:text-3xl font-serif font-bold text-foreground">Recipes</h1>
+          <p className="text-muted-foreground text-sm mt-0.5 hidden sm:block">Manage your offerings and track ingredient costs.</p>
         </div>
         <Dialog open={isAddOpen} onOpenChange={(open) => {
           setIsAddOpen(open);
@@ -130,16 +130,16 @@ export default function Products() {
           }
         }}>
           <DialogTrigger asChild>
-            <Button className="gap-2">
-              <Plus className="h-4 w-4" /> Add Recipe
+            <Button size="sm" className="gap-1.5">
+              <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Add Recipe</span><span className="sm:hidden">Add</span>
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+          <DialogContent className="sm:max-w-[600px] max-h-[90dvh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Recipe" : "Add New Recipe"}</DialogTitle>
             </DialogHeader>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <FormField
                   control={form.control}
                   name="name"
@@ -151,7 +151,7 @@ export default function Products() {
                     </FormItem>
                   )}
                 />
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3">
                   <FormField
                     control={form.control}
                     name="sellingPrice"
@@ -168,7 +168,7 @@ export default function Products() {
                     name="imageUrl"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Image URL (Optional)</FormLabel>
+                        <FormLabel>Image URL (Opt.)</FormLabel>
                         <FormControl><Input {...field} placeholder="https://..." value={field.value || ''} /></FormControl>
                         <FormMessage />
                       </FormItem>
@@ -176,22 +176,22 @@ export default function Products() {
                   />
                 </div>
                 
-                <div className="space-y-4">
+                <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <FormLabel className="text-base font-serif">Recipe Ingredients</FormLabel>
-                    <Button type="button" variant="outline" size="sm" onClick={() => append({ stockItemId: 0, quantityNeeded: 0 })}>
-                      <Plus className="h-3 w-3 mr-1" /> Add Ingredient
+                    <span className="text-sm font-medium font-serif">Ingredients</span>
+                    <Button type="button" variant="outline" size="sm" className="h-8 text-xs" onClick={() => append({ stockItemId: 0, quantityNeeded: 0 })}>
+                      <Plus className="h-3 w-3 mr-1" /> Add
                     </Button>
                   </div>
                   
                   {fields.length === 0 && (
-                    <div className="text-sm text-muted-foreground p-4 bg-muted/50 rounded-md text-center">
-                      No ingredients added yet. Add ingredients to track costs automatically.
+                    <div className="text-sm text-muted-foreground p-3 bg-muted/50 rounded-md text-center">
+                      No ingredients added yet.
                     </div>
                   )}
 
                   {fields.map((field, index) => (
-                    <div key={field.id} className="flex gap-2 items-end bg-muted/30 p-3 rounded-md">
+                    <div key={field.id} className="flex gap-2 items-end bg-muted/30 p-2.5 rounded-md">
                       <FormField
                         control={form.control}
                         name={`ingredients.${index}.stockItemId`}
@@ -200,11 +200,11 @@ export default function Products() {
                             <FormLabel className="text-xs">Ingredient</FormLabel>
                             <Select onValueChange={(val) => field.onChange(Number(val))} value={field.value ? field.value.toString() : ""}>
                               <FormControl>
-                                <SelectTrigger><SelectValue placeholder="Select ingredient" /></SelectTrigger>
+                                <SelectTrigger className="h-9"><SelectValue placeholder="Select" /></SelectTrigger>
                               </FormControl>
                               <SelectContent>
                                 {stockItems?.map(item => (
-                                  <SelectItem key={item.id} value={item.id.toString()}>{item.name} (per {item.unit})</SelectItem>
+                                  <SelectItem key={item.id} value={item.id.toString()}>{item.name} ({item.unit})</SelectItem>
                                 ))}
                               </SelectContent>
                             </Select>
@@ -216,21 +216,21 @@ export default function Products() {
                         control={form.control}
                         name={`ingredients.${index}.quantityNeeded`}
                         render={({ field }) => (
-                          <FormItem className="w-24">
+                          <FormItem className="w-20">
                             <FormLabel className="text-xs">Qty</FormLabel>
-                            <FormControl><Input type="number" step="0.01" {...field} /></FormControl>
+                            <FormControl><Input type="number" step="0.01" className="h-9" {...field} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
                       />
-                      <Button type="button" variant="ghost" size="icon" className="mb-0.5" onClick={() => remove(index)}>
-                        <Trash2 className="h-4 w-4 text-destructive" />
+                      <Button type="button" variant="ghost" size="icon" className="h-9 w-9 mb-0.5" onClick={() => remove(index)}>
+                        <Trash2 className="h-3.5 w-3.5 text-destructive" />
                       </Button>
                     </div>
                   ))}
                 </div>
 
-                <Button type="submit" className="w-full" disabled={createMutation.isPending || updateMutation.isPending}>
+                <Button type="submit" className="w-full h-11" disabled={createMutation.isPending || updateMutation.isPending}>
                   {editingItem ? "Save Changes" : "Save Recipe"}
                 </Button>
               </form>
@@ -239,12 +239,12 @@ export default function Products() {
         </Dialog>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
         {isLoading ? (
-          [...Array(4)].map((_, i) => <Card key={i} className="animate-pulse bg-muted h-64" />)
+          [...Array(4)].map((_, i) => <Card key={i} className="animate-pulse bg-muted h-48 md:h-64" />)
         ) : products?.length === 0 ? (
           <div className="col-span-full py-12 text-center text-muted-foreground bg-card border border-border rounded-xl">
-            <ImageIcon className="h-12 w-12 mx-auto mb-3 opacity-20" />
+            <ImageIcon className="h-10 w-10 mx-auto mb-3 opacity-20" />
             <p>Your menu is empty.</p>
             <p className="text-sm">Add your first recipe to get started.</p>
           </div>
@@ -252,18 +252,18 @@ export default function Products() {
           products?.map(product => (
             <Card key={product.id} className="overflow-hidden flex flex-col">
               {product.imageUrl ? (
-                <div className="h-40 w-full overflow-hidden bg-muted">
+                <div className="h-28 md:h-40 w-full overflow-hidden bg-muted">
                   <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover object-center" />
                 </div>
               ) : (
-                <div className="h-40 w-full bg-muted flex items-center justify-center">
-                  <ImageIcon className="h-10 w-10 text-muted-foreground/30" />
+                <div className="h-28 md:h-40 w-full bg-muted flex items-center justify-center">
+                  <ImageIcon className="h-8 w-8 md:h-10 md:w-10 text-muted-foreground/30" />
                 </div>
               )}
-              <CardContent className="p-5 flex-1 flex flex-col">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-serif font-bold text-lg leading-tight">{product.name}</h3>
-                  <div className="flex gap-1">
+              <CardContent className="p-3 md:p-5 flex-1 flex flex-col">
+                <div className="flex justify-between items-start mb-1.5">
+                  <h3 className="font-serif font-bold text-sm md:text-lg leading-tight">{product.name}</h3>
+                  <div className="flex gap-0.5">
                     <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openEdit(product)}>
                       <Pencil className="h-3 w-3" />
                     </Button>
@@ -273,16 +273,16 @@ export default function Products() {
                   </div>
                 </div>
                 
-                <div className="mt-auto space-y-3 pt-4 border-t border-border">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Cost to make:</span>
+                <div className="mt-auto space-y-1.5 md:space-y-2 pt-2 md:pt-4 border-t border-border">
+                  <div className="flex justify-between text-xs md:text-sm">
+                    <span className="text-muted-foreground">Cost:</span>
                     <span className="font-medium">{formatCurrency(product.costPrice)}</span>
                   </div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Selling price:</span>
+                  <div className="flex justify-between text-xs md:text-sm">
+                    <span className="text-muted-foreground">Price:</span>
                     <span className="font-bold text-primary">{formatCurrency(product.sellingPrice)}</span>
                   </div>
-                  <div className="flex justify-between text-sm text-accent-foreground bg-accent/30 px-2 py-1 rounded">
+                  <div className="flex justify-between text-xs md:text-sm text-accent-foreground bg-accent/30 px-2 py-1 rounded">
                     <span>Margin:</span>
                     <span className="font-medium">{formatCurrency(product.sellingPrice - product.costPrice)}</span>
                   </div>

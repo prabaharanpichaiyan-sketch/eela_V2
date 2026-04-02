@@ -15,7 +15,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Pencil, Trash2, Search, AlertCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -121,11 +120,11 @@ export default function Stock() {
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-serif font-bold text-foreground">Pantry & Inventory</h1>
-          <p className="text-muted-foreground mt-1">Manage ingredients and packaging materials.</p>
+          <h1 className="text-2xl md:text-3xl font-serif font-bold text-foreground">Inventory</h1>
+          <p className="text-muted-foreground text-sm mt-0.5 hidden sm:block">Manage ingredients and packaging materials.</p>
         </div>
         <Dialog open={isAddOpen} onOpenChange={(open) => {
           setIsAddOpen(open);
@@ -135,11 +134,11 @@ export default function Stock() {
           }
         }}>
           <DialogTrigger asChild>
-            <Button className="gap-2">
-              <Plus className="h-4 w-4" /> Add Item
+            <Button size="sm" className="gap-1.5 md:gap-2 md:size-default">
+              <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Add Item</span><span className="sm:hidden">Add</span>
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[500px]">
+          <DialogContent className="sm:max-w-[500px] max-h-[90dvh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Stock Item" : "Add New Stock Item"}</DialogTitle>
             </DialogHeader>
@@ -156,7 +155,7 @@ export default function Stock() {
                     </FormItem>
                   )}
                 />
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3">
                   <FormField
                     control={form.control}
                     name="quantity"
@@ -189,13 +188,13 @@ export default function Stock() {
                     )}
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3">
                   <FormField
                     control={form.control}
                     name="purchasePrice"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Total Purchase Price ($)</FormLabel>
+                        <FormLabel>Purchase Price ($)</FormLabel>
                         <FormControl><Input type="number" step="0.01" {...field} /></FormControl>
                         <FormMessage />
                       </FormItem>
@@ -213,13 +212,13 @@ export default function Stock() {
                     )}
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3">
                   <FormField
                     control={form.control}
                     name="packSize"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Pack Size (Optional)</FormLabel>
+                        <FormLabel>Pack Size (Opt.)</FormLabel>
                         <FormControl><Input type="number" step="0.01" {...field} value={field.value || ''} placeholder="e.g. 500" /></FormControl>
                         <FormMessage />
                       </FormItem>
@@ -230,7 +229,7 @@ export default function Stock() {
                     name="packCount"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Pack Count (Optional)</FormLabel>
+                        <FormLabel>Pack Count (Opt.)</FormLabel>
                         <FormControl><Input type="number" {...field} value={field.value || ''} placeholder="e.g. 2" /></FormControl>
                         <FormMessage />
                       </FormItem>
@@ -248,7 +247,7 @@ export default function Stock() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full" disabled={createMutation.isPending || updateMutation.isPending}>
+                <Button type="submit" className="w-full h-11" disabled={createMutation.isPending || updateMutation.isPending}>
                   {editingItem ? "Save Changes" : "Add to Pantry"}
                 </Button>
               </form>
@@ -257,71 +256,61 @@ export default function Stock() {
         </Dialog>
       </div>
 
-      <Card>
-        <div className="p-4 border-b flex items-center gap-2">
-          <Search className="h-4 w-4 text-muted-foreground" />
-          <Input 
-            placeholder="Search pantry..." 
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="max-w-sm border-0 focus-visible:ring-0 px-0 h-8"
-          />
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Input 
+          placeholder="Search inventory..." 
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="pl-9 h-10"
+        />
+      </div>
+
+      {isLoading ? (
+        <div className="space-y-3">
+          {[...Array(3)].map((_, i) => <Card key={i} className="animate-pulse bg-muted h-20" />)}
         </div>
-        <CardContent className="p-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Item</TableHead>
-                <TableHead>In Stock</TableHead>
-                <TableHead>Unit Cost</TableHead>
-                <TableHead>Last Purchased</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {isLoading ? (
-                <TableRow>
-                  <TableCell colSpan={5} className="text-center py-8 text-muted-foreground">Loading pantry...</TableCell>
-                </TableRow>
-              ) : filteredItems?.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={5} className="text-center py-8 text-muted-foreground">No items found. Add some ingredients to your pantry.</TableCell>
-                </TableRow>
-              ) : (
-                filteredItems?.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell className="font-medium">
-                      <div className="flex items-center gap-2">
-                        {item.name}
-                        {item.quantity <= item.minThreshold && (
-                          <AlertCircle className="h-4 w-4 text-destructive" />
-                        )}
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <Badge variant={item.quantity <= item.minThreshold ? "destructive" : "secondary"}>
+      ) : filteredItems?.length === 0 ? (
+        <Card className="py-12">
+          <CardContent className="text-center text-muted-foreground">
+            <p>No items found. Add some ingredients to your pantry.</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="space-y-2">
+          {filteredItems?.map((item) => (
+            <Card key={item.id} className={`${item.quantity <= item.minThreshold ? 'border-destructive/40' : ''}`}>
+              <CardContent className="p-3 md:p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="font-medium text-sm md:text-base truncate">{item.name}</h3>
+                      {item.quantity <= item.minThreshold && (
+                        <AlertCircle className="h-3.5 w-3.5 text-destructive flex-shrink-0" />
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm text-muted-foreground">
+                      <Badge variant={item.quantity <= item.minThreshold ? "destructive" : "secondary"} className="text-xs">
                         {item.quantity} {item.unit}
                       </Badge>
-                    </TableCell>
-                    <TableCell>{formatCurrency(item.pricePerUnit)} / {item.unit}</TableCell>
-                    <TableCell>{formatDate(item.purchaseDate)}</TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end gap-2">
-                        <Button variant="ghost" size="icon" onClick={() => openEdit(item)}>
-                          <Pencil className="h-4 w-4 text-muted-foreground" />
-                        </Button>
-                        <Button variant="ghost" size="icon" onClick={() => handleDelete(item.id)}>
-                          <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+                      <span>{formatCurrency(item.pricePerUnit)}/{item.unit}</span>
+                      <span className="hidden sm:inline">{formatDate(item.purchaseDate)}</span>
+                    </div>
+                  </div>
+                  <div className="flex gap-1 flex-shrink-0">
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(item)}>
+                      <Pencil className="h-3.5 w-3.5 text-muted-foreground" />
+                    </Button>
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleDelete(item.id)}>
+                      <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
