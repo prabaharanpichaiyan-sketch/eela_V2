@@ -262,7 +262,7 @@ export default function Products() {
                   )}
                 </div>
                 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium">Ingredients</span>
                     <Button type="button" variant="outline" size="sm" className="h-8 text-xs rounded-lg" onClick={() => append({ stockItemId: 0, quantityNeeded: 0 })}>
