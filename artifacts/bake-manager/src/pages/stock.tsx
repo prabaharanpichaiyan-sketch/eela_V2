@@ -191,41 +191,28 @@ export default function Stock() {
                     </FormItem>
                   )}
                 />
-                <div className="grid grid-cols-2 gap-3">
-                  <FormField
-                    control={form.control}
-                    name="quantity"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Quantity</FormLabel>
-                        <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="unit"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Unit</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
-                            <SelectTrigger className="rounded-lg"><SelectValue placeholder="Select unit" /></SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="kg">Kilograms (kg)</SelectItem>
-                            <SelectItem value="g">Grams (g)</SelectItem>
-                            <SelectItem value="l">Liters (l)</SelectItem>
-                            <SelectItem value="ml">Milliliters (ml)</SelectItem>
-                            <SelectItem value="pcs">Pieces (pcs)</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
+                <FormField
+                  control={form.control}
+                  name="unit"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Unit</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="rounded-lg"><SelectValue placeholder="Select unit" /></SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="kg">Kilograms (kg)</SelectItem>
+                          <SelectItem value="g">Grams (g)</SelectItem>
+                          <SelectItem value="l">Liters (l)</SelectItem>
+                          <SelectItem value="ml">Milliliters (ml)</SelectItem>
+                          <SelectItem value="pcs">Pieces (pcs)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <div className="grid grid-cols-2 gap-3">
                   <FormField
                     control={form.control}
