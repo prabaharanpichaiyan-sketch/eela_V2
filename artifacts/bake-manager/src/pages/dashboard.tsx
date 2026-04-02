@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { format } from "date-fns";
 import { 
   useGetDashboardSummary, 
   useGetSalesExpensesChart, 
@@ -8,28 +9,45 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { AlertCircle, TrendingUp, Receipt, PackageSearch, Users, ShoppingBag, Banknote, CalendarDays } from "lucide-react";
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
+import type { DateRange } from "react-day-picker";
+import { cn } from "@/lib/utils";
 
 type RangePreset = "all" | "week" | "month" | "custom";
 
-function getDateRange(preset: RangePreset, customFrom?: string, customTo?: string): { from?: string; to?: string } {
+const PRESET_LABELS: Record<RangePreset, string> = {
+  all: "All Time",
+  week: "7 Days",
+  month: "30 Days",
+  custom: "Custom",
+};
+
+function toDateString(d: Date): string {
+  return d.toISOString().slice(0, 10);
+}
+
+function getDateRange(preset: RangePreset, customRange?: DateRange): { from?: string; to?: string } {
   const now = new Date();
   switch (preset) {
     case "week": {
       const d = new Date(now);
       d.setDate(d.getDate() - 7);
-      return { from: d.toISOString().slice(0, 10), to: now.toISOString().slice(0, 10) };
+      return { from: toDateString(d), to: toDateString(now) };
     }
     case "month": {
       const d = new Date(now);
       d.setDate(d.getDate() - 30);
-      return { from: d.toISOString().slice(0, 10), to: now.toISOString().slice(0, 10) };
+      return { from: toDateString(d), to: toDateString(now) };
     }
     case "custom":
-      return { from: customFrom || undefined, to: customTo || undefined };
+      return {
+        from: customRange?.from ? toDateString(customRange.from) : undefined,
+        to: customRange?.to ? toDateString(customRange.to) : undefined,
+      };
     case "all":
     default:
       return {};
@@ -38,10 +56,10 @@ function getDateRange(preset: RangePreset, customFrom?: string, customTo?: strin
 
 export default function Dashboard() {
   const [rangePreset, setRangePreset] = useState<RangePreset>("all");
-  const [customFrom, setCustomFrom] = useState("");
-  const [customTo, setCustomTo] = useState("");
+  const [customRange, setCustomRange] = useState<DateRange | undefined>();
+  const [calendarOpen, setCalendarOpen] = useState(false);
 
-  const dateRange = useMemo(() => getDateRange(rangePreset, customFrom, customTo), [rangePreset, customFrom, customTo]);
+  const dateRange = useMemo(() => getDateRange(rangePreset, customRange), [rangePreset, customRange]);
 
   const chartPeriod = rangePreset === "week" ? "daily" : rangePreset === "month" ? "daily" : "monthly";
 
@@ -49,6 +67,23 @@ export default function Dashboard() {
   const { data: chartData, isLoading: isLoadingChart } = useGetSalesExpensesChart({ period: chartPeriod, ...dateRange });
   const { data: recentOrders, isLoading: isLoadingOrders } = useGetRecentOrders();
   const { data: lowStockItems, isLoading: isLoadingStock } = useGetLowStockItems();
+
+  function handlePreset(p: RangePreset) {
+    if (p === "custom") {
+      setRangePreset("custom");
+      setCalendarOpen(true);
+    } else {
+      setRangePreset(p);
+      setCustomRange(undefined);
+      setCalendarOpen(false);
+    }
+  }
+
+  const customLabel = customRange?.from
+    ? customRange.to
+      ? `${format(customRange.from, "MMM d")} – ${format(customRange.to, "MMM d")}`
+      : format(customRange.from, "MMM d") + " –"
+    : "Pick dates";
 
   if (isLoadingSummary || isLoadingChart || isLoadingOrders || isLoadingStock) {
     return (
@@ -65,49 +100,59 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-5 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold text-foreground">Hello, Chef</h1>
           <p className="text-muted-foreground text-sm mt-1">Here is how your business is doing today.</p>
         </div>
-        <div className="flex items-center gap-2 flex-shrink-0">
-          <Select value={rangePreset} onValueChange={(v) => setRangePreset(v as RangePreset)}>
-            <SelectTrigger className="w-[130px] h-9 rounded-md bg-card border-border shadow-sm text-sm">
-              <CalendarDays className="h-3.5 w-3.5 text-muted-foreground mr-1" />
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Time</SelectItem>
-              <SelectItem value="week">Last 7 Days</SelectItem>
-              <SelectItem value="month">Last 30 Days</SelectItem>
-              <SelectItem value="custom">Custom Range</SelectItem>
-            </SelectContent>
-          </Select>
+
+        <div className="flex items-center gap-1 bg-muted/50 rounded-lg p-1 flex-shrink-0 self-start">
+          {(["all", "week", "month"] as RangePreset[]).map((p) => (
+            <button
+              key={p}
+              onClick={() => handlePreset(p)}
+              className={cn(
+                "px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200",
+                rangePreset === p
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              {PRESET_LABELS[p]}
+            </button>
+          ))}
+          <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+            <PopoverTrigger asChild>
+              <button
+                onClick={() => handlePreset("custom")}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200",
+                  rangePreset === "custom"
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <CalendarDays className="h-3 w-3" />
+                {rangePreset === "custom" ? customLabel : "Custom"}
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="end" sideOffset={8}>
+              <Calendar
+                mode="range"
+                selected={customRange}
+                onSelect={(range) => {
+                  setCustomRange(range);
+                  if (range?.from && range?.to) {
+                    setCalendarOpen(false);
+                  }
+                }}
+                numberOfMonths={1}
+                disabled={{ after: new Date() }}
+              />
+            </PopoverContent>
+          </Popover>
         </div>
       </div>
-
-      {rangePreset === "custom" && (
-        <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground">From</span>
-            <Input
-              type="date"
-              value={customFrom}
-              onChange={(e) => setCustomFrom(e.target.value)}
-              className="h-9 w-[150px] rounded-md text-sm"
-            />
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground">To</span>
-            <Input
-              type="date"
-              value={customTo}
-              onChange={(e) => setCustomTo(e.target.value)}
-              className="h-9 w-[150px] rounded-md text-sm"
-            />
-          </div>
-        </div>
-      )}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <SummaryCard 
