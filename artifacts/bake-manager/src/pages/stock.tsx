@@ -181,7 +181,9 @@ export default function Stock() {
                             <SelectTrigger className="rounded-lg"><SelectValue placeholder="Select unit" /></SelectTrigger>
                           </FormControl>
                           <SelectContent>
+                            <SelectItem value="kg">Kilograms (kg)</SelectItem>
                             <SelectItem value="g">Grams (g)</SelectItem>
+                            <SelectItem value="l">Liters (l)</SelectItem>
                             <SelectItem value="ml">Milliliters (ml)</SelectItem>
                             <SelectItem value="pcs">Pieces (pcs)</SelectItem>
                           </SelectContent>
