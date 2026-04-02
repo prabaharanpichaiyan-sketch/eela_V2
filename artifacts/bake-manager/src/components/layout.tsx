@@ -330,11 +330,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </div>
 
-      <Sheet open={calendarOpen} onOpenChange={setCalendarOpen}>
-        <SheetContent side="right" className="w-[320px] p-0 md:hidden bg-card" hideClose>
-          <CalendarPanel onClose={() => setCalendarOpen(false)} />
-        </SheetContent>
-      </Sheet>
+      <div className="md:hidden">
+        <Sheet open={calendarOpen} onOpenChange={setCalendarOpen}>
+          <SheetContent side="right" className="w-[320px] p-0 bg-card" hideClose>
+            <CalendarPanel onClose={() => setCalendarOpen(false)} />
+          </SheetContent>
+        </Sheet>
+      </div>
     </div>
   );
 }
