@@ -138,20 +138,7 @@ export default function Customers() {
               <h1 className="text-2xl md:text-3xl font-bold text-foreground">Customers</h1>
               <p className="text-muted-foreground text-sm mt-0.5">Your community of regulars and newcomers.</p>
             </div>
-            <Dialog open={isAddOpen} onOpenChange={(open) => {
-              setIsAddOpen(open);
-              if (!open) { setEditingItem(null); form.reset(); }
-            }}>
-              <DialogTrigger asChild>
-                <Button size="sm" className="gap-1.5 rounded-lg h-9 shadow-sm shadow-primary/20"><Plus className="h-4 w-4" /> Add Customer</Button>
-              </DialogTrigger>
-              <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-lg">
-                <DialogHeader>
-                  <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
-                </DialogHeader>
-                {customerFormJsx}
-              </DialogContent>
-            </Dialog>
+            <Button size="sm" className="gap-1.5 rounded-lg h-9 shadow-sm shadow-primary/20" onClick={() => { setEditingItem(null); form.reset(); setIsAddOpen(true); }}><Plus className="h-4 w-4" /> Add Customer</Button>
           </div>
           <div className="relative">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -193,7 +180,7 @@ export default function Customers() {
           setIsAddOpen(open);
           if (!open) { setEditingItem(null); form.reset(); }
         }}>
-          <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-lg lg:hidden">
+          <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-lg">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
             </DialogHeader>
