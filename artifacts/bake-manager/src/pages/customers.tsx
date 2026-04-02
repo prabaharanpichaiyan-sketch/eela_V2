@@ -9,7 +9,7 @@ import {
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { Plus, Pencil, Trash2, Search, Phone, MapPin, ShoppingBag, Users, ChevronLeft } from "lucide-react";
+import { Plus, Pencil, Trash2, Search, Phone, MapPin, ShoppingBag, Users, ChevronLeft, DollarSign, TrendingUp, Clock, Package } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -286,6 +286,33 @@ function CustomerDetails({ customerId, onEdit, onDelete }: { customerId: number,
           </div>
         </div>
       </div>
+      {orders && orders.length > 0 && (() => {
+        const totalSales = orders.reduce((sum, o) => sum + o.totalAmount, 0);
+        const totalProfit = orders.reduce((sum, o) => sum + (o.profit ?? 0), 0);
+        const totalPending = orders.reduce((sum, o) => sum + (o.pendingAmount ?? 0), 0);
+        const orderCount = orders.length;
+        const stats = [
+          { label: "Total Sales", value: formatCurrency(totalSales), icon: DollarSign, color: "text-blue-600 bg-blue-50 dark:text-blue-400 dark:bg-blue-950" },
+          { label: "Orders", value: orderCount.toString(), icon: Package, color: "text-violet-600 bg-violet-50 dark:text-violet-400 dark:bg-violet-950" },
+          { label: "Profit", value: formatCurrency(totalProfit), icon: TrendingUp, color: "text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-950" },
+          { label: "Pending Payment", value: formatCurrency(totalPending), icon: Clock, color: totalPending > 0 ? "text-amber-600 bg-amber-50 dark:text-amber-400 dark:bg-amber-950" : "text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-950" },
+        ];
+        return (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 md:p-6 border-b border-border/50">
+            {stats.map(s => (
+              <div key={s.label} className="bg-background rounded-lg p-3">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <div className={`h-7 w-7 rounded-md flex items-center justify-center ${s.color}`}>
+                    <s.icon className="h-3.5 w-3.5" />
+                  </div>
+                  <span className="text-[11px] text-muted-foreground font-medium">{s.label}</span>
+                </div>
+                <p className="text-base md:text-lg font-bold">{s.value}</p>
+              </div>
+            ))}
+          </div>
+        );
+      })()}
       <div className="p-4 md:p-6">
         <h3 className="text-[15px] font-semibold mb-3 flex items-center gap-2"><ShoppingBag className="h-4 w-4" /> Order History</h3>
         {isLoadingOrders ? (
