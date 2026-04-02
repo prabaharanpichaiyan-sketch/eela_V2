@@ -56,3 +56,5 @@ export * from "./updateOrderStatusBodyStatus";
 export * from "./updateProductBody";
 export * from "./updateStockItemBody";
 export * from "./updateStockItemBodyUnit";
+export * from "./uploadUrlRequest";
+export * from "./uploadUrlResponse";

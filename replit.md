@@ -23,9 +23,9 @@ Full-stack web application for managing a home baking business. Built with React
 - **Dashboard**: Summary cards (sales, expenses, profit, pending payments), sales vs expenses chart, recent orders, low stock alerts, time range filter dropdown (All Time, Last 7 Days, Last 30 Days, Custom Range) with date-filtered API queries
 - **Stock Manager**: Add/edit/delete inventory items, automatic price-per-unit calculation, low stock alerts with configurable thresholds, bulk pack support
 - **Expense Tracker**: Track all expenses by dynamic categories (managed in Settings), date range filtering, auto-record on stock purchase
-- **Products**: Create products with ingredient linking to stock items, automatic cost price calculation
+- **Products**: Create products with ingredient linking to stock items, automatic cost price calculation, image upload via cloud object storage
 - **Orders**: Create orders selecting customer + products, automatic stock deduction, profit calculation, status tracking
-- **Customer Management**: Contact directory with order history
+- **Customer Management**: Contact directory with order history, per-customer stats (total sales, orders, profit, pending payment)
 - **Payment Ledger**: Track payments per order, due/paid status, multiple payment methods
 - **Schedule Calendar**: Side panel calendar showing orders by delivery date, accessible from sidebar and bottom tab bar
 - **Settings Page**: Theme selection (light/dark/system), manageable expense categories (add/edit/delete), account management
@@ -85,3 +85,4 @@ All routes mounted at `/api`. Auth-protected routes require valid session.
 - Orders: `GET/POST /orders`, `GET/PATCH /orders/:id`
 - Payments: `GET/POST /payments`, `GET /payments/due`
 - Dashboard: `GET /dashboard/summary`, `GET /dashboard/sales-expenses`, `GET /dashboard/recent-orders`
+- Storage: `POST /storage/uploads/request-url`, `GET /storage/objects/:objectPath`

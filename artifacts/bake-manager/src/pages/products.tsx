@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { 
   useListProducts,
   useCreateProduct,
@@ -10,7 +10,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { formatCurrency } from "@/lib/format";
 import { Button } from "@/components/ui/button";
-import { Plus, Pencil, Trash2, Image as ImageIcon } from "lucide-react";
+import { Plus, Pencil, Trash2, Image as ImageIcon, Upload, X, Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -19,6 +19,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
 import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
+import { useUpload } from "@/hooks/use-upload";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const productIngredientSchema = z.object({
@@ -41,6 +42,9 @@ export default function Products() {
   const { confirm, ConfirmDialog } = useConfirmDialog();
   const { data: products, isLoading } = useListProducts();
   const { data: stockItems } = useListStockItems();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const { uploadFile, isUploading } = useUpload();
   
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<any>(null);
@@ -103,6 +107,35 @@ export default function Products() {
     }
   };
 
+  const handleImageSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast({ title: "Please select an image file", variant: "destructive" });
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ title: "Image must be under 5MB", variant: "destructive" });
+      return;
+    }
+    const localPreview = URL.createObjectURL(file);
+    setImagePreview(localPreview);
+    const result = await uploadFile(file);
+    if (result) {
+      form.setValue("imageUrl", `/api/storage${result.objectPath}`);
+      toast({ title: "Image uploaded" });
+    } else {
+      setImagePreview(null);
+      toast({ title: "Upload failed", variant: "destructive" });
+    }
+  };
+
+  const clearImage = () => {
+    form.setValue("imageUrl", "");
+    setImagePreview(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
   const openEdit = (item: any) => {
     setEditingItem(item);
     form.reset({
@@ -114,6 +147,7 @@ export default function Products() {
         quantityNeeded: ing.quantityNeeded,
       })),
     });
+    setImagePreview(item.imageUrl || null);
     setIsAddOpen(true);
   };
 
@@ -129,6 +163,8 @@ export default function Products() {
           if (!open) {
             setEditingItem(null);
             form.reset();
+            setImagePreview(null);
+            if (fileInputRef.current) fileInputRef.current.value = "";
           }
         }}>
           <DialogTrigger asChild>
@@ -153,29 +189,77 @@ export default function Products() {
                     </FormItem>
                   )}
                 />
-                <div className="grid grid-cols-2 gap-3">
-                  <FormField
-                    control={form.control}
-                    name="sellingPrice"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Selling Price ($)</FormLabel>
-                        <FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
+                <FormField
+                  control={form.control}
+                  name="sellingPrice"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Selling Price ($)</FormLabel>
+                      <FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <div>
+                  <FormLabel className="text-sm font-medium mb-2 block">Product Image (Optional)</FormLabel>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handleImageSelect}
                   />
-                  <FormField
-                    control={form.control}
-                    name="imageUrl"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Image URL (Opt.)</FormLabel>
-                        <FormControl><Input {...field} placeholder="https://..." value={field.value || ''} className="rounded-lg" /></FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                  {imagePreview || form.watch("imageUrl") ? (
+                    <div className="relative rounded-lg overflow-hidden border border-border bg-muted">
+                      <img
+                        src={imagePreview || form.watch("imageUrl") || ""}
+                        alt="Preview"
+                        className="w-full h-36 object-cover"
+                      />
+                      <div className="absolute top-2 right-2 flex gap-1.5">
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          size="icon"
+                          className="h-7 w-7 rounded-full bg-black/50 hover:bg-black/70 text-white border-0"
+                          onClick={() => fileInputRef.current?.click()}
+                          disabled={isUploading}
+                        >
+                          <Upload className="h-3.5 w-3.5" />
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          size="icon"
+                          className="h-7 w-7 rounded-full bg-black/50 hover:bg-black/70 text-white border-0"
+                          onClick={clearImage}
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </Button>
+                      </div>
+                      {isUploading && (
+                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                          <Loader2 className="h-6 w-6 text-white animate-spin" />
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isUploading}
+                      className="w-full h-28 rounded-lg border-2 border-dashed border-border hover:border-primary/50 bg-muted/30 hover:bg-muted/50 transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isUploading ? (
+                        <Loader2 className="h-6 w-6 text-muted-foreground animate-spin" />
+                      ) : (
+                        <Upload className="h-6 w-6 text-muted-foreground" />
+                      )}
+                      <span className="text-xs text-muted-foreground">
+                        {isUploading ? "Uploading..." : "Click to upload image"}
+                      </span>
+                    </button>
+                  )}
                 </div>
                 
                 <div className="space-y-3">
