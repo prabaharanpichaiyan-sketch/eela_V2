@@ -3,7 +3,27 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
-  ({ className, type, ...props }, ref) => {
+  ({ className, type, onKeyDown, ...props }, ref) => {
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const form = e.currentTarget.closest("form");
+        if (form) {
+          const inputs = Array.from(form.querySelectorAll<HTMLElement>(
+            'input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled])'
+          ));
+          const idx = inputs.indexOf(e.currentTarget);
+          if (idx >= 0 && idx < inputs.length - 1) {
+            inputs[idx + 1].focus();
+          } else {
+            const submitBtn = form.querySelector<HTMLElement>('button[type="submit"]');
+            submitBtn?.click();
+          }
+        }
+      }
+      onKeyDown?.(e);
+    };
+
     return (
       <input
         type={type}
@@ -12,6 +32,7 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
           className
         )}
         ref={ref}
+        onKeyDown={handleKeyDown}
         {...props}
       />
     )
