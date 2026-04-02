@@ -21,6 +21,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { DatePicker } from "@/components/ui/date-picker";
 
 const CATEGORY_COLORS = [
   "bg-amber-50 text-amber-700",
@@ -187,7 +188,7 @@ export default function Expenses() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Date</FormLabel>
-                        <FormControl><Input type="date" {...field} className="rounded-lg" /></FormControl>
+                        <FormControl><DatePicker value={field.value} onChange={field.onChange} /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}

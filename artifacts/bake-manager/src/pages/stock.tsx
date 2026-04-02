@@ -18,6 +18,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useForm } from "react-hook-form";
+import { DatePicker } from "@/components/ui/date-picker";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
@@ -205,7 +206,7 @@ export default function Stock() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Purchase Date</FormLabel>
-                        <FormControl><Input type="date" {...field} className="rounded-lg" /></FormControl>
+                        <FormControl><DatePicker value={field.value} onChange={field.onChange} /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}

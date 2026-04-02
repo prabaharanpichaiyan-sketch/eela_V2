@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { DatePicker } from "@/components/ui/date-picker";
 
 const statusStyles: Record<string, string> = {
   pending: "bg-amber-50 text-amber-700",
@@ -144,7 +145,7 @@ export default function Orders() {
 
               <div className="space-y-2">
                 <label className="text-sm font-medium">Delivery Date (Optional)</label>
-                <Input type="date" value={newOrderDeliveryDate} onChange={e => setNewOrderDeliveryDate(e.target.value)} className="rounded-lg" />
+                <DatePicker value={newOrderDeliveryDate} onChange={setNewOrderDeliveryDate} placeholder="Pick delivery date" />
               </div>
 
               <div className="space-y-2">
