@@ -148,6 +148,18 @@ export default function Orders() {
                     <Button variant="ghost" size="icon" className="text-destructive h-8 w-8 rounded-lg" onClick={() => setNewOrderItems(newOrderItems.filter((_, i) => i !== idx))}><Trash2 className="h-4 w-4" /></Button>
                   </div>
                 ))}
+                {newOrderItems.length > 0 && (() => {
+                  const total = newOrderItems.reduce((sum, item) => {
+                    const product = products?.find(p => p.id === item.productId);
+                    return sum + (product ? product.sellingPrice * item.quantity : 0);
+                  }, 0);
+                  return (
+                    <div className="flex justify-between items-center px-2.5 pt-1.5 border-t border-border/50 text-sm font-bold">
+                      <span>Total</span>
+                      <span className="text-primary">{formatCurrency(total)}</span>
+                    </div>
+                  );
+                })()}
               </div>
 
               <div className="space-y-2">
