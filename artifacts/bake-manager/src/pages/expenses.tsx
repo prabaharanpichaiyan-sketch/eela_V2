@@ -179,7 +179,7 @@ export default function Expenses() {
                     name="amount"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Amount ($)</FormLabel>
+                        <FormLabel>Amount (₹)</FormLabel>
                         <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>

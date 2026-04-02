@@ -120,7 +120,7 @@ export default function Payments() {
               
               <div className="grid grid-cols-2 gap-3">
                 <FormField control={form.control} name="amount" render={({ field }) => (
-                  <FormItem><FormLabel>Amount ($)</FormLabel><FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Amount (₹)</FormLabel><FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="paymentDate" render={({ field }) => (
                   <FormItem><FormLabel>Date</FormLabel><FormControl><DatePicker value={field.value} onChange={field.onChange} /></FormControl><FormMessage /></FormItem>

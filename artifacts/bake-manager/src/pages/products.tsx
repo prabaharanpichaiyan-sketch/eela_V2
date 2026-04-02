@@ -194,7 +194,7 @@ export default function Products() {
                   name="sellingPrice"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Selling Price ($)</FormLabel>
+                      <FormLabel>Selling Price (₹)</FormLabel>
                       <FormControl><Input type="number" step="0.01" min="0" {...field} className="rounded-lg" /></FormControl>
                       <FormMessage />
                     </FormItem>
