@@ -2,16 +2,13 @@ import { useState, useMemo } from "react";
 import { format } from "date-fns";
 import { 
   useGetDashboardSummary, 
-  useGetSalesExpensesChart, 
-  useGetRecentOrders, 
-  useGetLowStockItems 
+  useGetSalesExpensesChart
 } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatCurrency, formatDate } from "@/lib/format";
-import { Badge } from "@/components/ui/badge";
+import { formatCurrency } from "@/lib/format";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { AlertCircle, TrendingUp, Receipt, PackageSearch, Users, ShoppingBag, Banknote, CalendarDays } from "lucide-react";
+import { AlertCircle, TrendingUp, Receipt, PackageSearch, ShoppingBag, Banknote, CalendarDays } from "lucide-react";
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
 import type { DateRange } from "react-day-picker";
 import { cn } from "@/lib/utils";
@@ -94,8 +91,6 @@ export default function Dashboard() {
 
   const { data: summary, isLoading: isLoadingSummary } = useGetDashboardSummary(dateRange);
   const { data: chartData, isLoading: isLoadingChart } = useGetSalesExpensesChart({ period: chartPeriod, ...dateRange });
-  const { data: recentOrders, isLoading: isLoadingOrders } = useGetRecentOrders();
-  const { data: lowStockItems, isLoading: isLoadingStock } = useGetLowStockItems();
 
   function handlePresetClick(p: RangePreset) {
     setRangePreset(p);
@@ -216,16 +211,10 @@ export default function Dashboard() {
           icon={ShoppingBag} 
           color="purple"
         />
-        <SummaryCard 
-          title="Customers" 
-          value={summary?.totalCustomers || 0} 
-          icon={Users} 
-          color="blue"
-        />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <Card className="lg:col-span-2 border-0 shadow-sm rounded-lg">
+      <div className="grid grid-cols-1 gap-4">
+        <Card className="border-0 shadow-sm rounded-lg">
           <CardHeader className="pb-2 md:pb-4">
             <CardTitle className="text-[15px] md:text-base font-semibold">Sales vs Expenses</CardTitle>
           </CardHeader>
@@ -258,62 +247,6 @@ export default function Dashboard() {
             </div>
           </CardContent>
         </Card>
-
-        <div className="space-y-4">
-          <Card className="border-0 shadow-sm rounded-lg">
-            <CardHeader className="pb-2 md:pb-3">
-              <CardTitle className="text-[15px] md:text-base font-semibold flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-red-50 flex items-center justify-center">
-                  <AlertCircle className="h-3.5 w-3.5 text-red-500" />
-                </div>
-                Low Stock
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {lowStockItems?.length === 0 ? (
-                <p className="text-muted-foreground text-sm">Pantry is fully stocked!</p>
-              ) : (
-                <div className="space-y-3">
-                  {lowStockItems?.map(item => (
-                    <div key={item.id} className="flex justify-between items-center border-b border-border/50 pb-3 last:border-0 last:pb-0">
-                      <div>
-                        <p className="font-medium text-sm">{item.name}</p>
-                        <p className="text-xs text-muted-foreground">Only {item.quantity} {item.unit} left</p>
-                      </div>
-                      <Badge className="text-[10px] bg-red-50 text-red-600 border-0 rounded-full font-semibold">Reorder</Badge>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-          <Card className="border-0 shadow-sm rounded-lg">
-            <CardHeader className="pb-2 md:pb-3">
-              <CardTitle className="text-[15px] md:text-base font-semibold">Recent Orders</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {recentOrders?.length === 0 ? (
-                <p className="text-muted-foreground text-sm">No recent orders yet.</p>
-              ) : (
-                <div className="space-y-3">
-                  {recentOrders?.slice(0, 5).map(order => (
-                    <div key={order.id} className="flex justify-between items-center border-b border-border/50 pb-3 last:border-0 last:pb-0">
-                      <div>
-                        <p className="font-medium text-sm">{order.customerName}</p>
-                        <p className="text-xs text-muted-foreground">{formatDate(order.createdAt)}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-semibold text-sm text-primary">{formatCurrency(order.totalAmount)}</p>
-                        <Badge variant="outline" className="text-[10px] uppercase rounded-full border-border/60">{order.status}</Badge>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
       </div>
     </div>
   );
