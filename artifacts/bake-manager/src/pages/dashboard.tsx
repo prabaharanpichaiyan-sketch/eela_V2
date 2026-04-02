@@ -106,15 +106,15 @@ export default function Dashboard() {
           <p className="text-muted-foreground text-sm mt-1">Here is how your business is doing today.</p>
         </div>
 
-        <div className="flex items-center gap-1 bg-muted/50 rounded-lg p-1 flex-shrink-0 self-start">
+        <div className="relative flex items-center bg-muted/60 rounded-xl p-1 flex-shrink-0 self-start">
           {(["all", "week", "month"] as RangePreset[]).map((p) => (
             <button
               key={p}
               onClick={() => handlePreset(p)}
               className={cn(
-                "px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200",
+                "relative z-10 px-4 py-2 text-[13px] font-semibold rounded-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
                 rangePreset === p
-                  ? "bg-card text-foreground shadow-sm"
+                  ? "bg-card text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.08),0_2px_8px_rgba(0,0,0,0.06)]"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -126,13 +126,13 @@ export default function Dashboard() {
               <button
                 onClick={() => handlePreset("custom")}
                 className={cn(
-                  "flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200",
+                  "relative z-10 flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold rounded-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
                   rangePreset === "custom"
-                    ? "bg-card text-foreground shadow-sm"
+                    ? "bg-card text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.08),0_2px_8px_rgba(0,0,0,0.06)]"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                <CalendarDays className="h-3 w-3" />
+                <CalendarDays className="h-3.5 w-3.5" />
                 {rangePreset === "custom" ? customLabel : "Custom"}
               </button>
             </PopoverTrigger>
