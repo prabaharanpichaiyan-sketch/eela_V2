@@ -121,27 +121,86 @@ export default function Customers() {
 
   if (selectedCustomer) {
     return (
-      <div className="space-y-4 animate-in fade-in slide-in-from-right-4 duration-300 md:hidden">
-        <Button variant="ghost" size="sm" className="gap-1 -ml-2 rounded-lg" onClick={() => setSelectedCustomer(null)}>
-          <ChevronLeft className="h-4 w-4" /> Back
-        </Button>
-        <CustomerDetails 
-          customerId={selectedCustomer} 
-          onEdit={() => openEdit(customers?.find(c => c.id === selectedCustomer))}
-          onDelete={() => handleDelete(selectedCustomer)} 
-        />
+      <>
+        <div className="space-y-4 animate-in fade-in slide-in-from-right-4 duration-300 lg:hidden">
+          <Button variant="ghost" size="sm" className="gap-1 -ml-2 rounded-lg" onClick={() => setSelectedCustomer(null)}>
+            <ChevronLeft className="h-4 w-4" /> Back
+          </Button>
+          <CustomerDetails 
+            customerId={selectedCustomer} 
+            onEdit={() => openEdit(customers?.find(c => c.id === selectedCustomer))}
+            onDelete={() => handleDelete(selectedCustomer)} 
+          />
+        </div>
+        <div className="hidden lg:block space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h1 className="text-2xl md:text-3xl font-bold text-foreground">Customers</h1>
+              <p className="text-muted-foreground text-sm mt-0.5">Your community of regulars and newcomers.</p>
+            </div>
+            <Dialog open={isAddOpen} onOpenChange={(open) => {
+              setIsAddOpen(open);
+              if (!open) { setEditingItem(null); form.reset(); }
+            }}>
+              <DialogTrigger asChild>
+                <Button size="sm" className="gap-1.5 rounded-lg h-9 shadow-sm shadow-primary/20"><Plus className="h-4 w-4" /> Add Customer</Button>
+              </DialogTrigger>
+              <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-lg">
+                <DialogHeader>
+                  <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
+                </DialogHeader>
+                {customerFormJsx}
+              </DialogContent>
+            </Dialog>
+          </div>
+          <div className="relative">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input placeholder="Search customers..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-10 h-11 rounded-lg bg-card border-0 shadow-sm" />
+          </div>
+          <div className="grid grid-cols-3 gap-6">
+            <div className="col-span-1 space-y-2 overflow-y-auto max-h-[600px]">
+              {isLoading ? (
+                <p className="text-muted-foreground text-sm text-center py-4">Loading...</p>
+              ) : filteredCustomers?.length === 0 ? (
+                <p className="text-muted-foreground text-sm text-center py-4">No customers found.</p>
+              ) : (
+                filteredCustomers?.map(customer => (
+                  <div 
+                    key={customer.id} 
+                    className={`bg-card rounded-lg shadow-sm p-4 cursor-pointer transition-all active:scale-[0.99] ${selectedCustomer === customer.id ? 'ring-2 ring-primary shadow-sm' : 'hover:shadow-sm'}`}
+                    onClick={() => setSelectedCustomer(customer.id)}
+                  >
+                    <div className="flex justify-between items-center">
+                      <div>
+                        <h3 className="font-semibold text-[15px]">{customer.name}</h3>
+                        <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5"><Phone className="h-3 w-3"/> {customer.phone}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+            <div className="col-span-2">
+              <CustomerDetails 
+                customerId={selectedCustomer} 
+                onEdit={() => openEdit(customers?.find(c => c.id === selectedCustomer))}
+                onDelete={() => handleDelete(selectedCustomer)} 
+              />
+            </div>
+          </div>
+        </div>
         <Dialog open={isAddOpen} onOpenChange={(open) => {
           setIsAddOpen(open);
           if (!open) { setEditingItem(null); form.reset(); }
         }}>
-          <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-lg">
+          <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-lg lg:hidden">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
             </DialogHeader>
             {customerFormJsx}
           </DialogContent>
         </Dialog>
-      </div>
+      </>
     );
   }
 
@@ -191,7 +250,7 @@ export default function Customers() {
                     <h3 className="font-semibold text-sm md:text-[15px]">{customer.name}</h3>
                     <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5"><Phone className="h-3 w-3"/> {customer.phone}</p>
                   </div>
-                  <ChevronLeft className="h-4 w-4 text-muted-foreground/50 rotate-180 md:hidden" />
+                  <ChevronLeft className="h-4 w-4 text-muted-foreground/50 rotate-180 lg:hidden" />
                 </div>
               </div>
             ))
@@ -199,20 +258,12 @@ export default function Customers() {
         </div>
 
         <div className="hidden lg:block lg:col-span-2">
-          {selectedCustomer ? (
-            <CustomerDetails 
-              customerId={selectedCustomer} 
-              onEdit={() => openEdit(customers?.find(c => c.id === selectedCustomer))}
-              onDelete={() => handleDelete(selectedCustomer)} 
-            />
-          ) : (
-            <div className="bg-card rounded-lg shadow-sm h-full min-h-[400px] flex items-center justify-center border border-dashed border-border">
-              <div className="text-center text-muted-foreground">
-                <Users className="h-12 w-12 mx-auto mb-3 opacity-20" />
-                <p>Select a customer to view details and order history.</p>
-              </div>
+          <div className="bg-card rounded-lg shadow-sm h-full min-h-[400px] flex items-center justify-center border border-dashed border-border">
+            <div className="text-center text-muted-foreground">
+              <Users className="h-12 w-12 mx-auto mb-3 opacity-20" />
+              <p>Select a customer to view details and order history.</p>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>
