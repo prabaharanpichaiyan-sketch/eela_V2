@@ -104,15 +104,15 @@ export default function Customers() {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField control={form.control} name="name" render={({ field }) => (
-          <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input {...field} className="rounded-lg" /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="phone" render={({ field }) => (
-          <FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input {...field} className="rounded-lg" /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="address" render={({ field }) => (
-          <FormItem><FormLabel>Address (Optional)</FormLabel><FormControl><Input {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
+          <FormItem><FormLabel>Address (Optional)</FormLabel><FormControl><Input {...field} className="rounded-lg" /></FormControl><FormMessage /></FormItem>
         )} />
-        <Button type="submit" className="w-full h-11 rounded-xl" disabled={createMutation.isPending || updateMutation.isPending}>
+        <Button type="submit" className="w-full h-11 rounded-lg" disabled={createMutation.isPending || updateMutation.isPending}>
           {editingItem ? "Save Changes" : "Add Customer"}
         </Button>
       </form>
@@ -122,7 +122,7 @@ export default function Customers() {
   if (selectedCustomer) {
     return (
       <div className="space-y-4 animate-in fade-in slide-in-from-right-4 duration-300 md:hidden">
-        <Button variant="ghost" size="sm" className="gap-1 -ml-2 rounded-xl" onClick={() => setSelectedCustomer(null)}>
+        <Button variant="ghost" size="sm" className="gap-1 -ml-2 rounded-lg" onClick={() => setSelectedCustomer(null)}>
           <ChevronLeft className="h-4 w-4" /> Back
         </Button>
         <CustomerDetails 
@@ -134,7 +134,7 @@ export default function Customers() {
           setIsAddOpen(open);
           if (!open) { setEditingItem(null); form.reset(); }
         }}>
-          <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl">
+          <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-lg">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
             </DialogHeader>
@@ -157,9 +157,9 @@ export default function Customers() {
           if (!open) { setEditingItem(null); form.reset(); }
         }}>
           <DialogTrigger asChild>
-            <Button size="sm" className="gap-1.5 rounded-xl h-9 shadow-sm shadow-primary/20"><Plus className="h-4 w-4" /> <span className="hidden sm:inline">Add Customer</span><span className="sm:hidden">Add</span></Button>
+            <Button size="sm" className="gap-1.5 rounded-lg h-9 shadow-sm shadow-primary/20"><Plus className="h-4 w-4" /> <span className="hidden sm:inline">Add Customer</span><span className="sm:hidden">Add</span></Button>
           </DialogTrigger>
-          <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl">
+          <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-lg">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
             </DialogHeader>
@@ -170,7 +170,7 @@ export default function Customers() {
 
       <div className="relative">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input placeholder="Search customers..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-10 h-11 rounded-2xl bg-card border-0 shadow-xs" />
+        <Input placeholder="Search customers..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-10 h-11 rounded-lg bg-card border-0 shadow-xs" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
@@ -183,7 +183,7 @@ export default function Customers() {
             filteredCustomers?.map(customer => (
               <div 
                 key={customer.id} 
-                className={`bg-card rounded-2xl shadow-xs p-3.5 md:p-4 cursor-pointer transition-all active:scale-[0.99] ${selectedCustomer === customer.id ? 'ring-2 ring-primary shadow-sm' : 'hover:shadow-sm'}`}
+                className={`bg-card rounded-lg shadow-xs p-3.5 md:p-4 cursor-pointer transition-all active:scale-[0.99] ${selectedCustomer === customer.id ? 'ring-2 ring-primary shadow-sm' : 'hover:shadow-sm'}`}
                 onClick={() => setSelectedCustomer(customer.id)}
               >
                 <div className="flex justify-between items-center">
@@ -206,7 +206,7 @@ export default function Customers() {
               onDelete={() => handleDelete(selectedCustomer)} 
             />
           ) : (
-            <div className="bg-card rounded-2xl shadow-xs h-full min-h-[400px] flex items-center justify-center border border-dashed border-border">
+            <div className="bg-card rounded-lg shadow-xs h-full min-h-[400px] flex items-center justify-center border border-dashed border-border">
               <div className="text-center text-muted-foreground">
                 <Users className="h-12 w-12 mx-auto mb-3 opacity-20" />
                 <p>Select a customer to view details and order history.</p>
@@ -227,7 +227,7 @@ function CustomerDetails({ customerId, onEdit, onDelete }: { customerId: number,
   if (!customer) return null;
 
   return (
-    <div className="bg-card rounded-2xl shadow-xs overflow-hidden">
+    <div className="bg-card rounded-lg shadow-xs overflow-hidden">
       <div className="p-4 md:p-6 border-b border-border/50">
         <div className="flex justify-between items-start gap-2">
           <div className="min-w-0">
@@ -238,8 +238,8 @@ function CustomerDetails({ customerId, onEdit, onDelete }: { customerId: number,
             </div>
           </div>
           <div className="flex gap-1.5 flex-shrink-0">
-            <Button variant="outline" size="sm" className="h-8 rounded-xl border-border/60" onClick={onEdit}><Pencil className="h-3.5 w-3.5 mr-1" /> Edit</Button>
-            <Button variant="outline" size="sm" className="h-8 rounded-xl border-border/60 text-red-500 hover:bg-red-50" onClick={onDelete}><Trash2 className="h-3.5 w-3.5" /></Button>
+            <Button variant="outline" size="sm" className="h-8 rounded-lg border-border/60" onClick={onEdit}><Pencil className="h-3.5 w-3.5 mr-1" /> Edit</Button>
+            <Button variant="outline" size="sm" className="h-8 rounded-lg border-border/60 text-red-500 hover:bg-red-50" onClick={onDelete}><Trash2 className="h-3.5 w-3.5" /></Button>
           </div>
         </div>
       </div>
@@ -252,7 +252,7 @@ function CustomerDetails({ customerId, onEdit, onDelete }: { customerId: number,
         ) : (
           <div className="space-y-3">
             {orders?.map(order => (
-              <div key={order.id} className="bg-background rounded-xl p-3 md:p-4">
+              <div key={order.id} className="bg-background rounded-lg p-3 md:p-4">
                 <div className="flex justify-between items-center mb-2">
                   <p className="font-medium text-xs md:text-sm text-muted-foreground">Order #{order.id} · {formatDate(order.createdAt)}</p>
                   <span className="text-[10px] uppercase px-2.5 py-0.5 bg-muted rounded-full font-bold tracking-wider">{order.status}</span>

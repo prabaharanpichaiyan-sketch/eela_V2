@@ -93,11 +93,11 @@ export default function Orders() {
         </div>
         <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
           <DialogTrigger asChild>
-            <Button size="sm" className="gap-1.5 rounded-xl h-9 shadow-sm shadow-primary/20">
+            <Button size="sm" className="gap-1.5 rounded-lg h-9 shadow-sm shadow-primary/20">
               <Plus className="h-4 w-4" /> <span className="hidden sm:inline">New Order</span><span className="sm:hidden">New</span>
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[600px] max-h-[90dvh] overflow-y-auto rounded-2xl">
+          <DialogContent className="sm:max-w-[600px] max-h-[90dvh] overflow-y-auto rounded-lg">
             <DialogHeader>
               <DialogTitle>Create New Order</DialogTitle>
             </DialogHeader>
@@ -105,7 +105,7 @@ export default function Orders() {
               <div className="space-y-2">
                 <label className="text-sm font-medium">Customer</label>
                 <Select value={newOrderCustomerId} onValueChange={setNewOrderCustomerId}>
-                  <SelectTrigger className="rounded-xl"><SelectValue placeholder="Select customer" /></SelectTrigger>
+                  <SelectTrigger className="rounded-lg"><SelectValue placeholder="Select customer" /></SelectTrigger>
                   <SelectContent>
                     {customers?.map(c => <SelectItem key={c.id} value={c.id.toString()}>{c.name}</SelectItem>)}
                   </SelectContent>
@@ -115,44 +115,44 @@ export default function Orders() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="text-sm font-medium">Products</label>
-                  <Button variant="outline" size="sm" className="rounded-xl" onClick={() => setNewOrderItems([...newOrderItems, { productId: 0, quantity: 1 }])}>
+                  <Button variant="outline" size="sm" className="rounded-lg" onClick={() => setNewOrderItems([...newOrderItems, { productId: 0, quantity: 1 }])}>
                     Add Item
                   </Button>
                 </div>
-                {newOrderItems.length === 0 && <p className="text-sm text-muted-foreground p-3 bg-muted/50 rounded-xl text-center">No items added</p>}
+                {newOrderItems.length === 0 && <p className="text-sm text-muted-foreground p-3 bg-muted/50 rounded-lg text-center">No items added</p>}
                 {newOrderItems.map((item, idx) => (
-                  <div key={idx} className="flex gap-2 items-center bg-muted/30 p-2.5 rounded-xl">
+                  <div key={idx} className="flex gap-2 items-center bg-muted/30 p-2.5 rounded-lg">
                     <Select value={item.productId ? item.productId.toString() : ""} onValueChange={(val) => {
                       const newItems = [...newOrderItems];
                       newItems[idx].productId = parseInt(val);
                       setNewOrderItems(newItems);
                     }}>
-                      <SelectTrigger className="flex-1 rounded-xl"><SelectValue placeholder="Select product" /></SelectTrigger>
+                      <SelectTrigger className="flex-1 rounded-lg"><SelectValue placeholder="Select product" /></SelectTrigger>
                       <SelectContent>
                         {products?.map(p => <SelectItem key={p.id} value={p.id.toString()}>{p.name} - {formatCurrency(p.sellingPrice)}</SelectItem>)}
                       </SelectContent>
                     </Select>
-                    <Input type="number" min="1" className="w-16 rounded-xl" value={item.quantity} onChange={(e) => {
+                    <Input type="number" min="1" className="w-16 rounded-lg" value={item.quantity} onChange={(e) => {
                       const newItems = [...newOrderItems];
                       newItems[idx].quantity = parseInt(e.target.value) || 1;
                       setNewOrderItems(newItems);
                     }} />
-                    <Button variant="ghost" size="icon" className="text-destructive h-8 w-8 rounded-xl" onClick={() => setNewOrderItems(newOrderItems.filter((_, i) => i !== idx))}><Trash2 className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon" className="text-destructive h-8 w-8 rounded-lg" onClick={() => setNewOrderItems(newOrderItems.filter((_, i) => i !== idx))}><Trash2 className="h-4 w-4" /></Button>
                   </div>
                 ))}
               </div>
 
               <div className="space-y-2">
                 <label className="text-sm font-medium">Delivery Date (Optional)</label>
-                <Input type="date" value={newOrderDeliveryDate} onChange={e => setNewOrderDeliveryDate(e.target.value)} className="rounded-xl" />
+                <Input type="date" value={newOrderDeliveryDate} onChange={e => setNewOrderDeliveryDate(e.target.value)} className="rounded-lg" />
               </div>
 
               <div className="space-y-2">
                 <label className="text-sm font-medium">Notes (Optional)</label>
-                <Input value={newOrderNotes} onChange={e => setNewOrderNotes(e.target.value)} placeholder="e.g. Special instructions" className="rounded-xl" />
+                <Input value={newOrderNotes} onChange={e => setNewOrderNotes(e.target.value)} placeholder="e.g. Special instructions" className="rounded-lg" />
               </div>
 
-              <Button className="w-full h-11 rounded-xl mt-2" onClick={handleCreateOrder} disabled={createOrderMutation.isPending}>
+              <Button className="w-full h-11 rounded-lg mt-2" onClick={handleCreateOrder} disabled={createOrderMutation.isPending}>
                 Place Order
               </Button>
             </div>
@@ -166,23 +166,23 @@ export default function Orders() {
           placeholder="Search by customer or order #..." 
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="pl-10 h-11 rounded-2xl bg-card border-0 shadow-xs"
+          className="pl-10 h-11 rounded-lg bg-card border-0 shadow-xs"
         />
       </div>
 
       {isLoading ? (
         <div className="space-y-3">
-          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-2xl h-28 shadow-xs" />)}
+          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-28 shadow-xs" />)}
         </div>
       ) : filteredOrders?.length === 0 ? (
-        <div className="bg-card rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
+        <div className="bg-card rounded-lg shadow-xs py-12 text-center text-muted-foreground">
           <ShoppingCart className="h-8 w-8 mx-auto mb-2 opacity-20"/>
           <p>No orders found.</p>
         </div>
       ) : (
         <div className="space-y-2.5">
           {filteredOrders?.map((order) => (
-            <div key={order.id} className="bg-card rounded-2xl shadow-xs p-3.5 md:p-4">
+            <div key={order.id} className="bg-card rounded-lg shadow-xs p-3.5 md:p-4">
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-0.5">
@@ -214,24 +214,24 @@ export default function Orders() {
 
               <div className="flex gap-2 flex-wrap">
                 {order.status === "pending" && (
-                  <Button size="sm" variant="outline" className="h-8 text-xs rounded-xl border-0 bg-rose-50 text-rose-700 hover:bg-rose-100" onClick={() => handleUpdateStatus(order.id, "confirmed")}>
+                  <Button size="sm" variant="outline" className="h-8 text-xs rounded-lg border-0 bg-rose-50 text-rose-700 hover:bg-rose-100" onClick={() => handleUpdateStatus(order.id, "confirmed")}>
                     <Check className="h-3.5 w-3.5 mr-1" /> Confirm
                   </Button>
                 )}
                 {order.status === "confirmed" && (
-                  <Button size="sm" variant="outline" className="h-8 text-xs rounded-xl border-0 bg-emerald-50 text-emerald-700 hover:bg-emerald-100" onClick={() => handleUpdateStatus(order.id, "completed")}>
+                  <Button size="sm" variant="outline" className="h-8 text-xs rounded-lg border-0 bg-emerald-50 text-emerald-700 hover:bg-emerald-100" onClick={() => handleUpdateStatus(order.id, "completed")}>
                     <Truck className="h-3.5 w-3.5 mr-1" /> Complete
                   </Button>
                 )}
                 {(order.status === "pending" || order.status === "confirmed") && (
-                  <Button size="sm" variant="ghost" className="h-8 text-xs rounded-xl text-red-500 hover:bg-red-50" onClick={() => {
+                  <Button size="sm" variant="ghost" className="h-8 text-xs rounded-lg text-red-500 hover:bg-red-50" onClick={() => {
                     if(confirm("Cancel this order?")) handleUpdateStatus(order.id, "cancelled");
                   }}>
                     <XCircle className="h-3.5 w-3.5 mr-1" /> Cancel
                   </Button>
                 )}
                 {(order.status === "completed" || order.status === "cancelled") && (
-                  <Button size="sm" variant="ghost" className="h-8 text-xs rounded-xl" onClick={() => {
+                  <Button size="sm" variant="ghost" className="h-8 text-xs rounded-lg" onClick={() => {
                     if(confirm("Reopen this order to pending?")) handleUpdateStatus(order.id, "pending");
                   }}>
                     <RefreshCw className="h-3.5 w-3.5 mr-1" /> Reopen

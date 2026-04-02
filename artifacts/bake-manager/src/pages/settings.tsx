@@ -21,9 +21,9 @@ export default function Settings() {
       </div>
 
       {user && (
-        <div className="bg-card rounded-2xl shadow-xs p-4">
+        <div className="bg-card rounded-lg shadow-xs p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
               <User className="h-5 w-5 text-primary" />
             </div>
             <div>
@@ -34,9 +34,9 @@ export default function Settings() {
         </div>
       )}
 
-      <div className="bg-card rounded-2xl shadow-xs overflow-hidden">
+      <div className="bg-card rounded-lg shadow-xs overflow-hidden">
         <div className="px-4 pt-4 pb-2 flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
             <Palette className="h-4 w-4 text-primary" />
           </div>
           <div>
@@ -51,7 +51,7 @@ export default function Settings() {
               <button
                 key={opt.value}
                 onClick={() => setTheme(opt.value)}
-                className={`flex flex-col items-center gap-2 p-3 rounded-xl transition-all text-center ${
+                className={`flex flex-col items-center gap-2 p-3 rounded-lg transition-all text-center ${
                   isActive
                     ? "bg-primary text-primary-foreground shadow-sm shadow-primary/25"
                     : "bg-muted/50 text-muted-foreground hover:bg-muted"
@@ -68,9 +68,9 @@ export default function Settings() {
         </div>
       </div>
 
-      <div className="bg-card rounded-2xl shadow-xs overflow-hidden">
+      <div className="bg-card rounded-lg shadow-xs overflow-hidden">
         <div className="px-4 pt-4 pb-2 flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
             <Shield className="h-4 w-4 text-primary" />
           </div>
           <div>
@@ -81,7 +81,7 @@ export default function Settings() {
         <div className="p-3">
           <Button
             variant="outline"
-            className="w-full justify-start gap-3 rounded-xl h-11 border-destructive/20 text-destructive hover:bg-destructive/5 hover:text-destructive"
+            className="w-full justify-start gap-3 rounded-lg h-11 border-destructive/20 text-destructive hover:bg-destructive/5 hover:text-destructive"
             onClick={() => logout()}
           >
             <LogOut className="h-4 w-4" />

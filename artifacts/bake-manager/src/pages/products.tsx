@@ -129,11 +129,11 @@ export default function Products() {
           }
         }}>
           <DialogTrigger asChild>
-            <Button size="sm" className="gap-1.5 rounded-xl h-9 shadow-sm shadow-primary/20">
+            <Button size="sm" className="gap-1.5 rounded-lg h-9 shadow-sm shadow-primary/20">
               <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Add Recipe</span><span className="sm:hidden">Add</span>
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[600px] max-h-[90dvh] overflow-y-auto rounded-2xl">
+          <DialogContent className="sm:max-w-[600px] max-h-[90dvh] overflow-y-auto rounded-lg">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Recipe" : "Add New Recipe"}</DialogTitle>
             </DialogHeader>
@@ -145,7 +145,7 @@ export default function Products() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Product Name</FormLabel>
-                      <FormControl><Input {...field} placeholder="e.g. Sourdough Loaf" className="rounded-xl" /></FormControl>
+                      <FormControl><Input {...field} placeholder="e.g. Sourdough Loaf" className="rounded-lg" /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -157,7 +157,7 @@ export default function Products() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Selling Price ($)</FormLabel>
-                        <FormControl><Input type="number" step="0.01" {...field} className="rounded-xl" /></FormControl>
+                        <FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -168,7 +168,7 @@ export default function Products() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Image URL (Opt.)</FormLabel>
-                        <FormControl><Input {...field} placeholder="https://..." value={field.value || ''} className="rounded-xl" /></FormControl>
+                        <FormControl><Input {...field} placeholder="https://..." value={field.value || ''} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -178,19 +178,19 @@ export default function Products() {
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium">Ingredients</span>
-                    <Button type="button" variant="outline" size="sm" className="h-8 text-xs rounded-xl" onClick={() => append({ stockItemId: 0, quantityNeeded: 0 })}>
+                    <Button type="button" variant="outline" size="sm" className="h-8 text-xs rounded-lg" onClick={() => append({ stockItemId: 0, quantityNeeded: 0 })}>
                       <Plus className="h-3 w-3 mr-1" /> Add
                     </Button>
                   </div>
                   
                   {fields.length === 0 && (
-                    <div className="text-sm text-muted-foreground p-3 bg-muted/50 rounded-xl text-center">
+                    <div className="text-sm text-muted-foreground p-3 bg-muted/50 rounded-lg text-center">
                       No ingredients added yet.
                     </div>
                   )}
 
                   {fields.map((field, index) => (
-                    <div key={field.id} className="flex gap-2 items-end bg-muted/30 p-2.5 rounded-xl">
+                    <div key={field.id} className="flex gap-2 items-end bg-muted/30 p-2.5 rounded-lg">
                       <FormField
                         control={form.control}
                         name={`ingredients.${index}.stockItemId`}
@@ -199,7 +199,7 @@ export default function Products() {
                             <FormLabel className="text-xs">Ingredient</FormLabel>
                             <Select onValueChange={(val) => field.onChange(Number(val))} value={field.value ? field.value.toString() : ""}>
                               <FormControl>
-                                <SelectTrigger className="h-9 rounded-xl"><SelectValue placeholder="Select" /></SelectTrigger>
+                                <SelectTrigger className="h-9 rounded-lg"><SelectValue placeholder="Select" /></SelectTrigger>
                               </FormControl>
                               <SelectContent>
                                 {stockItems?.map(item => (
@@ -217,19 +217,19 @@ export default function Products() {
                         render={({ field }) => (
                           <FormItem className="w-20">
                             <FormLabel className="text-xs">Qty</FormLabel>
-                            <FormControl><Input type="number" step="0.01" className="h-9 rounded-xl" {...field} /></FormControl>
+                            <FormControl><Input type="number" step="0.01" className="h-9 rounded-lg" {...field} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
                       />
-                      <Button type="button" variant="ghost" size="icon" className="h-9 w-9 mb-0.5 rounded-xl" onClick={() => remove(index)}>
+                      <Button type="button" variant="ghost" size="icon" className="h-9 w-9 mb-0.5 rounded-lg" onClick={() => remove(index)}>
                         <Trash2 className="h-3.5 w-3.5 text-red-500" />
                       </Button>
                     </div>
                   ))}
                 </div>
 
-                <Button type="submit" className="w-full h-11 rounded-xl" disabled={createMutation.isPending || updateMutation.isPending}>
+                <Button type="submit" className="w-full h-11 rounded-lg" disabled={createMutation.isPending || updateMutation.isPending}>
                   {editingItem ? "Save Changes" : "Save Recipe"}
                 </Button>
               </form>
@@ -240,16 +240,16 @@ export default function Products() {
 
       <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
         {isLoading ? (
-          [...Array(4)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-2xl h-48 md:h-64 shadow-xs" />)
+          [...Array(4)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-48 md:h-64 shadow-xs" />)
         ) : products?.length === 0 ? (
-          <div className="col-span-full bg-card rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
+          <div className="col-span-full bg-card rounded-lg shadow-xs py-12 text-center text-muted-foreground">
             <ImageIcon className="h-10 w-10 mx-auto mb-3 opacity-20" />
             <p>Your menu is empty.</p>
             <p className="text-sm">Add your first recipe to get started.</p>
           </div>
         ) : (
           products?.map(product => (
-            <div key={product.id} className="bg-card rounded-2xl shadow-xs overflow-hidden flex flex-col">
+            <div key={product.id} className="bg-card rounded-lg shadow-xs overflow-hidden flex flex-col">
               {product.imageUrl ? (
                 <div className="h-28 md:h-40 w-full overflow-hidden bg-muted">
                   <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover object-center" />

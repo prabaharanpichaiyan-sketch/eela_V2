@@ -133,11 +133,11 @@ export default function Expenses() {
           }
         }}>
           <DialogTrigger asChild>
-            <Button size="sm" className="gap-1.5 rounded-xl h-9 shadow-sm shadow-primary/20">
+            <Button size="sm" className="gap-1.5 rounded-lg h-9 shadow-sm shadow-primary/20">
               <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Record Expense</span><span className="sm:hidden">Add</span>
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[500px] max-h-[90dvh] overflow-y-auto rounded-2xl">
+          <DialogContent className="sm:max-w-[500px] max-h-[90dvh] overflow-y-auto rounded-lg">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Expense" : "Record Expense"}</DialogTitle>
             </DialogHeader>
@@ -149,7 +149,7 @@ export default function Expenses() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Description</FormLabel>
-                      <FormControl><Input {...field} placeholder="e.g. Farmers market stall fee" className="rounded-xl" /></FormControl>
+                      <FormControl><Input {...field} placeholder="e.g. Farmers market stall fee" className="rounded-lg" /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -161,7 +161,7 @@ export default function Expenses() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Amount ($)</FormLabel>
-                        <FormControl><Input type="number" step="0.01" {...field} className="rounded-xl" /></FormControl>
+                        <FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -172,7 +172,7 @@ export default function Expenses() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Date</FormLabel>
-                        <FormControl><Input type="date" {...field} className="rounded-xl" /></FormControl>
+                        <FormControl><Input type="date" {...field} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -186,7 +186,7 @@ export default function Expenses() {
                       <FormLabel>Category</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger className="rounded-xl"><SelectValue placeholder="Select category" /></SelectTrigger>
+                          <SelectTrigger className="rounded-lg"><SelectValue placeholder="Select category" /></SelectTrigger>
                         </FormControl>
                         <SelectContent>
                           <SelectItem value="ingredients">Ingredients</SelectItem>
@@ -206,12 +206,12 @@ export default function Expenses() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Notes (Optional)</FormLabel>
-                      <FormControl><Input {...field} className="rounded-xl" /></FormControl>
+                      <FormControl><Input {...field} className="rounded-lg" /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full h-11 rounded-xl" disabled={createMutation.isPending || updateMutation.isPending}>
+                <Button type="submit" className="w-full h-11 rounded-lg" disabled={createMutation.isPending || updateMutation.isPending}>
                   {editingItem ? "Save Changes" : "Save Expense"}
                 </Button>
               </form>
@@ -223,7 +223,7 @@ export default function Expenses() {
       <div className="flex items-center gap-2">
         <Filter className="h-4 w-4 text-muted-foreground flex-shrink-0" />
         <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-          <SelectTrigger className="w-full sm:w-[180px] h-9 rounded-xl bg-card border-0 shadow-xs">
+          <SelectTrigger className="w-full sm:w-[180px] h-9 rounded-lg bg-card border-0 shadow-xs">
             <SelectValue placeholder="All Categories" />
           </SelectTrigger>
           <SelectContent>
@@ -239,16 +239,16 @@ export default function Expenses() {
 
       {isLoading ? (
         <div className="space-y-3">
-          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-2xl h-20 shadow-xs" />)}
+          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-20 shadow-xs" />)}
         </div>
       ) : expenses?.length === 0 ? (
-        <div className="bg-card rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
+        <div className="bg-card rounded-lg shadow-xs py-12 text-center text-muted-foreground">
           <p>No expenses recorded yet.</p>
         </div>
       ) : (
         <div className="space-y-2.5">
           {expenses?.map((expense) => (
-            <div key={expense.id} className="bg-card rounded-2xl shadow-xs p-3.5 md:p-4">
+            <div key={expense.id} className="bg-card rounded-lg shadow-xs p-3.5 md:p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <h3 className="font-semibold text-sm md:text-[15px] truncate">{expense.name}</h3>
@@ -259,10 +259,10 @@ export default function Expenses() {
                 </div>
                 <div className="flex items-center gap-0.5 flex-shrink-0">
                   <span className="font-bold text-sm text-red-500 mr-1">{formatCurrency(expense.amount)}</span>
-                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl" onClick={() => openEdit(expense)}>
+                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg" onClick={() => openEdit(expense)}>
                     <Pencil className="h-3.5 w-3.5 text-muted-foreground" />
                   </Button>
-                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl" onClick={() => handleDelete(expense.id)}>
+                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg" onClick={() => handleDelete(expense.id)}>
                     <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
                   </Button>
                 </div>

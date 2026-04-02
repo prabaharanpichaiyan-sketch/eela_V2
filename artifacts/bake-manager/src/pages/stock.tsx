@@ -133,11 +133,11 @@ export default function Stock() {
           }
         }}>
           <DialogTrigger asChild>
-            <Button size="sm" className="gap-1.5 rounded-xl h-9 shadow-sm shadow-primary/20">
+            <Button size="sm" className="gap-1.5 rounded-lg h-9 shadow-sm shadow-primary/20">
               <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Add Item</span><span className="sm:hidden">Add</span>
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-[500px] max-h-[90dvh] overflow-y-auto rounded-2xl">
+          <DialogContent className="sm:max-w-[500px] max-h-[90dvh] overflow-y-auto rounded-lg">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Stock Item" : "Add New Stock Item"}</DialogTitle>
             </DialogHeader>
@@ -149,7 +149,7 @@ export default function Stock() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Ingredient/Item Name</FormLabel>
-                      <FormControl><Input {...field} placeholder="e.g. All Purpose Flour" className="rounded-xl" /></FormControl>
+                      <FormControl><Input {...field} placeholder="e.g. All Purpose Flour" className="rounded-lg" /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -161,7 +161,7 @@ export default function Stock() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Quantity</FormLabel>
-                        <FormControl><Input type="number" step="0.01" {...field} className="rounded-xl" /></FormControl>
+                        <FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -174,7 +174,7 @@ export default function Stock() {
                         <FormLabel>Unit</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
-                            <SelectTrigger className="rounded-xl"><SelectValue placeholder="Select unit" /></SelectTrigger>
+                            <SelectTrigger className="rounded-lg"><SelectValue placeholder="Select unit" /></SelectTrigger>
                           </FormControl>
                           <SelectContent>
                             <SelectItem value="g">Grams (g)</SelectItem>
@@ -194,7 +194,7 @@ export default function Stock() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Purchase Price ($)</FormLabel>
-                        <FormControl><Input type="number" step="0.01" {...field} className="rounded-xl" /></FormControl>
+                        <FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -205,7 +205,7 @@ export default function Stock() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Purchase Date</FormLabel>
-                        <FormControl><Input type="date" {...field} className="rounded-xl" /></FormControl>
+                        <FormControl><Input type="date" {...field} className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -218,7 +218,7 @@ export default function Stock() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Pack Size (Opt.)</FormLabel>
-                        <FormControl><Input type="number" step="0.01" {...field} value={field.value || ''} placeholder="e.g. 500" className="rounded-xl" /></FormControl>
+                        <FormControl><Input type="number" step="0.01" {...field} value={field.value || ''} placeholder="e.g. 500" className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -229,7 +229,7 @@ export default function Stock() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Pack Count (Opt.)</FormLabel>
-                        <FormControl><Input type="number" {...field} value={field.value || ''} placeholder="e.g. 2" className="rounded-xl" /></FormControl>
+                        <FormControl><Input type="number" {...field} value={field.value || ''} placeholder="e.g. 2" className="rounded-lg" /></FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -241,12 +241,12 @@ export default function Stock() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Low Stock Alert Threshold</FormLabel>
-                      <FormControl><Input type="number" step="0.01" {...field} className="rounded-xl" /></FormControl>
+                      <FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full h-11 rounded-xl" disabled={createMutation.isPending || updateMutation.isPending}>
+                <Button type="submit" className="w-full h-11 rounded-lg" disabled={createMutation.isPending || updateMutation.isPending}>
                   {editingItem ? "Save Changes" : "Add to Pantry"}
                 </Button>
               </form>
@@ -261,22 +261,22 @@ export default function Stock() {
           placeholder="Search inventory..." 
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="pl-10 h-11 rounded-2xl bg-card border-0 shadow-xs"
+          className="pl-10 h-11 rounded-lg bg-card border-0 shadow-xs"
         />
       </div>
 
       {isLoading ? (
         <div className="space-y-3">
-          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-2xl h-20 shadow-xs" />)}
+          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-20 shadow-xs" />)}
         </div>
       ) : filteredItems?.length === 0 ? (
-        <div className="bg-card rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
+        <div className="bg-card rounded-lg shadow-xs py-12 text-center text-muted-foreground">
           <p>No items found. Add some ingredients to your pantry.</p>
         </div>
       ) : (
         <div className="space-y-2.5">
           {filteredItems?.map((item) => (
-            <div key={item.id} className={`bg-card rounded-2xl shadow-xs p-3.5 md:p-4 ${item.quantity <= item.minThreshold ? 'ring-1 ring-red-200' : ''}`}>
+            <div key={item.id} className={`bg-card rounded-lg shadow-xs p-3.5 md:p-4 ${item.quantity <= item.minThreshold ? 'ring-1 ring-red-200' : ''}`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1.5">
@@ -294,10 +294,10 @@ export default function Stock() {
                   </div>
                 </div>
                 <div className="flex gap-0.5 flex-shrink-0">
-                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl" onClick={() => openEdit(item)}>
+                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg" onClick={() => openEdit(item)}>
                     <Pencil className="h-3.5 w-3.5 text-muted-foreground" />
                   </Button>
-                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl" onClick={() => handleDelete(item.id)}>
+                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg" onClick={() => handleDelete(item.id)}>
                     <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
                   </Button>
                 </div>

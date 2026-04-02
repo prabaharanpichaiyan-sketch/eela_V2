@@ -87,12 +87,12 @@ export function CalendarPanel({ onClose }: { onClose: () => void }) {
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between px-4 pt-4 pb-2">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
             <CalendarDays className="h-4 w-4 text-primary" />
           </div>
           <h2 className="font-bold text-[15px]">Schedule</h2>
         </div>
-        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-xl md:hidden" onClick={onClose}>
+        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg md:hidden" onClick={onClose}>
           <X className="h-4 w-4" />
         </Button>
       </div>
@@ -124,7 +124,7 @@ export function CalendarPanel({ onClose }: { onClose: () => void }) {
               <button
                 key={idx}
                 onClick={() => setSelectedDate(date)}
-                className={`relative flex flex-col items-center justify-center h-9 rounded-xl text-xs transition-all
+                className={`relative flex flex-col items-center justify-center h-9 rounded-lg text-xs transition-all
                   ${!isCurrentMonth ? "text-muted-foreground/30" : ""}
                   ${isSelected ? "bg-primary text-white font-bold shadow-sm shadow-primary/25" : ""}
                   ${isToday && !isSelected ? "font-bold text-primary" : ""}
@@ -161,7 +161,7 @@ export function CalendarPanel({ onClose }: { onClose: () => void }) {
         ) : (
           <div className="space-y-2">
             {selectedOrders.map(order => (
-              <div key={order.id} className="bg-background rounded-xl p-3">
+              <div key={order.id} className="bg-background rounded-lg p-3">
                 <div className="flex items-start justify-between gap-2 mb-1.5">
                   <div className="min-w-0">
                     <p className="font-semibold text-[13px] truncate">{order.customerName}</p>

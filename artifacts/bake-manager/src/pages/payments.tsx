@@ -96,14 +96,14 @@ export default function Payments() {
         setIsAddOpen(open);
         if(!open) setSelectedDue(null);
       }}>
-        <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl">
+        <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-lg">
           <DialogHeader>
             <DialogTitle>Record Payment</DialogTitle>
           </DialogHeader>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               {selectedDue && (
-                <div className="bg-rose-50 p-3.5 rounded-xl text-sm">
+                <div className="bg-rose-50 p-3.5 rounded-lg text-sm">
                   <p className="font-semibold text-foreground">{selectedDue.customerName} - Order #{selectedDue.orderId}</p>
                   <p className="text-muted-foreground mt-1">Pending: <span className="font-bold text-red-500">{formatCurrency(selectedDue.pendingAmount)}</span></p>
                 </div>
@@ -112,24 +112,24 @@ export default function Payments() {
               <FormField control={form.control} name="orderId" render={({ field }) => (
                 <FormItem className={selectedDue ? "hidden" : "block"}>
                   <FormLabel>Order ID</FormLabel>
-                  <FormControl><Input type="number" {...field} className="rounded-xl" /></FormControl>
+                  <FormControl><Input type="number" {...field} className="rounded-lg" /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               
               <div className="grid grid-cols-2 gap-3">
                 <FormField control={form.control} name="amount" render={({ field }) => (
-                  <FormItem><FormLabel>Amount ($)</FormLabel><FormControl><Input type="number" step="0.01" {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Amount ($)</FormLabel><FormControl><Input type="number" step="0.01" {...field} className="rounded-lg" /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="paymentDate" render={({ field }) => (
-                  <FormItem><FormLabel>Date</FormLabel><FormControl><Input type="date" {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Date</FormLabel><FormControl><Input type="date" {...field} className="rounded-lg" /></FormControl><FormMessage /></FormItem>
                 )} />
               </div>
               
               <FormField control={form.control} name="paymentMethod" render={({ field }) => (
                 <FormItem><FormLabel>Payment Method</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl><SelectTrigger className="rounded-xl"><SelectValue placeholder="Select method" /></SelectTrigger></FormControl>
+                    <FormControl><SelectTrigger className="rounded-lg"><SelectValue placeholder="Select method" /></SelectTrigger></FormControl>
                     <SelectContent>
                       <SelectItem value="cash">Cash</SelectItem>
                       <SelectItem value="upi">UPI / Digital App</SelectItem>
@@ -142,24 +142,24 @@ export default function Payments() {
               )} />
               
               <FormField control={form.control} name="notes" render={({ field }) => (
-                <FormItem><FormLabel>Notes (Optional)</FormLabel><FormControl><Input {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
+                <FormItem><FormLabel>Notes (Optional)</FormLabel><FormControl><Input {...field} className="rounded-lg" /></FormControl><FormMessage /></FormItem>
               )} />
               
-              <Button type="submit" className="w-full h-11 rounded-xl" disabled={createMutation.isPending}>Record Payment</Button>
+              <Button type="submit" className="w-full h-11 rounded-lg" disabled={createMutation.isPending}>Record Payment</Button>
             </form>
           </Form>
         </DialogContent>
       </Dialog>
 
       <Tabs defaultValue="due">
-        <TabsList className="grid w-full grid-cols-2 h-11 rounded-2xl bg-card shadow-xs p-1">
-          <TabsTrigger value="due" className="font-medium gap-1.5 text-sm rounded-xl data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">
+        <TabsList className="grid w-full grid-cols-2 h-11 rounded-lg bg-card shadow-xs p-1">
+          <TabsTrigger value="due" className="font-medium gap-1.5 text-sm rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">
             <AlertCircle className="h-3.5 w-3.5" /> Pending
             {duePayments && duePayments.length > 0 && (
               <span className="ml-1 px-1.5 py-0 text-[10px] rounded-full bg-red-500 text-white font-bold">{duePayments.length}</span>
             )}
           </TabsTrigger>
-          <TabsTrigger value="history" className="font-medium gap-1.5 text-sm rounded-xl data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">
+          <TabsTrigger value="history" className="font-medium gap-1.5 text-sm rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">
             <Banknote className="h-3.5 w-3.5" /> History
           </TabsTrigger>
         </TabsList>
@@ -167,22 +167,22 @@ export default function Payments() {
         <TabsContent value="due" className="mt-4">
           {loadingDue ? (
             <div className="space-y-3">
-              {[...Array(2)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-2xl h-24 shadow-xs" />)}
+              {[...Array(2)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-24 shadow-xs" />)}
             </div>
           ) : duePayments?.length === 0 ? (
-            <div className="bg-card rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
+            <div className="bg-card rounded-lg shadow-xs py-12 text-center text-muted-foreground">
               <p>All orders are fully paid! Great job.</p>
             </div>
           ) : (
             <div className="space-y-2.5">
               {duePayments?.map((due) => (
-                <div key={due.orderId} className="bg-card rounded-2xl shadow-xs p-3.5 md:p-4">
+                <div key={due.orderId} className="bg-card rounded-lg shadow-xs p-3.5 md:p-4">
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="min-w-0">
                       <h3 className="font-semibold text-sm md:text-[15px]">{due.customerName}</h3>
                       <p className="text-xs text-muted-foreground">Order #{due.orderId} · {formatDate(due.orderDate)}</p>
                     </div>
-                    <Button size="sm" className="h-8 text-xs flex-shrink-0 rounded-xl shadow-sm shadow-primary/20" onClick={() => openPaymentDialog(due)}>Collect</Button>
+                    <Button size="sm" className="h-8 text-xs flex-shrink-0 rounded-lg shadow-sm shadow-primary/20" onClick={() => openPaymentDialog(due)}>Collect</Button>
                   </div>
                   <div className="flex gap-4 text-xs md:text-sm">
                     <span className="text-muted-foreground">Total: {formatCurrency(due.totalAmount)}</span>
@@ -198,16 +198,16 @@ export default function Payments() {
         <TabsContent value="history" className="mt-4">
           {loadingPayments ? (
             <div className="space-y-3">
-              {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-2xl h-20 shadow-xs" />)}
+              {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-20 shadow-xs" />)}
             </div>
           ) : payments?.length === 0 ? (
-            <div className="bg-card rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
+            <div className="bg-card rounded-lg shadow-xs py-12 text-center text-muted-foreground">
               <p>No payments recorded yet.</p>
             </div>
           ) : (
             <div className="space-y-2.5">
               {payments?.map((payment) => (
-                <div key={payment.id} className="bg-card rounded-2xl shadow-xs p-3.5 md:p-4">
+                <div key={payment.id} className="bg-card rounded-lg shadow-xs p-3.5 md:p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="font-semibold text-sm">{payment.customerName || 'Unknown'}</h3>

@@ -22,7 +22,7 @@ export default function Dashboard() {
         <h1 className="text-2xl md:text-3xl font-bold">Dashboard</h1>
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="animate-pulse bg-card rounded-2xl h-24 md:h-28 shadow-xs" />
+            <div key={i} className="animate-pulse bg-card rounded-lg h-24 md:h-28 shadow-xs" />
           ))}
         </div>
       </div>
@@ -84,7 +84,7 @@ export default function Dashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <Card className="lg:col-span-2 border-0 shadow-sm rounded-2xl">
+        <Card className="lg:col-span-2 border-0 shadow-sm rounded-lg">
           <CardHeader className="pb-2 md:pb-4">
             <CardTitle className="text-[15px] md:text-base font-semibold">Sales vs Expenses</CardTitle>
           </CardHeader>
@@ -119,7 +119,7 @@ export default function Dashboard() {
         </Card>
 
         <div className="space-y-4">
-          <Card className="border-0 shadow-sm rounded-2xl">
+          <Card className="border-0 shadow-sm rounded-lg">
             <CardHeader className="pb-2 md:pb-3">
               <CardTitle className="text-[15px] md:text-base font-semibold flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-red-50 flex items-center justify-center">
@@ -147,7 +147,7 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-sm rounded-2xl">
+          <Card className="border-0 shadow-sm rounded-lg">
             <CardHeader className="pb-2 md:pb-3">
               <CardTitle className="text-[15px] md:text-base font-semibold">Recent Orders</CardTitle>
             </CardHeader>
@@ -189,10 +189,10 @@ const colorMap: Record<string, { bg: string; text: string; iconBg: string }> = {
 function SummaryCard({ title, value, icon: Icon, color = "blue", alert }: { title: string, value: string | number, icon: any, color?: string, alert?: boolean }) {
   const c = colorMap[color] || colorMap.blue;
   return (
-    <div className="bg-card rounded-2xl p-3.5 md:p-5 shadow-xs">
+    <div className="bg-card rounded-lg p-3.5 md:p-5 shadow-xs">
       <div className="flex items-center justify-between mb-2.5">
         <p className="text-xs md:text-[13px] font-medium text-muted-foreground">{title}</p>
-        <div className={`w-8 h-8 md:w-9 md:h-9 rounded-xl flex items-center justify-center ${c.iconBg}`}>
+        <div className={`w-8 h-8 md:w-9 md:h-9 rounded-lg flex items-center justify-center ${c.iconBg}`}>
           <Icon className={`h-4 w-4 ${c.text}`} />
         </div>
       </div>
