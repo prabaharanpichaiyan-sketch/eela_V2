@@ -8,7 +8,6 @@ import {
   useGetCustomerOrders
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Plus, Pencil, Trash2, Search, Phone, MapPin, ShoppingBag, Users, ChevronLeft } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -101,10 +100,29 @@ export default function Customers() {
     setIsAddOpen(true);
   };
 
+  const CustomerForm = () => (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField control={form.control} name="name" render={({ field }) => (
+          <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
+        )} />
+        <FormField control={form.control} name="phone" render={({ field }) => (
+          <FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
+        )} />
+        <FormField control={form.control} name="address" render={({ field }) => (
+          <FormItem><FormLabel>Address (Optional)</FormLabel><FormControl><Input {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
+        )} />
+        <Button type="submit" className="w-full h-11 rounded-xl" disabled={createMutation.isPending || updateMutation.isPending}>
+          {editingItem ? "Save Changes" : "Add Customer"}
+        </Button>
+      </form>
+    </Form>
+  );
+
   if (selectedCustomer) {
     return (
       <div className="space-y-4 animate-in fade-in slide-in-from-right-4 duration-300 md:hidden">
-        <Button variant="ghost" size="sm" className="gap-1 -ml-2" onClick={() => setSelectedCustomer(null)}>
+        <Button variant="ghost" size="sm" className="gap-1 -ml-2 rounded-xl" onClick={() => setSelectedCustomer(null)}>
           <ChevronLeft className="h-4 w-4" /> Back
         </Button>
         <CustomerDetails 
@@ -116,26 +134,11 @@ export default function Customers() {
           setIsAddOpen(open);
           if (!open) { setEditingItem(null); form.reset(); }
         }}>
-          <DialogContent className="max-h-[90dvh] overflow-y-auto">
+          <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
             </DialogHeader>
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <FormField control={form.control} name="name" render={({ field }) => (
-                  <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <FormField control={form.control} name="phone" render={({ field }) => (
-                  <FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <FormField control={form.control} name="address" render={({ field }) => (
-                  <FormItem><FormLabel>Address (Optional)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <Button type="submit" className="w-full h-11" disabled={createMutation.isPending || updateMutation.isPending}>
-                  {editingItem ? "Save Changes" : "Add Customer"}
-                </Button>
-              </form>
-            </Form>
+            <CustomerForm />
           </DialogContent>
         </Dialog>
       </div>
@@ -146,7 +149,7 @@ export default function Customers() {
     <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-foreground">Customers</h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-foreground">Customers</h1>
           <p className="text-muted-foreground text-sm mt-0.5 hidden sm:block">Your community of regulars and newcomers.</p>
         </div>
         <Dialog open={isAddOpen} onOpenChange={(open) => {
@@ -154,35 +157,20 @@ export default function Customers() {
           if (!open) { setEditingItem(null); form.reset(); }
         }}>
           <DialogTrigger asChild>
-            <Button size="sm" className="gap-1.5"><Plus className="h-4 w-4" /> <span className="hidden sm:inline">Add Customer</span><span className="sm:hidden">Add</span></Button>
+            <Button size="sm" className="gap-1.5 rounded-xl h-9 shadow-sm shadow-primary/20"><Plus className="h-4 w-4" /> <span className="hidden sm:inline">Add Customer</span><span className="sm:hidden">Add</span></Button>
           </DialogTrigger>
-          <DialogContent className="max-h-[90dvh] overflow-y-auto">
+          <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl">
             <DialogHeader>
               <DialogTitle>{editingItem ? "Edit Customer" : "Add Customer"}</DialogTitle>
             </DialogHeader>
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <FormField control={form.control} name="name" render={({ field }) => (
-                  <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <FormField control={form.control} name="phone" render={({ field }) => (
-                  <FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <FormField control={form.control} name="address" render={({ field }) => (
-                  <FormItem><FormLabel>Address (Optional)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <Button type="submit" className="w-full h-11" disabled={createMutation.isPending || updateMutation.isPending}>
-                  {editingItem ? "Save Changes" : "Add Customer"}
-                </Button>
-              </form>
-            </Form>
+            <CustomerForm />
           </DialogContent>
         </Dialog>
       </div>
 
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input placeholder="Search customers..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-9 h-10" />
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <Input placeholder="Search customers..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-10 h-11 rounded-2xl bg-white border-0 shadow-xs" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
@@ -193,19 +181,19 @@ export default function Customers() {
             <p className="text-muted-foreground text-sm text-center py-4">No customers found.</p>
           ) : (
             filteredCustomers?.map(customer => (
-              <Card 
+              <div 
                 key={customer.id} 
-                className={`cursor-pointer transition-colors active:bg-muted/50 hover:border-primary/50 ${selectedCustomer === customer.id ? 'border-primary bg-primary/5' : ''}`}
+                className={`bg-white rounded-2xl shadow-xs p-3.5 md:p-4 cursor-pointer transition-all active:scale-[0.99] ${selectedCustomer === customer.id ? 'ring-2 ring-primary shadow-sm' : 'hover:shadow-sm'}`}
                 onClick={() => setSelectedCustomer(customer.id)}
               >
-                <CardContent className="p-3 md:p-4 flex justify-between items-center">
+                <div className="flex justify-between items-center">
                   <div>
-                    <h3 className="font-medium text-sm md:text-base font-serif">{customer.name}</h3>
+                    <h3 className="font-semibold text-sm md:text-[15px]">{customer.name}</h3>
                     <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5"><Phone className="h-3 w-3"/> {customer.phone}</p>
                   </div>
-                  <ChevronLeft className="h-4 w-4 text-muted-foreground rotate-180 md:hidden" />
-                </CardContent>
-              </Card>
+                  <ChevronLeft className="h-4 w-4 text-muted-foreground/50 rotate-180 md:hidden" />
+                </div>
+              </div>
             ))
           )}
         </div>
@@ -218,12 +206,12 @@ export default function Customers() {
               onDelete={() => handleDelete(selectedCustomer)} 
             />
           ) : (
-            <Card className="h-full min-h-[400px] flex items-center justify-center bg-muted/30 border-dashed">
+            <div className="bg-white rounded-2xl shadow-xs h-full min-h-[400px] flex items-center justify-center border border-dashed border-border">
               <div className="text-center text-muted-foreground">
                 <Users className="h-12 w-12 mx-auto mb-3 opacity-20" />
                 <p>Select a customer to view details and order history.</p>
               </div>
-            </Card>
+            </div>
           )}
         </div>
       </div>
@@ -239,53 +227,53 @@ function CustomerDetails({ customerId, onEdit, onDelete }: { customerId: number,
   if (!customer) return null;
 
   return (
-    <Card className="flex flex-col">
-      <CardHeader className="flex flex-row justify-between items-start pb-3 md:pb-4 border-b gap-2">
-        <div className="min-w-0">
-          <CardTitle className="text-xl md:text-2xl font-serif truncate">{customer.name}</CardTitle>
-          <div className="mt-1.5 space-y-0.5 text-sm text-muted-foreground">
-            <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" /> {customer.phone}</p>
-            {customer.address && <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" /> {customer.address}</p>}
+    <div className="bg-white rounded-2xl shadow-xs overflow-hidden">
+      <div className="p-4 md:p-6 border-b border-border/50">
+        <div className="flex justify-between items-start gap-2">
+          <div className="min-w-0">
+            <h2 className="text-xl md:text-2xl font-bold">{customer.name}</h2>
+            <div className="mt-2 space-y-1 text-sm text-muted-foreground">
+              <p className="flex items-center gap-2"><Phone className="h-3.5 w-3.5" /> {customer.phone}</p>
+              {customer.address && <p className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" /> {customer.address}</p>}
+            </div>
+          </div>
+          <div className="flex gap-1.5 flex-shrink-0">
+            <Button variant="outline" size="sm" className="h-8 rounded-xl border-border/60" onClick={onEdit}><Pencil className="h-3.5 w-3.5 mr-1" /> Edit</Button>
+            <Button variant="outline" size="sm" className="h-8 rounded-xl border-border/60 text-red-500 hover:bg-red-50" onClick={onDelete}><Trash2 className="h-3.5 w-3.5" /></Button>
           </div>
         </div>
-        <div className="flex gap-1.5 flex-shrink-0">
-          <Button variant="outline" size="sm" className="h-8" onClick={onEdit}><Pencil className="h-3.5 w-3.5 mr-1" /> Edit</Button>
-          <Button variant="outline" size="sm" className="h-8 text-destructive hover:bg-destructive/10" onClick={onDelete}><Trash2 className="h-3.5 w-3.5" /></Button>
-        </div>
-      </CardHeader>
-      <CardContent className="flex-1 p-0 overflow-y-auto">
-        <div className="p-4 md:p-6">
-          <h3 className="text-base md:text-lg font-serif font-bold mb-3 flex items-center gap-2"><ShoppingBag className="h-4 w-4 md:h-5 md:w-5" /> Order History</h3>
-          {isLoadingOrders ? (
-            <p className="text-muted-foreground text-sm">Loading orders...</p>
-          ) : orders?.length === 0 ? (
-            <p className="text-muted-foreground text-sm">No orders from this customer yet.</p>
-          ) : (
-            <div className="space-y-3">
-              {orders?.map(order => (
-                <div key={order.id} className="border border-border rounded-lg p-3 md:p-4 bg-background">
-                  <div className="flex justify-between items-center mb-2">
-                    <p className="font-medium text-xs md:text-sm text-muted-foreground">Order #{order.id} · {formatDate(order.createdAt)}</p>
-                    <span className="text-[10px] uppercase px-2 py-0.5 bg-muted rounded font-bold tracking-wider">{order.status}</span>
-                  </div>
-                  <div className="space-y-1 mb-2">
-                    {order.items.map((item, i) => (
-                      <div key={i} className="flex justify-between text-xs md:text-sm">
-                        <span>{item.quantity}x {item.productName}</span>
-                        <span>{formatCurrency(item.totalPrice)}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="flex justify-between border-t pt-2 font-medium text-sm">
-                    <span>Total</span>
-                    <span>{formatCurrency(order.totalAmount)}</span>
-                  </div>
+      </div>
+      <div className="p-4 md:p-6">
+        <h3 className="text-[15px] font-semibold mb-3 flex items-center gap-2"><ShoppingBag className="h-4 w-4" /> Order History</h3>
+        {isLoadingOrders ? (
+          <p className="text-muted-foreground text-sm">Loading orders...</p>
+        ) : orders?.length === 0 ? (
+          <p className="text-muted-foreground text-sm">No orders from this customer yet.</p>
+        ) : (
+          <div className="space-y-3">
+            {orders?.map(order => (
+              <div key={order.id} className="bg-background rounded-xl p-3 md:p-4">
+                <div className="flex justify-between items-center mb-2">
+                  <p className="font-medium text-xs md:text-sm text-muted-foreground">Order #{order.id} · {formatDate(order.createdAt)}</p>
+                  <span className="text-[10px] uppercase px-2.5 py-0.5 bg-muted rounded-full font-bold tracking-wider">{order.status}</span>
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+                <div className="space-y-1 mb-2">
+                  {order.items.map((item, i) => (
+                    <div key={i} className="flex justify-between text-xs md:text-sm">
+                      <span>{item.quantity}x {item.productName}</span>
+                      <span>{formatCurrency(item.totalPrice)}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex justify-between border-t border-border/50 pt-2 font-semibold text-sm">
+                  <span>Total</span>
+                  <span>{formatCurrency(order.totalAmount)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

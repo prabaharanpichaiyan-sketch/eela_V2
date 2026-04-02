@@ -9,10 +9,9 @@ import {
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { formatCurrency, formatDate } from "@/lib/format";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { CreditCard, Banknote, AlertCircle } from "lucide-react";
+import { Banknote, AlertCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -89,7 +88,7 @@ export default function Payments() {
   return (
     <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div>
-        <h1 className="text-2xl md:text-3xl font-serif font-bold text-foreground">Payments</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-foreground">Payments</h1>
         <p className="text-muted-foreground text-sm mt-0.5 hidden sm:block">Track incoming revenue and outstanding balances.</p>
       </div>
 
@@ -97,40 +96,40 @@ export default function Payments() {
         setIsAddOpen(open);
         if(!open) setSelectedDue(null);
       }}>
-        <DialogContent className="max-h-[90dvh] overflow-y-auto">
+        <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl">
           <DialogHeader>
             <DialogTitle>Record Payment</DialogTitle>
           </DialogHeader>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               {selectedDue && (
-                <div className="bg-muted/50 p-3 rounded-md text-sm mb-2">
-                  <p className="font-medium">{selectedDue.customerName} - Order #{selectedDue.orderId}</p>
-                  <p className="text-muted-foreground mt-1">Pending: <span className="font-bold text-destructive">{formatCurrency(selectedDue.pendingAmount)}</span></p>
+                <div className="bg-blue-50 p-3.5 rounded-xl text-sm">
+                  <p className="font-semibold text-foreground">{selectedDue.customerName} - Order #{selectedDue.orderId}</p>
+                  <p className="text-muted-foreground mt-1">Pending: <span className="font-bold text-red-500">{formatCurrency(selectedDue.pendingAmount)}</span></p>
                 </div>
               )}
               
               <FormField control={form.control} name="orderId" render={({ field }) => (
                 <FormItem className={selectedDue ? "hidden" : "block"}>
                   <FormLabel>Order ID</FormLabel>
-                  <FormControl><Input type="number" {...field} /></FormControl>
+                  <FormControl><Input type="number" {...field} className="rounded-xl" /></FormControl>
                   <FormMessage />
                 </FormItem>
               )} />
               
               <div className="grid grid-cols-2 gap-3">
                 <FormField control={form.control} name="amount" render={({ field }) => (
-                  <FormItem><FormLabel>Amount ($)</FormLabel><FormControl><Input type="number" step="0.01" {...field} /></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Amount ($)</FormLabel><FormControl><Input type="number" step="0.01" {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="paymentDate" render={({ field }) => (
-                  <FormItem><FormLabel>Date</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Date</FormLabel><FormControl><Input type="date" {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
                 )} />
               </div>
               
               <FormField control={form.control} name="paymentMethod" render={({ field }) => (
                 <FormItem><FormLabel>Payment Method</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl><SelectTrigger><SelectValue placeholder="Select method" /></SelectTrigger></FormControl>
+                    <FormControl><SelectTrigger className="rounded-xl"><SelectValue placeholder="Select method" /></SelectTrigger></FormControl>
                     <SelectContent>
                       <SelectItem value="cash">Cash</SelectItem>
                       <SelectItem value="upi">UPI / Digital App</SelectItem>
@@ -143,24 +142,24 @@ export default function Payments() {
               )} />
               
               <FormField control={form.control} name="notes" render={({ field }) => (
-                <FormItem><FormLabel>Notes (Optional)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                <FormItem><FormLabel>Notes (Optional)</FormLabel><FormControl><Input {...field} className="rounded-xl" /></FormControl><FormMessage /></FormItem>
               )} />
               
-              <Button type="submit" className="w-full h-11" disabled={createMutation.isPending}>Record Payment</Button>
+              <Button type="submit" className="w-full h-11 rounded-xl" disabled={createMutation.isPending}>Record Payment</Button>
             </form>
           </Form>
         </DialogContent>
       </Dialog>
 
       <Tabs defaultValue="due">
-        <TabsList className="grid w-full grid-cols-2 h-11">
-          <TabsTrigger value="due" className="font-medium gap-1.5 text-sm">
+        <TabsList className="grid w-full grid-cols-2 h-11 rounded-2xl bg-white shadow-xs p-1">
+          <TabsTrigger value="due" className="font-medium gap-1.5 text-sm rounded-xl data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">
             <AlertCircle className="h-3.5 w-3.5" /> Pending
             {duePayments && duePayments.length > 0 && (
-              <Badge variant="destructive" className="ml-1 px-1.5 py-0 text-[10px] rounded-full">{duePayments.length}</Badge>
+              <span className="ml-1 px-1.5 py-0 text-[10px] rounded-full bg-red-500 text-white font-bold">{duePayments.length}</span>
             )}
           </TabsTrigger>
-          <TabsTrigger value="history" className="font-medium gap-1.5 text-sm">
+          <TabsTrigger value="history" className="font-medium gap-1.5 text-sm rounded-xl data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">
             <Banknote className="h-3.5 w-3.5" /> History
           </TabsTrigger>
         </TabsList>
@@ -168,33 +167,29 @@ export default function Payments() {
         <TabsContent value="due" className="mt-4">
           {loadingDue ? (
             <div className="space-y-3">
-              {[...Array(2)].map((_, i) => <Card key={i} className="animate-pulse bg-muted h-24" />)}
+              {[...Array(2)].map((_, i) => <div key={i} className="animate-pulse bg-white rounded-2xl h-24 shadow-xs" />)}
             </div>
           ) : duePayments?.length === 0 ? (
-            <Card className="py-12">
-              <CardContent className="text-center text-muted-foreground">
-                <p>All orders are fully paid! Great job.</p>
-              </CardContent>
-            </Card>
+            <div className="bg-white rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
+              <p>All orders are fully paid! Great job.</p>
+            </div>
           ) : (
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {duePayments?.map((due) => (
-                <Card key={due.orderId}>
-                  <CardContent className="p-3 md:p-4">
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <div className="min-w-0">
-                        <h3 className="font-medium text-sm md:text-base">{due.customerName}</h3>
-                        <p className="text-xs text-muted-foreground">Order #{due.orderId} · {formatDate(due.orderDate)}</p>
-                      </div>
-                      <Button size="sm" className="h-8 text-xs flex-shrink-0" onClick={() => openPaymentDialog(due)}>Collect</Button>
+                <div key={due.orderId} className="bg-white rounded-2xl shadow-xs p-3.5 md:p-4">
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <div className="min-w-0">
+                      <h3 className="font-semibold text-sm md:text-[15px]">{due.customerName}</h3>
+                      <p className="text-xs text-muted-foreground">Order #{due.orderId} · {formatDate(due.orderDate)}</p>
                     </div>
-                    <div className="flex gap-4 text-xs md:text-sm">
-                      <span className="text-muted-foreground">Total: {formatCurrency(due.totalAmount)}</span>
-                      <span className="text-muted-foreground">Paid: {formatCurrency(due.paidAmount)}</span>
-                      <span className="font-semibold text-destructive">Due: {formatCurrency(due.pendingAmount)}</span>
-                    </div>
-                  </CardContent>
-                </Card>
+                    <Button size="sm" className="h-8 text-xs flex-shrink-0 rounded-xl shadow-sm shadow-primary/20" onClick={() => openPaymentDialog(due)}>Collect</Button>
+                  </div>
+                  <div className="flex gap-4 text-xs md:text-sm">
+                    <span className="text-muted-foreground">Total: {formatCurrency(due.totalAmount)}</span>
+                    <span className="text-muted-foreground">Paid: {formatCurrency(due.paidAmount)}</span>
+                    <span className="font-bold text-red-500">Due: {formatCurrency(due.pendingAmount)}</span>
+                  </div>
+                </div>
               ))}
             </div>
           )}
@@ -203,31 +198,27 @@ export default function Payments() {
         <TabsContent value="history" className="mt-4">
           {loadingPayments ? (
             <div className="space-y-3">
-              {[...Array(3)].map((_, i) => <Card key={i} className="animate-pulse bg-muted h-20" />)}
+              {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-white rounded-2xl h-20 shadow-xs" />)}
             </div>
           ) : payments?.length === 0 ? (
-            <Card className="py-12">
-              <CardContent className="text-center text-muted-foreground">
-                <p>No payments recorded yet.</p>
-              </CardContent>
-            </Card>
+            <div className="bg-white rounded-2xl shadow-xs py-12 text-center text-muted-foreground">
+              <p>No payments recorded yet.</p>
+            </div>
           ) : (
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {payments?.map((payment) => (
-                <Card key={payment.id}>
-                  <CardContent className="p-3 md:p-4">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <h3 className="font-medium text-sm">{payment.customerName || 'Unknown'}</h3>
-                        <p className="text-xs text-muted-foreground">Order #{payment.orderId} · {formatDate(payment.paymentDate)}</p>
-                      </div>
-                      <div className="text-right flex-shrink-0">
-                        <p className="font-semibold text-sm text-green-700 dark:text-green-500">+{formatCurrency(payment.amount)}</p>
-                        <Badge variant="outline" className="uppercase text-[10px] tracking-wider mt-0.5">{payment.paymentMethod.replace('_', ' ')}</Badge>
-                      </div>
+                <div key={payment.id} className="bg-white rounded-2xl shadow-xs p-3.5 md:p-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="font-semibold text-sm">{payment.customerName || 'Unknown'}</h3>
+                      <p className="text-xs text-muted-foreground">Order #{payment.orderId} · {formatDate(payment.paymentDate)}</p>
                     </div>
-                  </CardContent>
-                </Card>
+                    <div className="text-right flex-shrink-0">
+                      <p className="font-bold text-sm text-emerald-600">+{formatCurrency(payment.amount)}</p>
+                      <Badge className="uppercase text-[10px] tracking-wider mt-0.5 rounded-full border-0 bg-blue-50 text-blue-600 font-semibold">{payment.paymentMethod.replace('_', ' ')}</Badge>
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
           )}
