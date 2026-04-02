@@ -14,6 +14,8 @@ export interface AuthUser {
   /** @nullable */
   email: string | null;
   /** @nullable */
+  username?: string | null;
+  /** @nullable */
   firstName: string | null;
   /** @nullable */
   lastName: string | null;
@@ -23,23 +25,6 @@ export interface AuthUser {
 
 export interface AuthUserEnvelope {
   user: AuthUser | null;
-}
-
-export interface MobileTokenExchangeRequest {
-  /** @minLength 1 */
-  code: string;
-  /** @minLength 1 */
-  code_verifier: string;
-  /** @minLength 1 */
-  redirect_uri: string;
-  /** @minLength 1 */
-  state: string;
-  /** @minLength 1 */
-  nonce?: string;
-}
-
-export interface MobileTokenExchangeSuccess {
-  token: string;
 }
 
 export const LogoutSuccessValue = {
@@ -359,14 +344,19 @@ export interface SalesExpenseDataPoint {
 
 export type AuthorizationSessionHeaderParameter = string;
 
-export type BeginBrowserLoginParams = {
-  returnTo?: string;
+export type RegisterUserBody = {
+  /** @minLength 1 */
+  username: string;
+  /** @minLength 6 */
+  password: string;
+  email?: string;
 };
 
-export type HandleBrowserLoginCallbackParams = {
-  code?: string;
-  state?: string;
-  iss?: string;
+export type LoginUserBody = {
+  /** @minLength 1 */
+  username: string;
+  /** @minLength 1 */
+  password: string;
 };
 
 export type ListExpensesParams = {

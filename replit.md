@@ -13,7 +13,7 @@ Full-stack web application for managing a home baking business. Built with React
 - **Frontend**: React + Vite + Tailwind CSS + shadcn/ui (rose #B02A5B / white modern design, Inter font)
 - **API framework**: Express 5
 - **Database**: PostgreSQL + Drizzle ORM
-- **Auth**: Replit Auth (OpenID Connect)
+- **Auth**: Custom username/password auth with bcryptjs + session cookies
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (API server), Vite (frontend)
@@ -54,7 +54,7 @@ artifacts-monorepo/
 ## Database Schema
 
 - `sessions` - Auth sessions
-- `users` - User accounts (from Replit Auth)
+- `users` - User accounts (username/password auth)
 - `stock_items` - Inventory items with quantities, prices, thresholds
 - `expenses` - Expense records with categories
 - `products` - Product catalog
@@ -77,7 +77,7 @@ artifacts-monorepo/
 All routes mounted at `/api`. Auth-protected routes require valid session.
 
 - `GET /healthz` — Health check
-- Auth: `/login`, `/callback`, `/logout`, `/auth/user`, `/mobile-auth/*`
+- Auth: `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/user`
 - Stock: `GET/POST /stock`, `GET/PATCH/DELETE /stock/:id`, `GET /stock/low`
 - Expenses: `GET/POST /expenses`, `PATCH/DELETE /expenses/:id`
 - Products: `GET/POST /products`, `GET/PATCH/DELETE /products/:id`

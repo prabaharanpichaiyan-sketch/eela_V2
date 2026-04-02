@@ -7,8 +7,9 @@ interface AuthState {
   user: AuthUser | null;
   isLoading: boolean;
   isAuthenticated: boolean;
-  login: () => void;
-  logout: () => void;
+  login: (username: string, password: string) => Promise<{ error?: string }>;
+  register: (username: string, password: string, email?: string) => Promise<{ error?: string }>;
+  logout: () => Promise<void>;
 }
 
 export function useAuth(): AuthState {
@@ -41,13 +42,46 @@ export function useAuth(): AuthState {
     };
   }, []);
 
-  const login = useCallback(() => {
-    const base = import.meta.env.BASE_URL.replace(/\/+$/, "") || "/";
-    window.location.href = `/api/login?returnTo=${encodeURIComponent(base)}`;
+  const login = useCallback(async (username: string, password: string) => {
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) return { error: data.error || "Login failed" };
+      setUser(data.user);
+      return {};
+    } catch {
+      return { error: "Network error" };
+    }
   }, []);
 
-  const logout = useCallback(() => {
-    window.location.href = "/api/logout";
+  const register = useCallback(async (username: string, password: string, email?: string) => {
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ username, password, email: email || undefined }),
+      });
+      const data = await res.json();
+      if (!res.ok) return { error: data.error || "Registration failed" };
+      setUser(data.user);
+      return {};
+    } catch {
+      return { error: "Network error" };
+    }
+  }, []);
+
+  const logout = useCallback(async () => {
+    await fetch("/api/auth/logout", {
+      method: "POST",
+      credentials: "include",
+    });
+    setUser(null);
   }, []);
 
   return {
@@ -55,6 +89,7 @@ export function useAuth(): AuthState {
     isLoading,
     isAuthenticated: !!user,
     login,
+    register,
     logout,
   };
 }
