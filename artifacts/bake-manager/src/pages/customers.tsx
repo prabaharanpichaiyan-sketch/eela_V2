@@ -17,6 +17,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
 import { formatCurrency, formatDate } from "@/lib/format";
 
 const customerSchema = z.object({
@@ -37,6 +38,7 @@ export default function Customers() {
   const [editingItem, setEditingItem] = useState<any>(null);
   const [selectedCustomer, setSelectedCustomer] = useState<number | null>(null);
 
+  const { confirm, ConfirmDialog } = useConfirmDialog();
   const createMutation = useCreateCustomer();
   const updateMutation = useUpdateCustomer();
   const deleteMutation = useDeleteCustomer();
@@ -78,8 +80,9 @@ export default function Customers() {
     }
   };
 
-  const handleDelete = (id: number) => {
-    if (confirm("Are you sure you want to delete this customer?")) {
+  const handleDelete = async (id: number) => {
+    const ok = await confirm({ title: "Delete Customer", description: "Are you sure you want to delete this customer? This action cannot be undone.", confirmLabel: "Delete", destructive: true });
+    if (ok) {
       deleteMutation.mutate({ id }, {
         onSuccess: () => {
           toast({ title: "Customer deleted" });
@@ -187,6 +190,7 @@ export default function Customers() {
             {customerFormJsx}
           </DialogContent>
         </Dialog>
+        <ConfirmDialog />
       </>
     );
   }
@@ -253,6 +257,7 @@ export default function Customers() {
           </div>
         </div>
       </div>
+      <ConfirmDialog />
     </div>
   );
 }

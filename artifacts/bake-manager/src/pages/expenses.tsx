@@ -21,6 +21,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
 import { DatePicker } from "@/components/ui/date-picker";
 
 const CATEGORY_COLORS = [
@@ -57,6 +58,7 @@ type ExpenseFormValues = z.infer<typeof expenseSchema>;
 export default function Expenses() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const { confirm, ConfirmDialog } = useConfirmDialog();
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const { data: expenses, isLoading } = useListExpenses({ 
     query: { 
@@ -111,8 +113,9 @@ export default function Expenses() {
     }
   };
 
-  const handleDelete = (id: number) => {
-    if (confirm("Are you sure you want to delete this expense?")) {
+  const handleDelete = async (id: number) => {
+    const ok = await confirm({ title: "Delete Expense", description: "Are you sure you want to delete this expense? This action cannot be undone.", confirmLabel: "Delete", destructive: true });
+    if (ok) {
       deleteMutation.mutate({ id }, {
         onSuccess: () => {
           toast({ title: "Expense deleted" });
@@ -283,6 +286,7 @@ export default function Expenses() {
           ))}
         </div>
       )}
+      <ConfirmDialog />
     </div>
   );
 }

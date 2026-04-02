@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
 import { DatePicker } from "@/components/ui/date-picker";
 
 const statusStyles: Record<string, string> = {
@@ -28,6 +29,7 @@ const statusStyles: Record<string, string> = {
 export default function Orders() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const { confirm, ConfirmDialog } = useConfirmDialog();
   const { data: orders, isLoading } = useListOrders();
   const { data: customers } = useListCustomers();
   const { data: products } = useListProducts();
@@ -225,15 +227,17 @@ export default function Orders() {
                   </Button>
                 )}
                 {(order.status === "pending" || order.status === "confirmed") && (
-                  <Button size="sm" variant="ghost" className="h-8 text-xs rounded-lg text-red-500 hover:bg-red-50" onClick={() => {
-                    if(confirm("Cancel this order?")) handleUpdateStatus(order.id, "cancelled");
+                  <Button size="sm" variant="ghost" className="h-8 text-xs rounded-lg text-red-500 hover:bg-red-50" onClick={async () => {
+                    const ok = await confirm({ title: "Cancel Order", description: "Are you sure you want to cancel this order?", confirmLabel: "Cancel Order", destructive: true });
+                    if(ok) handleUpdateStatus(order.id, "cancelled");
                   }}>
                     <XCircle className="h-3.5 w-3.5 mr-1" /> Cancel
                   </Button>
                 )}
                 {(order.status === "completed" || order.status === "cancelled") && (
-                  <Button size="sm" variant="ghost" className="h-8 text-xs rounded-lg" onClick={() => {
-                    if(confirm("Reopen this order to pending?")) handleUpdateStatus(order.id, "pending");
+                  <Button size="sm" variant="ghost" className="h-8 text-xs rounded-lg" onClick={async () => {
+                    const ok = await confirm({ title: "Reopen Order", description: "Reopen this order to pending?", confirmLabel: "Reopen" });
+                    if(ok) handleUpdateStatus(order.id, "pending");
                   }}>
                     <RefreshCw className="h-3.5 w-3.5 mr-1" /> Reopen
                   </Button>
@@ -243,6 +247,7 @@ export default function Orders() {
           ))}
         </div>
       )}
+      <ConfirmDialog />
     </div>
   );
 }

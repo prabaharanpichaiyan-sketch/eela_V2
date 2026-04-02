@@ -7,11 +7,13 @@ import { Sun, Moon, Monitor, LogOut, Palette, User, Shield, Tag, Plus, Pencil, T
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
+import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
 
 export default function Settings() {
   const { theme, setTheme } = useTheme();
   const { user, logout } = useAuth();
   const { toast } = useToast();
+  const { confirm, ConfirmDialog } = useConfirmDialog();
   const queryClient = useQueryClient();
   const { data: categories, isLoading: isLoadingCategories } = useListCategories();
   const createMutation = useCreateCategory();
@@ -47,8 +49,9 @@ export default function Settings() {
     });
   };
 
-  const handleDelete = (id: number) => {
-    if (!confirm("Delete this category? Existing expenses using it will keep their category label.")) return;
+  const handleDelete = async (id: number) => {
+    const ok = await confirm({ title: "Delete Category", description: "Delete this category? Existing expenses using it will keep their category label.", confirmLabel: "Delete", destructive: true });
+    if (!ok) return;
     deleteMutation.mutate({ id }, {
       onSuccess: () => {
         toast({ title: "Category deleted" });
@@ -231,6 +234,7 @@ export default function Settings() {
           </Button>
         </div>
       </div>
+      <ConfirmDialog />
     </div>
   );
 }

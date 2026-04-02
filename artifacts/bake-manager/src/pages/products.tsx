@@ -18,6 +18,7 @@ import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const productIngredientSchema = z.object({
@@ -37,6 +38,7 @@ type ProductFormValues = z.infer<typeof productSchema>;
 export default function Products() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const { confirm, ConfirmDialog } = useConfirmDialog();
   const { data: products, isLoading } = useListProducts();
   const { data: stockItems } = useListStockItems();
   
@@ -89,8 +91,9 @@ export default function Products() {
     }
   };
 
-  const handleDelete = (id: number) => {
-    if (confirm("Are you sure you want to remove this recipe?")) {
+  const handleDelete = async (id: number) => {
+    const ok = await confirm({ title: "Delete Recipe", description: "Are you sure you want to remove this recipe? This action cannot be undone.", confirmLabel: "Delete", destructive: true });
+    if (ok) {
       deleteMutation.mutate({ id }, {
         onSuccess: () => {
           toast({ title: "Recipe deleted" });
@@ -291,6 +294,7 @@ export default function Products() {
           ))
         )}
       </div>
+      <ConfirmDialog />
     </div>
   );
 }

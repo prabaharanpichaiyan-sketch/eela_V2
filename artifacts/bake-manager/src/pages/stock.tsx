@@ -22,6 +22,7 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
 
 const stockItemSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -39,6 +40,7 @@ type StockItemFormValues = z.infer<typeof stockItemSchema>;
 export default function Stock() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const { confirm, ConfirmDialog } = useConfirmDialog();
   const { data: stockItems, isLoading } = useListStockItems();
   const [searchTerm, setSearchTerm] = useState("");
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -93,8 +95,9 @@ export default function Stock() {
     }
   };
 
-  const handleDelete = (id: number) => {
-    if (confirm("Are you sure you want to delete this item?")) {
+  const handleDelete = async (id: number) => {
+    const ok = await confirm({ title: "Delete Stock Item", description: "Are you sure you want to delete this item? This action cannot be undone.", confirmLabel: "Delete", destructive: true });
+    if (ok) {
       deleteMutation.mutate({ id }, {
         onSuccess: () => {
           toast({ title: "Stock item deleted" });
@@ -307,6 +310,7 @@ export default function Stock() {
           ))}
         </div>
       )}
+      <ConfirmDialog />
     </div>
   );
 }
