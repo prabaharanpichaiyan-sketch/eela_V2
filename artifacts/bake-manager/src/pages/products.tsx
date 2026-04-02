@@ -240,16 +240,16 @@ export default function Products() {
 
       <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
         {isLoading ? (
-          [...Array(4)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-48 md:h-64 shadow-xs" />)
+          [...Array(4)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-48 md:h-64 shadow-sm" />)
         ) : products?.length === 0 ? (
-          <div className="col-span-full bg-card rounded-lg shadow-xs py-12 text-center text-muted-foreground">
+          <div className="col-span-full bg-card rounded-lg shadow-sm py-12 text-center text-muted-foreground">
             <ImageIcon className="h-10 w-10 mx-auto mb-3 opacity-20" />
             <p>Your menu is empty.</p>
             <p className="text-sm">Add your first recipe to get started.</p>
           </div>
         ) : (
           products?.map(product => (
-            <div key={product.id} className="bg-card rounded-lg shadow-xs overflow-hidden flex flex-col">
+            <div key={product.id} className="bg-card rounded-lg shadow-sm overflow-hidden flex flex-col">
               {product.imageUrl ? (
                 <div className="h-28 md:h-40 w-full overflow-hidden bg-muted">
                   <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover object-center" />

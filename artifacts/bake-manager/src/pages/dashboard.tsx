@@ -22,7 +22,7 @@ export default function Dashboard() {
         <h1 className="text-2xl md:text-3xl font-bold">Dashboard</h1>
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="animate-pulse bg-card rounded-lg h-24 md:h-28 shadow-xs" />
+            <div key={i} className="animate-pulse bg-card rounded-lg h-24 md:h-28 shadow-sm" />
           ))}
         </div>
       </div>
@@ -189,7 +189,7 @@ const colorMap: Record<string, { bg: string; text: string; iconBg: string }> = {
 function SummaryCard({ title, value, icon: Icon, color = "blue", alert }: { title: string, value: string | number, icon: any, color?: string, alert?: boolean }) {
   const c = colorMap[color] || colorMap.blue;
   return (
-    <div className="bg-card rounded-lg p-3.5 md:p-5 shadow-xs">
+    <div className="bg-card rounded-lg p-3.5 md:p-5 shadow-sm">
       <div className="flex items-center justify-between mb-2.5">
         <p className="text-xs md:text-[13px] font-medium text-muted-foreground">{title}</p>
         <div className={`w-8 h-8 md:w-9 md:h-9 rounded-lg flex items-center justify-center ${c.iconBg}`}>

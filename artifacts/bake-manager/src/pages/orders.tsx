@@ -166,23 +166,23 @@ export default function Orders() {
           placeholder="Search by customer or order #..." 
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="pl-10 h-11 rounded-lg bg-card border-0 shadow-xs"
+          className="pl-10 h-11 rounded-lg bg-card border-0 shadow-sm"
         />
       </div>
 
       {isLoading ? (
         <div className="space-y-3">
-          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-28 shadow-xs" />)}
+          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-28 shadow-sm" />)}
         </div>
       ) : filteredOrders?.length === 0 ? (
-        <div className="bg-card rounded-lg shadow-xs py-12 text-center text-muted-foreground">
+        <div className="bg-card rounded-lg shadow-sm py-12 text-center text-muted-foreground">
           <ShoppingCart className="h-8 w-8 mx-auto mb-2 opacity-20"/>
           <p>No orders found.</p>
         </div>
       ) : (
         <div className="space-y-2.5">
           {filteredOrders?.map((order) => (
-            <div key={order.id} className="bg-card rounded-lg shadow-xs p-3.5 md:p-4">
+            <div key={order.id} className="bg-card rounded-lg shadow-sm p-3.5 md:p-4">
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-0.5">

@@ -261,22 +261,22 @@ export default function Stock() {
           placeholder="Search inventory..." 
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="pl-10 h-11 rounded-lg bg-card border-0 shadow-xs"
+          className="pl-10 h-11 rounded-lg bg-card border-0 shadow-sm"
         />
       </div>
 
       {isLoading ? (
         <div className="space-y-3">
-          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-20 shadow-xs" />)}
+          {[...Array(3)].map((_, i) => <div key={i} className="animate-pulse bg-card rounded-lg h-20 shadow-sm" />)}
         </div>
       ) : filteredItems?.length === 0 ? (
-        <div className="bg-card rounded-lg shadow-xs py-12 text-center text-muted-foreground">
+        <div className="bg-card rounded-lg shadow-sm py-12 text-center text-muted-foreground">
           <p>No items found. Add some ingredients to your pantry.</p>
         </div>
       ) : (
         <div className="space-y-2.5">
           {filteredItems?.map((item) => (
-            <div key={item.id} className={`bg-card rounded-lg shadow-xs p-3.5 md:p-4 ${item.quantity <= item.minThreshold ? 'ring-1 ring-red-200' : ''}`}>
+            <div key={item.id} className={`bg-card rounded-lg shadow-sm p-3.5 md:p-4 ${item.quantity <= item.minThreshold ? 'ring-1 ring-red-200' : ''}`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1.5">

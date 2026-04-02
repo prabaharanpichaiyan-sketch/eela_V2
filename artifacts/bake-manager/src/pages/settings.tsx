@@ -21,7 +21,7 @@ export default function Settings() {
       </div>
 
       {user && (
-        <div className="bg-card rounded-lg shadow-xs p-4">
+        <div className="bg-card rounded-lg shadow-sm p-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
               <User className="h-5 w-5 text-primary" />
@@ -34,7 +34,7 @@ export default function Settings() {
         </div>
       )}
 
-      <div className="bg-card rounded-lg shadow-xs overflow-hidden">
+      <div className="bg-card rounded-lg shadow-sm overflow-hidden">
         <div className="px-4 pt-4 pb-2 flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
             <Palette className="h-4 w-4 text-primary" />
@@ -68,7 +68,7 @@ export default function Settings() {
         </div>
       </div>
 
-      <div className="bg-card rounded-lg shadow-xs overflow-hidden">
+      <div className="bg-card rounded-lg shadow-sm overflow-hidden">
         <div className="px-4 pt-4 pb-2 flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
             <Shield className="h-4 w-4 text-primary" />
