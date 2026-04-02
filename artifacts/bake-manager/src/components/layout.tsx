@@ -54,7 +54,7 @@ function SidebarNav({ onCalendarOpen }: { onCalendarOpen: () => void }) {
   return (
     <div className="flex flex-col h-full bg-card border-r border-border">
       <div className="px-5 pt-6 pb-5 flex items-center gap-2.5">
-        <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
+        <div className="w-9 h-9 rounded-md bg-primary flex items-center justify-center">
           <Logo className="h-5 w-5 text-primary-foreground" />
         </div>
         <div>
@@ -71,7 +71,7 @@ function SidebarNav({ onCalendarOpen }: { onCalendarOpen: () => void }) {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-[13px] font-medium ${
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-md transition-all text-[13px] font-medium ${
                   isActive
                     ? "bg-primary/10 text-primary font-semibold"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -84,7 +84,7 @@ function SidebarNav({ onCalendarOpen }: { onCalendarOpen: () => void }) {
           })}
           <button
             onClick={onCalendarOpen}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-[13px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground w-full"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-md transition-all text-[13px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground w-full"
           >
             <CalendarDays className="h-[18px] w-[18px]" />
             Calendar
@@ -96,7 +96,7 @@ function SidebarNav({ onCalendarOpen }: { onCalendarOpen: () => void }) {
           <div className="space-y-0.5">
             <Link
               href="/settings"
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-[13px] font-medium ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-md transition-all text-[13px] font-medium ${
                 location === "/settings"
                   ? "bg-primary/10 text-primary font-semibold"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -106,7 +106,7 @@ function SidebarNav({ onCalendarOpen }: { onCalendarOpen: () => void }) {
               Settings
             </Link>
             <button
-              className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg transition-all text-[13px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground w-full"
+              className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-md transition-all text-[13px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground w-full"
               onClick={() => {}}
             >
               <span className="flex items-center gap-3">
@@ -134,7 +134,7 @@ function SidebarNav({ onCalendarOpen }: { onCalendarOpen: () => void }) {
           </div>
           <button
             onClick={() => logout()}
-            className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+            className="p-1.5 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
             title="Log out"
           >
             <LogOut className="h-4 w-4" />
@@ -151,7 +151,7 @@ function TopBar() {
 
   return (
     <div className="hidden md:flex items-center justify-end gap-3 px-6 py-3 border-b border-border bg-card">
-      <button className="relative p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
+      <button className="relative p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
         <Bell className="h-5 w-5" />
         {notifCount > 0 && (
           <span className="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-primary text-primary-foreground text-[9px] font-bold flex items-center justify-center">
@@ -178,16 +178,16 @@ function MobileHeader() {
   return (
     <div className="md:hidden flex items-center justify-between px-4 py-3 bg-card border-b border-border">
       <div className="flex items-center gap-2">
-        <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+        <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
           <Logo className="h-4 w-4 text-primary-foreground" />
         </div>
         <span className="text-[15px] font-bold text-foreground">Bake Manager</span>
       </div>
       <div className="flex items-center gap-1">
-        <Link href="/settings" className="p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground">
+        <Link href="/settings" className="p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground">
           <Settings className="h-5 w-5" />
         </Link>
-        <button className="relative p-2 rounded-lg hover:bg-muted transition-colors text-muted-foreground">
+        <button className="relative p-2 rounded-md hover:bg-muted transition-colors text-muted-foreground">
           <Bell className="h-5 w-5" />
           {notifCount > 0 && (
             <span className="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-primary text-primary-foreground text-[9px] font-bold flex items-center justify-center">
@@ -228,7 +228,7 @@ function BottomTabBar({ onCalendarOpen }: { onCalendarOpen: () => void }) {
                   isActive ? "text-primary" : "text-muted-foreground/70"
                 }`}
               >
-                <div className={`p-1 rounded-lg transition-all ${isActive ? 'bg-primary/10' : ''}`}>
+                <div className={`p-1 rounded-md transition-all ${isActive ? 'bg-primary/10' : ''}`}>
                   <item.icon className={`h-5 w-5 transition-all ${isActive ? 'scale-105' : ''}`} />
                 </div>
                 <span className={`text-[10px] font-medium ${isActive ? 'font-semibold' : ''}`}>{item.name}</span>
@@ -239,7 +239,7 @@ function BottomTabBar({ onCalendarOpen }: { onCalendarOpen: () => void }) {
             onClick={onCalendarOpen}
             className="flex-1 flex flex-col items-center justify-center py-2 pt-2.5 gap-0.5 transition-all text-muted-foreground/70"
           >
-            <div className="p-1 rounded-lg">
+            <div className="p-1 rounded-md">
               <CalendarDays className="h-5 w-5" />
             </div>
             <span className="text-[10px] font-medium">Schedule</span>
@@ -250,7 +250,7 @@ function BottomTabBar({ onCalendarOpen }: { onCalendarOpen: () => void }) {
               isMoreActive ? "text-primary" : "text-muted-foreground/70"
             }`}
           >
-            <div className={`p-1 rounded-lg transition-all ${isMoreActive ? 'bg-primary/10' : ''}`}>
+            <div className={`p-1 rounded-md transition-all ${isMoreActive ? 'bg-primary/10' : ''}`}>
               <MoreHorizontal className="h-5 w-5" />
             </div>
             <span className={`text-[10px] font-medium ${isMoreActive ? 'font-semibold' : ''}`}>More</span>
@@ -271,13 +271,13 @@ function BottomTabBar({ onCalendarOpen }: { onCalendarOpen: () => void }) {
                   key={item.name}
                   href={item.href}
                   onClick={() => setMoreOpen(false)}
-                  className={`flex items-center gap-4 px-4 py-3.5 rounded-lg text-[15px] font-medium transition-all ${
+                  className={`flex items-center gap-4 px-4 py-3.5 rounded-md text-[15px] font-medium transition-all ${
                     isActive 
                       ? "bg-primary/8 text-primary" 
                       : "text-foreground active:bg-muted"
                   }`}
                 >
-                  <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${isActive ? 'bg-primary/15' : 'bg-muted'}`}>
+                  <div className={`w-9 h-9 rounded-md flex items-center justify-center ${isActive ? 'bg-primary/15' : 'bg-muted'}`}>
                     <item.icon className="h-[18px] w-[18px]" />
                   </div>
                   {item.name}
@@ -287,9 +287,9 @@ function BottomTabBar({ onCalendarOpen }: { onCalendarOpen: () => void }) {
             <div className="border-t border-border my-3" />
             <button
               onClick={() => { logout(); setMoreOpen(false); }}
-              className="flex items-center gap-4 px-4 py-3.5 rounded-lg text-[15px] font-medium text-muted-foreground w-full active:bg-muted"
+              className="flex items-center gap-4 px-4 py-3.5 rounded-md text-[15px] font-medium text-muted-foreground w-full active:bg-muted"
             >
-              <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-muted">
+              <div className="w-9 h-9 rounded-md flex items-center justify-center bg-muted">
                 <LogOut className="h-[18px] w-[18px]" />
               </div>
               Log out
