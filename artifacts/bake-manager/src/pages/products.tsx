@@ -277,43 +277,41 @@ export default function Products() {
                   )}
 
                   {fields.map((field, index) => (
-                    <div key={field.id} className="bg-muted/30 p-2.5 rounded-lg space-y-2">
-                      <div className="flex gap-2 items-end">
-                        <FormField
-                          control={form.control}
-                          name={`ingredients.${index}.stockItemId`}
-                          render={({ field }) => (
-                            <FormItem className="flex-1">
-                              <FormLabel className="text-xs">Ingredient</FormLabel>
-                              <Select onValueChange={(val) => field.onChange(Number(val))} value={field.value ? field.value.toString() : ""}>
-                                <FormControl>
-                                  <SelectTrigger className="h-9 rounded-lg"><SelectValue placeholder="Select" /></SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                  {stockItems?.map(item => (
-                                    <SelectItem key={item.id} value={item.id.toString()}>{item.name} ({item.unit})</SelectItem>
-                                  ))}
-                                </SelectContent>
-                              </Select>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <FormField
-                          control={form.control}
-                          name={`ingredients.${index}.quantityNeeded`}
-                          render={({ field }) => (
-                            <FormItem className="w-20">
-                              <FormLabel className="text-xs">Qty</FormLabel>
-                              <FormControl><Input type="number" step="0.01" className="h-9 rounded-lg" {...field} /></FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <Button type="button" variant="ghost" size="icon" className="h-9 w-9 flex-shrink-0 rounded-lg" onClick={() => remove(index)}>
-                          <Trash2 className="h-3.5 w-3.5 text-red-500" />
-                        </Button>
-                      </div>
+                    <div key={field.id} className="flex gap-2 items-center bg-muted/30 p-2.5 rounded-lg">
+                      <FormField
+                        control={form.control}
+                        name={`ingredients.${index}.stockItemId`}
+                        render={({ field }) => (
+                          <FormItem className="flex-1 space-y-0">
+                            <FormLabel className="sr-only">Ingredient</FormLabel>
+                            <Select onValueChange={(val) => field.onChange(Number(val))} value={field.value ? field.value.toString() : ""}>
+                              <FormControl>
+                                <SelectTrigger className="h-9 rounded-lg"><SelectValue placeholder="Select ingredient" /></SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {stockItems?.map(item => (
+                                  <SelectItem key={item.id} value={item.id.toString()}>{item.name} ({item.unit})</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name={`ingredients.${index}.quantityNeeded`}
+                        render={({ field }) => (
+                          <FormItem className="w-20 space-y-0">
+                            <FormLabel className="sr-only">Quantity</FormLabel>
+                            <FormControl><Input type="number" step="0.01" className="h-9 rounded-lg" {...field} /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button type="button" variant="ghost" size="icon" className="h-9 w-9 flex-shrink-0 rounded-lg" onClick={() => remove(index)}>
+                        <Trash2 className="h-3.5 w-3.5 text-red-500" />
+                      </Button>
                     </div>
                   ))}
                 </div>
