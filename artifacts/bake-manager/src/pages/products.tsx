@@ -255,8 +255,8 @@ export default function Products() {
                   <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover object-center" />
                 </div>
               ) : (
-                <div className="h-28 md:h-40 w-full bg-gradient-to-br from-blue-50 to-violet-50 flex items-center justify-center">
-                  <ImageIcon className="h-8 w-8 md:h-10 md:w-10 text-blue-200" />
+                <div className="h-28 md:h-40 w-full bg-gradient-to-br from-rose-50 to-pink-50 flex items-center justify-center">
+                  <ImageIcon className="h-8 w-8 md:h-10 md:w-10 text-rose-200" />
                 </div>
               )}
               <div className="p-3 md:p-4 flex-1 flex flex-col">

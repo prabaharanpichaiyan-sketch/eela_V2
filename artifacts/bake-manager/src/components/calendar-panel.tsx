@@ -17,14 +17,14 @@ function toDateKey(d: Date) {
 
 const statusDot: Record<string, string> = {
   pending: "bg-amber-400",
-  confirmed: "bg-blue-400",
+  confirmed: "bg-rose-400",
   completed: "bg-emerald-400",
   cancelled: "bg-red-400",
 };
 
 const statusLabel: Record<string, string> = {
   pending: "bg-amber-50 text-amber-700",
-  confirmed: "bg-blue-50 text-blue-700",
+  confirmed: "bg-rose-50 text-rose-700",
   completed: "bg-emerald-50 text-emerald-700",
   cancelled: "bg-red-50 text-red-600",
 };
@@ -193,7 +193,7 @@ export function CalendarPanel({ onClose }: { onClose: () => void }) {
       <div className="px-4 py-3 border-t border-border/50">
         <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
           <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-amber-400" /> Pending</span>
-          <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-blue-400" /> Confirmed</span>
+          <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-rose-400" /> Confirmed</span>
           <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Done</span>
         </div>
       </div>

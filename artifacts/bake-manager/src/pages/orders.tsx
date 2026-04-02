@@ -19,7 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 
 const statusStyles: Record<string, string> = {
   pending: "bg-amber-50 text-amber-700",
-  confirmed: "bg-blue-50 text-blue-700",
+  confirmed: "bg-rose-50 text-rose-700",
   completed: "bg-emerald-50 text-emerald-700",
   cancelled: "bg-red-50 text-red-600",
 };
@@ -214,7 +214,7 @@ export default function Orders() {
 
               <div className="flex gap-2 flex-wrap">
                 {order.status === "pending" && (
-                  <Button size="sm" variant="outline" className="h-8 text-xs rounded-xl border-0 bg-blue-50 text-blue-700 hover:bg-blue-100" onClick={() => handleUpdateStatus(order.id, "confirmed")}>
+                  <Button size="sm" variant="outline" className="h-8 text-xs rounded-xl border-0 bg-rose-50 text-rose-700 hover:bg-rose-100" onClick={() => handleUpdateStatus(order.id, "confirmed")}>
                     <Check className="h-3.5 w-3.5 mr-1" /> Confirm
                   </Button>
                 )}

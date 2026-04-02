@@ -103,7 +103,7 @@ export default function Payments() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               {selectedDue && (
-                <div className="bg-blue-50 p-3.5 rounded-xl text-sm">
+                <div className="bg-rose-50 p-3.5 rounded-xl text-sm">
                   <p className="font-semibold text-foreground">{selectedDue.customerName} - Order #{selectedDue.orderId}</p>
                   <p className="text-muted-foreground mt-1">Pending: <span className="font-bold text-red-500">{formatCurrency(selectedDue.pendingAmount)}</span></p>
                 </div>
@@ -215,7 +215,7 @@ export default function Payments() {
                     </div>
                     <div className="text-right flex-shrink-0">
                       <p className="font-bold text-sm text-emerald-600">+{formatCurrency(payment.amount)}</p>
-                      <Badge className="uppercase text-[10px] tracking-wider mt-0.5 rounded-full border-0 bg-blue-50 text-blue-600 font-semibold">{payment.paymentMethod.replace('_', ' ')}</Badge>
+                      <Badge className="uppercase text-[10px] tracking-wider mt-0.5 rounded-full border-0 bg-rose-50 text-rose-600 font-semibold">{payment.paymentMethod.replace('_', ' ')}</Badge>
                     </div>
                   </div>
                 </div>

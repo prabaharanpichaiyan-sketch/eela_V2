@@ -179,7 +179,7 @@ export default function Dashboard() {
 }
 
 const colorMap: Record<string, { bg: string; text: string; iconBg: string }> = {
-  blue: { bg: "bg-blue-50", text: "text-blue-600", iconBg: "bg-blue-100" },
+  blue: { bg: "bg-rose-50", text: "text-rose-600", iconBg: "bg-rose-100" },
   green: { bg: "bg-emerald-50", text: "text-emerald-600", iconBg: "bg-emerald-100" },
   orange: { bg: "bg-amber-50", text: "text-amber-600", iconBg: "bg-amber-100" },
   red: { bg: "bg-red-50", text: "text-red-600", iconBg: "bg-red-100" },

@@ -23,7 +23,7 @@ import { useToast } from "@/hooks/use-toast";
 
 const categoryColors: Record<string, string> = {
   ingredients: "bg-amber-50 text-amber-700",
-  packaging: "bg-blue-50 text-blue-700",
+  packaging: "bg-rose-50 text-rose-700",
   transport: "bg-violet-50 text-violet-700",
   utilities: "bg-emerald-50 text-emerald-700",
   other: "bg-gray-100 text-gray-600",

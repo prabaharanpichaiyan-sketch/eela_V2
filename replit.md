@@ -10,7 +10,7 @@ Full-stack web application for managing a home baking business. Built with React
 - **Node.js version**: 24
 - **Package manager**: pnpm
 - **TypeScript version**: 5.9
-- **Frontend**: React + Vite + Tailwind CSS + shadcn/ui (blue/white modern design, Inter font)
+- **Frontend**: React + Vite + Tailwind CSS + shadcn/ui (rose #B02A5B / white modern design, Inter font)
 - **API framework**: Express 5
 - **Database**: PostgreSQL + Drizzle ORM
 - **Auth**: Replit Auth (OpenID Connect)

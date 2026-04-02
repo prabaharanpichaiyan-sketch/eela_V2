@@ -286,7 +286,7 @@ export default function Stock() {
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-xs md:text-sm">
-                    <Badge className={`text-[11px] rounded-full border-0 font-semibold ${item.quantity <= item.minThreshold ? "bg-red-50 text-red-600" : "bg-blue-50 text-blue-600"}`}>
+                    <Badge className={`text-[11px] rounded-full border-0 font-semibold ${item.quantity <= item.minThreshold ? "bg-red-50 text-red-600" : "bg-rose-50 text-rose-600"}`}>
                       {item.quantity} {item.unit}
                     </Badge>
                     <span className="text-muted-foreground">{formatCurrency(item.pricePerUnit)}/{item.unit}</span>
