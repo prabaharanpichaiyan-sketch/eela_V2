@@ -167,7 +167,7 @@ export default function Customers() {
                 filteredCustomers?.map(customer => (
                   <div 
                     key={customer.id} 
-                    className={`bg-card rounded-lg shadow-sm p-4 cursor-pointer transition-all active:scale-[0.99] ${selectedCustomer === customer.id ? 'ring-2 ring-primary shadow-sm' : 'hover:shadow-sm'}`}
+                    className={`rounded-lg shadow-sm p-4 cursor-pointer transition-all active:scale-[0.99] ${selectedCustomer === customer.id ? 'bg-primary/10 ring-2 ring-primary shadow-md' : 'bg-card hover:shadow-sm'}`}
                     onClick={() => setSelectedCustomer(customer.id)}
                   >
                     <div className="flex justify-between items-center">
@@ -242,7 +242,7 @@ export default function Customers() {
             filteredCustomers?.map(customer => (
               <div 
                 key={customer.id} 
-                className={`bg-card rounded-lg shadow-sm p-3.5 md:p-4 cursor-pointer transition-all active:scale-[0.99] ${selectedCustomer === customer.id ? 'ring-2 ring-primary shadow-sm' : 'hover:shadow-sm'}`}
+                className={`rounded-lg shadow-sm p-3.5 md:p-4 cursor-pointer transition-all active:scale-[0.99] ${selectedCustomer === customer.id ? 'bg-primary/10 ring-2 ring-primary shadow-md' : 'bg-card hover:shadow-sm'}`}
                 onClick={() => setSelectedCustomer(customer.id)}
               >
                 <div className="flex justify-between items-center">
