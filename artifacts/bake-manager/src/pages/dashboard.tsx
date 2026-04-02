@@ -138,6 +138,7 @@ export default function Dashboard() {
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="end" sideOffset={8}>
               <Calendar
+                className="p-4 [--cell-size:2.75rem]"
                 mode="range"
                 selected={customRange}
                 onSelect={(range) => {
