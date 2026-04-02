@@ -186,7 +186,7 @@ export default function Dashboard() {
           color="orange"
         />
         <SummaryCard 
-          title="Net Profit" 
+          title="Total Margin" 
           value={formatCurrency(summary?.profit || 0)} 
           icon={Banknote} 
           color="green"

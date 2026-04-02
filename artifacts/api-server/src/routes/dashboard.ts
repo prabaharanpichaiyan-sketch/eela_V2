@@ -42,8 +42,12 @@ router.get("/dashboard/summary", async (req, res): Promise<void> => {
   const orderDateFilters = buildDateFilters(from, to, ordersTable.createdAt);
   const expenseDateFilters = buildDateFilters(from, to, expensesTable.date);
 
-  const salesResult = await db.select({ total: sql<number>`COALESCE(SUM(${ordersTable.totalAmount}), 0)` }).from(ordersTable).where(and(eq(ordersTable.userId, req.user.id), ...orderDateFilters));
+  const salesResult = await db.select({
+    total: sql<number>`COALESCE(SUM(${ordersTable.totalAmount}), 0)`,
+    totalMargin: sql<number>`COALESCE(SUM(${ordersTable.totalAmount} - ${ordersTable.costAmount}), 0)`,
+  }).from(ordersTable).where(and(eq(ordersTable.userId, req.user.id), ...orderDateFilters));
   const totalSales = Number(salesResult[0]?.total ?? 0);
+  const totalMargin = Number(salesResult[0]?.totalMargin ?? 0);
 
   const expensesResult = await db.select({ total: sql<number>`COALESCE(SUM(${expensesTable.amount}), 0)` }).from(expensesTable).where(and(eq(expensesTable.userId, req.user.id), ...expenseDateFilters));
   const totalExpenses = Number(expensesResult[0]?.total ?? 0);
@@ -75,7 +79,7 @@ router.get("/dashboard/summary", async (req, res): Promise<void> => {
   res.json(GetDashboardSummaryResponse.parse({
     totalSales,
     totalExpenses,
-    profit: totalSales - totalExpenses,
+    profit: totalMargin,
     pendingPayments,
     lowStockCount,
     totalOrders,
